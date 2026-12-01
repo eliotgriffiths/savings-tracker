@@ -55,7 +55,8 @@ setTimeout(async () => {
   ok(!!$("sidebar-addnew-btn") && !!$("sidebar-collapse-btn"), "+ Add New and the collapse button stay");
   ok($("grand-net").textContent === E(`aud(vhAllTx().reduce((s, t) => s + vhSigned(t), 0))`), "the header's Net still shows");
   ok($("report-panel").querySelector(".as-title").textContent === "Transactions", "title Transactions");
-  ok(["as-in-l", "as-out-l", "as-net-l"].map(id => $(id).textContent).join() === "Saved,Withdrawn,Net", "cards Saved / Withdrawn / Net");
+  // v8.1.0 (#23): the cards are gone; a row's type pill filters instead
+  ok(!$("as-in-l") && !$("as-out-l") && !$("as-net-l") && !!d.querySelector("#as-body button.type-pill"), "no summary cards; the type pills are buttons");
   ok(!$("tabs") && !$("account-pills-wrap") && !$("tx-table") && !$("year-summary") && !$("year-sheet") && !$("fy-title"), "old list, tabs, pills, period picker gone");
   ok(E(`typeof openPeriodSheet`) === "undefined" && E(`typeof setActiveYear`) === "undefined", "the period picker's code is gone");
   ok(d.querySelectorAll("#as-body tr").length === total, "everything shows with no filters");
@@ -97,13 +98,17 @@ setTimeout(async () => {
   // Dates: the native menu's options
   E(`asOpenSheet()`);
   const dsel = $("as-s-dates");
+  // v8.1.0 (queue #1, #2): Quick (Choose dates… last, no Last 30 days), then Years, then each
+  // year's months only. No Custom section, no "Whole year". Moved from v8.0.0's menu checks.
   const groups = [...dsel.querySelectorAll("optgroup")].map(g => g.label);
-  ok(groups[0] === "Quick" && groups[groups.length - 1] === "Custom", "Quick first, Custom last: " + groups);
-  ok(JSON.stringify(groups.slice(1, -1)) === JSON.stringify(E(`Object.keys(data).sort().reverse().map(yearLabel)`)), "one section per year, newest first (calendar)");
-  const y26 = [...dsel.querySelectorAll("optgroup")][1];
-  ok(y26.querySelector("option").value === "y:2026" && y26.querySelector("option").textContent === "Whole year", "Whole year first");
-  ok([...y26.querySelectorAll("option")].slice(1).map(o => o.value)[0] === "m:2026-11" && [...y26.querySelectorAll("option")].some(o => o.textContent === "October 2026"), "then the year's months, newest first");
-  ok([...dsel.querySelectorAll('optgroup[label="Quick"] option')].map(o => o.textContent).join() === "This month,Last month,Last 30 days,This year,Last year,All time", "quick picks (calendar)");
+  ok(groups[0] === "Quick" && groups[1] === "Years" && !groups.includes("Custom"), "Quick, then Years, no Custom: " + groups);
+  ok(JSON.stringify(groups.slice(2)) === JSON.stringify(E(`Object.keys(data).sort().reverse().map(yearLabel)`)), "then one section per year, newest first (calendar)");
+  ok(JSON.stringify([...dsel.querySelectorAll('optgroup[label="Years"] option')].map(o => o.value)) === JSON.stringify(E(`Object.keys(data).sort().reverse().map(k => "y:" + k)`))
+     && dsel.querySelector('optgroup[label="Years"] option').textContent === "2026", "the whole years, newest first, named as the row shows them");
+  const y26 = [...dsel.querySelectorAll("optgroup")][2];
+  ok([...y26.querySelectorAll("option")].every(o => /^m:/.test(o.value)) && y26.querySelector("option").value === "m:2026-11"
+     && [...y26.querySelectorAll("option")].some(o => o.textContent === "October 2026") && !/Whole year/.test(dsel.textContent), "each year's months only, newest first");
+  ok([...dsel.querySelectorAll('optgroup[label="Quick"] option')].map(o => o.textContent).join() === "This month,Last month,This year,Last year,All time,Choose dates…", "quick picks (calendar), Choose dates… last");
   ok($("as-s-dates").className === "as-rsel" && /\.as-rsel \{[^}]*font-size:16px/.test(html) && /\.as-rsel \{[^}]*opacity:0/.test(html), "invisible 16 px native menus over the rows");
   ok(d.querySelectorAll("#as-f-body .as-frow").length === 4 && [...d.querySelectorAll("#as-f-body .as-frow-t")].map(e => e.textContent).join() === "Dates,Amount,Number search,Recurring", "rows: Dates, Amount, Number search, Recurring");
   ok(!d.querySelector("#as-f-body .as-note") && !/Pick any combination/.test($("as-f-body").textContent), "no hint lines");
@@ -113,17 +118,18 @@ setTimeout(async () => {
   ok($("as-fold-dates").classList.contains("folded"), "the date fields stay folded");
   pick("as-s-dates", "custom");
   ok(!$("as-fold-dates").classList.contains("folded") && $("as-fold-dates").classList.contains("vp-fold"), "Choose dates… folds its fields in (vpFold)");
-  ok($("as-from").value === "2026-10-01" && $("as-to").value === "2026-10-31", "filled from the dates already picked");
-  $("as-to").value = ""; fire($("as-to"), "input");
+  // v8.1.0 (queue #4): the fields are the first range's
+  ok($("as-rf-0").value === "2026-10-01" && $("as-rt-0").value === "2026-10-31", "filled from the dates already picked");
+  $("as-rt-0").value = ""; fire($("as-rt-0"), "input");
   ok($("as-v-dates").textContent === "From 1 Oct 2026" && $("as-show").textContent === `Show ${n(`t.date >= "2026-10-01"`)} results`, "one date alone is open-ended");
-  $("as-from").value = "2026-10-31"; $("as-to").value = "2026-10-01"; fire($("as-from"), "input"); fire($("as-to"), "change");
+  $("as-rf-0").value = "2026-10-31"; $("as-rt-0").value = "2026-10-01"; fire($("as-rf-0"), "input"); fire($("as-rt-0"), "change");
   ok($("as-v-dates").textContent === "1 Oct – 31 Oct 2026" && $("as-show").textContent === `Show ${n(`t.date >= "2026-10-01" && t.date <= "2026-10-31"`)} results`, "reversed dates swap");
   E(`asCloseSheet(false)`);
   // FY mode: Last FY, This calendar year, sections per FY
   E(`yearMode = "financial"; fyStartMonth = 7; fyStartDay = 1; data = (() => { const all = vhAllTx(); const out = {}; all.forEach(t => { const k = yearKeyForDate(t.date); out[k] = out[k] || { saved: [], removed: [] }; }); for (const y in data) for (const tab of ["saved", "removed"]) data[y][tab].forEach(r => out[yearKeyForDate(r[0])][tab].push(r)); return out; })(); _dataVersion++; _invalidateYearCache(); asOpenSheet();`);
   const q2 = [...$("as-s-dates").querySelectorAll('optgroup[label="Quick"] option')].map(o => o.textContent).join();
-  ok(q2 === "This month,Last month,Last 30 days,This FY,Last FY,This calendar year,All time", "FY: This FY, Last FY (kept), This calendar year: " + q2);
-  ok([...$("as-s-dates").querySelectorAll("optgroup")][1].label === E(`yearLabel("26-27")`), "sections per FY by the year format");
+  ok(q2 === "This month,Last month,This FY,Last FY,This calendar year,All time,Choose dates…", "FY: This FY, Last FY (kept), This calendar year: " + q2);
+  ok([...$("as-s-dates").querySelectorAll("optgroup")][2].label === E(`yearLabel("26-27")`) && $("as-s-dates").querySelector('optgroup[label="Years"] option').textContent === "FY 2026-27", "Years and sections per FY by the year format (v8.1.0)");
   pick("as-s-dates", "lastyear");
   ok($("as-show").textContent === `Show ${n(`t.date >= "2025-07-01" && t.date <= "2026-06-30"`)} results`, "Last FY = 1 Jul 2025 – 30 Jun 2026");
   pick("as-s-dates", "y:25-26");
@@ -133,10 +139,10 @@ setTimeout(async () => {
   $("as-show").click();
   ok(chips()[0] === "This calendar year", "its chip");
   // Year format changes while a year is picked: the stale year falls back to All time (Step 8)
-  E(`asF.date = "y:25-26"; asRender();`);
+  E(`asF.dates = ["y:25-26"]; asRender();`);
   ok(chips()[0] === "FY 2025-26", "FY chip");
   E(`yearMode = "calendar"; data = (() => { const out = {}; for (const y in data) for (const tab of ["saved", "removed"]) data[y][tab].forEach(r => { const k = yearKeyForDate(r[0]); out[k] = out[k] || { saved: [], removed: [] }; out[k][tab].push(r); }); return out; })(); _dataVersion++; _invalidateYearCache(); asRender();`);
-  ok(E(`asF.date`) === "all" && chips().length === 0, "a year that's gone after a year-format change falls back to All time");
+  ok(E(`asF.dates.length`) === 0 && chips().length === 0, "a year that's gone after a year-format change is dropped from the picks (v8.1.0)");
   reset();
 
   // Type and account buttons: colours
@@ -190,7 +196,7 @@ setTimeout(async () => {
   dirty(); E(`vhSearchHandoff("")`);
   ok(E("asQ") === "" && E(`JSON.stringify(asF) === JSON.stringify(asBlank())`) && shown() === total, "Open with nothing typed: all transactions");
   dirty(); E(`vhGoToAccount("ub")`);
-  ok(E(`asF.accs.join()`) === "ub" && E("asQ") === "" && chips().join() === "UBank" && E(`asF.types.length + (asF.date === "all" ? 0 : 1)`) === 0, "an account tap: Accounts = that account");
+  ok(E(`asF.accs.join()`) === "ub" && E("asQ") === "" && chips().join() === "UBank" && E(`asF.types.length + asF.dates.length`) === 0, "an account tap: Accounts = that account");
   dirty(); E(`vhSeeAllRecent()`);
   ok(E(`JSON.stringify(asF) === JSON.stringify(asBlank())`) && E("asQ") === "" && shown() === total, "Recent Activity's See all: no filters");
   // A row tap: no filters, on the page with that row
@@ -237,9 +243,9 @@ setTimeout(async () => {
   ok(E("activeTab") === "home", "Back returns to the previous screen (Home): " + E("activeTab"));
   // Entries from before the update still restore
   E(`navRestore({ vault: "view", tab: "saved", year: "2026", month: "2026-10", acc: "ing" })`);
-  ok(E("activeTab") === "all" && E(`asF.types.join()`) === "dep,int" && E("asF.date") === "m:2026-10" && E(`asF.accs.join()`) === "ing", "an old list entry restores as Transactions with its filters");
+  ok(E("activeTab") === "all" && E(`asF.types.join()`) === "dep,int" && E("asF.dates.join()") === "m:2026-10" && E(`asF.accs.join()`) === "ing", "an old list entry restores as Transactions with its filters");
   E(`navRestore({ vault: "view", tab: "all", year: "2025", month: null, acc: "all" })`);
-  ok(E("asF.date") === "y:2025" && E(`asF.types.length + asF.accs.length`) === 0, "an old year entry");
+  ok(E("asF.dates.join()") === "y:2025" && E(`asF.types.length + asF.accs.length`) === 0, "an old year entry");
   E(`asF.accs = ["ub"]; navRestore({ vault: "view", tab: "report", year: "all-years", month: null, acc: "all" })`);
   ok(E("activeTab") === "all" && E(`asF.accs.join()`) === "ub", "an old Search entry keeps the filters as they are");
   E(`navRestore({ vault: "view", tab: "charts" })`); ok(E("activeTab") === "charts", "a new entry"); E(`switchTab("all")`);
@@ -308,10 +314,15 @@ setTimeout(async () => {
   ok(chips().length === 0 && shown() === n(`t.accId === "ub"`), "the word being typed gets no chip yet; the list still filters by it");
   d.querySelector("#as-recent [data-sg]").dispatchEvent(new w.MouseEvent("mousedown", { bubbles: true, cancelable: true }));
   ok(inp.value === "ubank " && d.activeElement === inp && chips().join() === "UBank", "a tap: 'ubank ' in the box, keyboard up, UBank chip");
+  // v8.1.0 (queue #7): a word being typed is left out only while a word Vault knows starts with
+  // it. Nothing starts with "intr" or "xq", so they're finished at once (red chip, no results);
+  // the typing list still offers Interest. Moved from v8.0.0, where both were left out.
   inp.value = "ubank intr"; fire(inp, "input"); await sleep(200);
-  ok(/Interest/.test($("as-recent").textContent) && shown() > 0 && E(`_asRows.every(t => t.accId === "ub")`), "ubank intr: Interest offered, UBank's rows still listed");
+  ok(/Interest/.test($("as-recent").textContent) && shown() === 0 && chips().join("|") === "UBank|“intr” not recognised", "ubank intr: Interest offered, and a red chip at once (v8.1.0): " + chips());
   inp.value = "ubank xq"; fire(inp, "input"); await sleep(200);
-  ok(shown() === n(`t.accId === "ub"`) && chips().join() === "UBank", "an unfinished unknown word doesn't empty the list or get a red chip");
+  ok(shown() === 0 && chips().join("|") === "UBank|“xq” not recognised", "ubank xq: finished at once (v8.1.0)");
+  inp.value = "ubank la"; fire(inp, "input"); await sleep(200);
+  ok(shown() === n(`t.accId === "ub"`) && chips().join() === "UBank", "a word that can still become one (la → last …) doesn't empty the list or get a red chip");
   inp.value = "ubnak 250"; fire(inp, "input"); inp.blur(); await sleep(260);
   ok(chips()[0] === "“ubnak” did you mean UBank" && d.querySelector("#as-chips .as-chip.bad"), "finished: a red chip with the suggestion: " + chips()[0]);
   ok(/^“ubnak” isn't something Vault can search for/.test($("as-empty").textContent) && d.querySelector("#as-empty [data-dym]").textContent === `Did you mean UBank?${ub250c} result${ub250c === 1 ? "" : "s"}`, "empty state: Did you mean UBank? · N results first");
@@ -355,12 +366,13 @@ setTimeout(async () => {
 
   // ══ Foreign-currency cards (from the list) ═════════════════════════════
   E(`window.__rd = rateDescription; rateDescription = c => "1 " + c + " = 1.5000 AUD"; asF.accs = ["us"]; asRender();`);
-  ok($("as-in-l").textContent === "Saved USD $" && $("as-in").textContent === E(`fmtCurrency(75, "USD")`), "one foreign account: its own currency " + $("as-in").textContent);
+  // v8.1.0 (#23): moved from the cards to the Total row
+  ok($("as-foot-total").textContent === E(`fmtCurrency(_asRows.reduce((s, t) => s + (t.kind === "wit" ? -t.amt : t.amt), 0), "USD")`), "one foreign account: its own currency " + $("as-foot-total").textContent);
   ok($("as-rate-note").style.display !== "none" && $("as-rate-note").textContent === E(`rateDescription("USD")`), "with the rate note");
   E(`asF.accs = []; rateDescription = window.__rd; asRender();`);
-  ok($("as-in-l").textContent === "Saved" && $("as-rate-note").textContent === "≈ AUD (converted)", "several currencies: converted note");
+  ok($("as-rate-note").textContent === "≈ AUD (converted)", "several currencies: converted note");
   E(`asSetQuery("marcus"); asRender();`);
-  ok($("as-in-l").textContent === "Saved USD $", "a typed account counts too");
+  ok($("as-rate-note").textContent === E(`rateDescription("USD")`) || /USD|US\$/.test($("as-foot-total").textContent), "a typed account counts too: " + $("as-foot-total").textContent);
   E(`asOpenSheet()`);
   ok(!!$("as-sec-cur") && [...d.querySelectorAll("#as-f-body [data-cu]")].map(b => b.dataset.cu).join() === "AUD,USD", "Currency section with a foreign account");
   E(`asCloseSheet(false)`);
@@ -433,7 +445,9 @@ setTimeout(async () => {
   ok(!/Search/.test($("dmenu-export-sub")?.textContent || "") , "menus don't name Search");
   ok(E(`typeof asFitFigures`) === "function" && /asFitFigures\(\);/.test(html), "six-figure totals shrink to fit their card (checked in Chrome at 393/375/360)");
   ok(/\.as-field:not\(\.has\) \.as-x \{ display:none !important; \}/.test(html), "the search box's ✕ hides when there's nothing to clear");
-  ok(E(`document.getElementById("version-footer").textContent.trim()`) === "v8.0.0" && /Version v8\.0\.0</.test(html), "v8.0.0 in the footer and About");
+  // Version: this or later, About matching the footer (rules §3)
+  const vv = E(`document.getElementById("version-footer").textContent.trim()`).replace("v", "").split(".").map(Number);
+  ok((vv[0] > 8 || (vv[0] === 8 && vv[1] >= 0)) && E(`document.getElementById("about-version-meta").textContent.trim()`) === "Version " + E(`document.getElementById("version-footer").textContent.trim()`), "v8.0.0 or later in the footer and About");
   ok(errors.length === 0, "no page errors: " + errors.slice(0, 3).join(" | "));
   console.log(`${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

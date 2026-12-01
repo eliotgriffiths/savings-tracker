@@ -84,12 +84,13 @@ setTimeout(async () => {
     E(`window.__wb = XLSX.read(__x.data, { type: "array", cellNF: true }); window.__tx = __wb.Sheets.Transactions; window.__sum = __wb.Sheets.Summary;`);
     ok(E(`__wb.SheetNames.join()`) === "Summary,Transactions", "Summary and Transactions sheets");
     ok(E(`__tx.A2.t`) === "n" && E(`__tx.A2.z`) === "d mmm yyyy" && E(`__tx.A2.w`) === "3 Jan 2025", "dates are real dates, shown 3 Jan 2025: " + E(`JSON.stringify(__tx.A2)`));
-    ok(E(`__tx.D2.z`) === "#,##0.00;-#,##0.00" && E(`__tx.D2.w`) === "1,250,000.00", "money format, 2 decimals: " + E(`__tx.D2.w`));
+    // v8.1.0 (#22): one section, so Numbers adds the minus once ("--1,500.00" before)
+    ok(E(`__tx.D2.z`) === "#,##0.00" && E(`__tx.D2.w`) === "1,250,000.00", "money format, 2 decimals: " + E(`__tx.D2.w`));
     ok(E(`__tx.G3.w`) === "7.50", "7.5 shows as 7.50: " + E(`__tx.G3.w`));
     ok(E(`__tx.H4 === undefined`) && E(`__tx.I2 === undefined`), "empty cells are empty, not blank text");
     const lastRow = E(`XLSX.utils.decode_range(__tx["!ref"]).e.r`);
-    ok(E(`__tx.H${lastRow - 1}.z`) === "#,##0.00;-#,##0.00", "totals have the money format too");
-    ok(E(`__sum.B6.z`) === "#,##0.00;-#,##0.00" && E(`__sum.B8.z`) === "#,##0.00;-#,##0.00", "Summary's totals too");
+    ok(E(`__tx.H${lastRow - 1}.z`) === "#,##0.00", "totals have the money format too");
+    ok(E(`__sum.B6.z`) === "#,##0.00" && E(`__sum.B8.z`) === "#,##0.00", "Summary's totals too");
     ok(E(`__tx.C3.v`) === "ING" && E(`__wb.Sheets.Transactions.C4.v`) === "Café ✓ Savings", "names keep their letters: " + E(`__tx.C4.v`));
     E(`window.__zip = XLSX.CFB.read(__x.data, { type: "array" }); window.__xml = p => new TextDecoder().decode(XLSX.CFB.find(__zip, "/" + p).content);`);
     const styles = E(`__xml("xl/styles.xml")`), sheet2 = E(`__xml("xl/worksheets/sheet2.xml")`), sheet1 = E(`__xml("xl/worksheets/sheet1.xml")`);
@@ -155,12 +156,13 @@ setTimeout(async () => {
 
     // ── Transactions (v8.0.0: was Search): exactly the results, with the filters ───────────────
     E(`switchTab("all"); asF = asBlank(); asF.accs = ["ing"]; asSetQuery(""); sortKey = "amount"; sortDir = "desc"; asRender(); openExportPopup();`);
-    ok(txt("exp-sub") === "All transactions", "Search: subtitle is the dates (no dates picked)");
+    // v8.1.0 (queue #12): an account filter narrows the list, so it isn't "All transactions"
+    ok(txt("exp-sub") === "Transactions", "Search: heading Transactions when filtered (no dates picked, v8.1.0)");
     ok(!d.getElementById("exp-applied").hidden && txt("exp-applied-k") === "Filters" && txt("exp-applied-v") === E(`asDescribe()`), "Search: Filters row = the search: " + txt("exp-applied-v"));
     ok(/ING/.test(txt("exp-applied-v")) && /amount, largest first/.test(txt("exp-applied-v")), "…naming the account and order");
     ok(txt("exp-n") === String(E(`_asRows.length`)), "Search: count = results");
     ok(/\.csv · Every result, no filters, totals or formatting/.test(d.querySelectorAll("#exp-opts .exp-opt")[1].textContent), "Search: Plain text's line");
-    ok(/^vault-all-transactions-2026-11-16\.xlsx/.test(txt("exp-file-name")), "Search: file name from the dates");
+    ok(/^vault-transactions-2026-11-16\.xlsx/.test(txt("exp-file-name")), "Search: file name from the title (v8.1.0)");
     E(`window.__sx = XLSX.read(exportBuild(_expScope, "xlsx").data, { type: "array" });`);
     ok(JSON.stringify(E(`XLSX.utils.sheet_to_json(__sx.Sheets.Transactions, { header: 1 }).slice(1, 1 + _asRows.length).map(r => r[6])`))
        === JSON.stringify(E(`_asRows.map(t => +convertToGlobal(t.amt, t.cur).toFixed(2))`)), "Search: same rows, same order");

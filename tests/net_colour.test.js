@@ -45,9 +45,8 @@ setTimeout(() => {
     load(dep, wit);
     const hdr = d.getElementById("grand-net");
     ok(color(hdr) === want, `${name}: header Net ${color(hdr)}`);
-    const asNet = d.getElementById("as-net");
-    ok(color(asNet) === want, `${name}: Advanced Search Net card ${color(asNet)}`);
-    ok(d.getElementById("as-net-c").textContent === word, `${name}: search card says ${word}`);
+    // v8.1.0 (#23): Transactions' Net card is gone; its Total row (below) carries the net
+    ok(!d.getElementById("as-net"), `${name}: no Net card on Transactions`);
     const ft = d.getElementById("as-foot-total");
     ok(color(ft) === want, `${name}: search Total row ${color(ft)}`);
     const hm = d.querySelector("#vh-month-body .vh-month-card.net .vh-month-card-val");
@@ -55,7 +54,7 @@ setTimeout(() => {
     // v8.0.0: the old list's Net and Total (stat-net, foot-total) and the sidebar's years are
     // gone; Transactions' Net card and Total row above are the list's now.
     ok(!d.getElementById("stat-net") && !d.getElementById("foot-total") && !d.getElementById("sidebar-all-net"), `${name}: no second list`);
-    ok(![hdr, asNet, ft, hm].some(el => color(el) === GOLD), `${name}: nothing gold`);
+    ok(![hdr, ft, hm].some(el => color(el) === GOLD), `${name}: nothing gold`);
 
     // Print: rendered from the same rows, with the print palette.
     E(`window.__pdf = ""; openPdfWindow({ title: "t", subLine: "", rows: [
@@ -74,7 +73,8 @@ setTimeout(() => {
   E(`accounts.push({ id: "us", name: "USD acc", color: "#999", currency: "USD" }); exchangeRates = Object.assign(exchangeRates || {}, { USD: 1.5 });
      data = { "2026": { saved: [["2026-11-02", 10, "u1", 1, null, null, "us"]], removed: [["2026-11-03", 30, "u2", 2, null, null, "us"]] } };
      _dataVersion++; _invalidateYearCache(); asF = asBlank(); asF.accs = ["us"]; renderMain();`);
-  ok(color(d.getElementById("as-net")) === RED && /USD/.test(d.getElementById("as-net-l").textContent), "single foreign account: deficit Net is red, in USD");
+  // v8.1.0 (#23): moved to the Total row
+  ok(color(d.getElementById("as-foot-total")) === RED && d.getElementById("as-foot-total").textContent === E(`fmtCurrency(-20, "USD")`), "single foreign account: deficit Total is red, in USD: " + d.getElementById("as-foot-total").textContent);
 
   // v6.12.1 or later, with About matching the footer.
   const vf = d.getElementById("version-footer").textContent.trim();

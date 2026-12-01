@@ -48,7 +48,8 @@ setTimeout(() => {
   ok(cnt("=250") === E(`vhAllTx().filter(t => t.amt === 250).length`), "=exact");
   ok(E(`asResults(asF, "50").some(t => t.amt === 250) && asResults(asF, "50").some(t => t.amt === 500)`), "plain number contains (like Home)");
   ok(cnt("$1,200") === 1, "$ and commas");
-  ok(cnt("=250 =100") === 0, "two exact amounts AND");
+  // v8.1.0 (queue #5): numbers mean either, like accounts (they used to AND, so this was 0)
+  ok(cnt("=250 =100") === E(`vhAllTx().filter(t => t.amt === 250 || t.amt === 100).length`) && cnt("=250 =100") > cnt("=250"), "two exact amounts mean either (v8.1.0)");
   ok(cnt("zzz") === 0 && cnt("ubank zzz") === 0, "unknown word -> nothing");
   ok(cnt("=") === 0, "lone = is unknown, no crash");
   ok(cnt("2026-10") === E(`vhAllTx().filter(t => t.date.startsWith("2026-10")).length`), "ISO month");
@@ -83,8 +84,9 @@ setTimeout(() => {
   ok(all(`t.date.slice(0,7) === todayLocal().slice(0,7)`), "This month = whole calendar month");
   withF(`asF.date = "lastmonth"`);
   ok(cnt("") > 0 && all(`t.date < todayLocal().slice(0,7) + "-01"`), "Last month");
+  // v8.1.0 (queue #2): Last 30 days left the Quick picks ("last 30 days" can be typed); an old "30" cleans away
   withF(`asF.date = "30"`);
-  ok(all(`t.date <= todayLocal()`) && cnt("") > 0, "Last 30 days");
+  ok(cnt("") === total && E(`asF.dates.length`) === 0 && !E(`asDateOpts()`).some(o => o[0] === "30"), "Last 30 days is gone; \"30\" cleans away (v8.1.0)");
   withF(`yearMode = "financial"; asF.date = "year"`);
   const fyw = E(`asDateWindow(asF)`);
   ok(/-07-01$/.test(fyw[0]) && /-06-30$/.test(fyw[1]) && E(`asDateOpts().find(o => o[0] === "year")[1]`) === "This FY", "This FY covers the whole FY " + fyw);
@@ -109,7 +111,8 @@ setTimeout(() => {
   // ── summary + total + table ──
   withF(`asF.accs = ["ing"]`);
   const net = E(`asResults().reduce((s, t) => s + (t.kind === "wit" ? -1 : 1) * convertToGlobal(t.amt, t.cur), 0)`);
-  ok(E(`document.getElementById("as-net").textContent`) === E(`aud(${net})`) && E(`document.getElementById("as-foot-total").textContent`) === E(`aud(${net})`), "Net card and Total row = net");
+  // v8.1.0 (#23): the Net card is gone; the Total row carries the net
+  ok(!E(`document.getElementById("as-net")`) && E(`document.getElementById("as-foot-total").textContent`) === E(`aud(${net})`), "Total row = net (no Net card since v8.1.0)");
   ok(E(`document.querySelectorAll("#as-body tr").length`) === ing, "one row per result");
   const r0 = w.document.querySelector("#as-body tr");
   ok(r0.dataset.date && r0.dataset.type && r0.dataset.year && r0.dataset.txId, "rows carry what the edit popup needs");
@@ -159,14 +162,15 @@ setTimeout(() => {
   // ── print + export use exactly what's shown ──
   reset(); E(`asF.accs = ["ub"]; asF.types = ["int"]; sortKey = "amount"; sortDir = "desc"; asRender(); printSearchResults();`);
   const pdf = E(`window.__pdf`);
-  ok(pdf.title === "All transactions" && pdf.rows.length === E(`_asRows.length`), "print: same rows, titled by the dates (v8.0.0)");
+  // v8.1.0 (queue #12): "All transactions" only when nothing narrows the list; filters → "Transactions"
+  ok(pdf.title === "Transactions" && pdf.rows.length === E(`_asRows.length`), "print: same rows, titled Transactions when filtered (v8.1.0)");
   ok(JSON.stringify(pdf.rows.map(r => r.amt)) === JSON.stringify(E(`_asRows.map(t => t.amt)`)), "print: same order");
   ok(/UBank/.test(pdf.subLine) && /Interest/.test(pdf.subLine) && /amount, largest first/.test(pdf.subLine), "print subtitle names filters + sort: " + pdf.subLine);
   ok(pdf.filter === "saved", "print shows deposit cards for interest-only");
   E(`menuPrint();`); ok(E(`window.__pdf.rows.length`) === E(`_asRows.length`), "menu Print / Ctrl+P on this page prints what it shows");
   // v7.1.0: Export opens a tray; what it covers comes from exportScope()
   E(`window.__sc = exportScope();`);
-  ok(E(`exportFileName(__sc, "xlsx")`).match(/^vault-all-transactions-\d{4}-\d{2}-\d{2}\.xlsx$/), "export filename (from the dates, v8.0.0) " + E(`exportFileName(__sc, "xlsx")`));
+  ok(E(`exportFileName(__sc, "xlsx")`).match(/^vault-transactions-\d{4}-\d{2}-\d{2}\.xlsx$/), "export filename from the title (v8.1.0) " + E(`exportFileName(__sc, "xlsx")`));
   ok(E(`__sc.rows.length`) === E(`_asRows.length`), "export: same number of rows");
   ok(/UBank/.test(E(`__sc.coverage`)), "export summary says what it covers");
   ok(E(`document.getElementById("dmenu-export-sub")?.textContent`) === `${E("_asRows.length")} transactions · All time · Interest · UBank`, "menu sub-label on this page: " + E(`document.getElementById("dmenu-export-sub")?.textContent`));

@@ -36,6 +36,11 @@ setTimeout(() => {
     if (!xf || !xf.data || !xf.data.length) throw new Error("the export didn't produce a file");
     fs.writeFileSync(path.join(outDir, "vault-export.xlsx"), Buffer.from(xf.data));
     fs.writeFileSync(path.join(outDir, "vault-export.csv"), cf.data, "utf8");
+    // v8.1.0 (#22): a filtered export whose Net is negative (Nov 2026: $7.91 in, $50.00 out)
+    w.eval(`switchTab("all"); asF = asBlank(); asF.dates = ["m:2026-11"]; asRender();
+            window.__nf = exportBuild(exportScope(), "xlsx");`);
+    if (!w.__nf || !w.__nf.data || !w.__nf.data.length) throw new Error("the November export didn't produce a file");
+    fs.writeFileSync(path.join(outDir, "vault-export-negative-net.xlsx"), Buffer.from(w.__nf.data));
     const ver = w.document.getElementById("about-version-meta").textContent.trim();
     fs.writeFileSync(path.join(outDir, "export-info.json"), JSON.stringify({
       appVersion: ver, appFileName: xf.name, csvFileName: cf.name, sheets: ["Summary", "Transactions"], sheetjs: w.XLSX.version, made: new Date(NOW).toISOString(),
