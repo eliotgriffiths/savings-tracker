@@ -103,7 +103,8 @@ setTimeout(async () => {
     ok(A.E("accounts[0].name") === "UBankSecretName" && A.E("goals[0].name") === "GoalSecretName" && A.E("recurRules.some(r => r.name === 'RuleSecretName')"), "accounts, goals and rules are back");
     ok(A.E(`getAIKey("anthropic")`) === AIKEY && A.E("asRecent[0]") === "txid3 search", "the AI key and recent searches are back");
     ok(A.E("vaultEncActive") === true && A.E("!!vaultEncKey") && A.E("!!vaultRecovKey"), "encryption stays on, with the password and recovery key ready");
-    ok(/\$1,0\d\d\.\d\d/.test(A.d.getElementById("grand-net").textContent), "the totals are drawn after opening");
+    // v8.1.0: the real clock adds the monthly rule's posts as months pass, so any four-figure total
+    ok(/\$1,\d{3}\.\d\d/.test(A.d.getElementById("grand-net").textContent), "the totals are drawn after opening: " + A.d.getElementById("grand-net").textContent);
 
     // ── Backups straight after a restart are encrypted (they were written unencrypted) ──
     A.add("new2"); await A.sync(); await sleep(30);

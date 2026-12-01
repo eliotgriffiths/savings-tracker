@@ -81,15 +81,14 @@ setTimeout(() => {
   // 4. Summary cards: since v8.0.0 there's one set (Transactions'), with the count lines, centred
   w.eval("navTab('list')");
   const plural = n => n + " transaction" + (n === 1 ? "" : "s");
-  const nIn = w.eval("vhAllTx().filter(t => t.kind !== 'wit').length"), nOut = w.eval("vhAllTx().filter(t => t.kind === 'wit').length");
-  ok(txt(d.getElementById("as-in-c")) === plural(nIn), "Saved card counts its transactions: " + txt(d.getElementById("as-in-c")));
-  ok(txt(d.getElementById("as-out-c")) === plural(nOut), "Withdrawn card counts its transactions: " + txt(d.getElementById("as-out-c")));
-  ok(txt(d.getElementById("as-net-c")) === "surplus", "Net card says surplus");
+  // v8.1.0 (#23): the cards left Transactions; the Total row counts what's listed
+  const all = w.eval("vhAllTx().length"), foot = () => txt(d.getElementById("as-foot-label"));
+  ok(!d.getElementById("as-in-c") && foot() === `Total (${all.toLocaleString()} entries)`, "no cards; the Total row counts the transactions: " + foot());
   w.eval("asF.accs = ['ing']; render()");
-  const ingIn = w.eval("Object.values(data).reduce((s, y) => s + y.saved.filter(r => (r[6] || getDefaultAccountId()) === 'ing').length, 0)");
-  ok(txt(d.getElementById("as-in-c")) === plural(ingIn), "…and follows the account filter: " + txt(d.getElementById("as-in-c")));
+  const ingN = w.eval("vhAllTx().filter(t => t.accId === 'ing').length");
+  ok(foot() === `Total (${ingN.toLocaleString()} entries)`, "…and follows the account filter: " + foot());
   w.eval("asF.accs = []; render()");
-  ok(txt(d.getElementById("as-in-c")) === plural(nIn), "…and back for all accounts");
+  ok(foot() === `Total (${all.toLocaleString()} entries)`, "…and back for all accounts");
   ok(!d.getElementById("year-summary"), "the list's second set of cards is gone");
   ok(/\.as-sum \{ text-align: center; \}/.test(css), "the cards are centred");
   ok(/@media \(max-width: 380px\) \{[^@]*\.as-sum \.v \{ font-size: 15px; \}/.test(css), "below 380 px the figures drop to 15 px, so six-figure amounts fit");

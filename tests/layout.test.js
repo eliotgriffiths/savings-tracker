@@ -61,7 +61,8 @@ setTimeout(async () => {
   $("#tb-menu").click();
   ok(!$("#menu-sheet").classList.contains("open"), "tapping Menu again closes it");
   ok(/#main \{ padding-bottom: calc\(\d+px \+ env\(safe-area-inset-bottom/.test(html), "the page leaves room under the bar");
-  ok(/#vh-search-corner \{ display: none; \}/.test(html), "Home's own search icon is hidden on a phone");
+  // v8.1.0 (queue #11): Home's quick-find is back on the phone (it was hidden from v6.14.0 to v8.0.0)
+  ok(!/#vh-search-corner \{ display: none; \}/.test(html), "Home's own search icon shows on a phone (v8.1.0)");
 
   // ── N6: Menu ─────────────────────────────────────────────────────────────
   const sections = $$("#menu-sheet .menu-section-label").map(txt);
@@ -105,7 +106,7 @@ setTimeout(async () => {
   // tested in v8_0_0.test.js ─────────────────────────────────────────────
   ok(!$("#year-sheet") && !$("#fy-title") && E(`typeof openPeriodSheet`) === "undefined", "no period picker");
   E(`switchTab("all"); asOpenSheet();`);
-  ok(!!$("#as-s-dates") && $$("#as-s-dates optgroup").length === E(`Object.keys(data).length`) + 2, "Dates in Filters: Quick, one section per year, Custom");
+  ok(!!$("#as-s-dates") && $$("#as-s-dates optgroup").length === E(`Object.keys(data).length`) + 2, "Dates in Filters: Quick, Years, one section per year (v8.1.0)");
   E(`asCloseSheet(false)`);
   ok(!/ysheet|confirmYsheetYear|renderYearSheet|menu-tx-|toggleMenuTxDropdown|toggleDesktopSettingsDropdown/.test(html), "the old Years sheet and menu dropdowns are gone (N12)");
 
