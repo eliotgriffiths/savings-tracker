@@ -33,6 +33,21 @@ const n = js => E(`vhAllTx().filter(t => ${js}).length`);
 const shown = () => E(`_asRows.length`);
 const fire = (el, type) => el.dispatchEvent(new w.Event(type, { bubbles: true }));
 const pick = (id, v) => { const s = $(id); s.value = v; fire(s, "change"); };
+// v8.1.2 (#2): the Dates panel replaced iPhone's own list. Ticks the rows in the panel until exactly
+// `vals` are ticked: Choose dates… first (so it fills from what's picked), then unticks, picks, All time.
+const dpSet = vals => {
+  E(`asDatesPanel(true)`);
+  const want = new Set(vals), was = new Set([...d.querySelectorAll("#as-dpanel [data-dp].on")].map(b => b.dataset.dp));
+  const order = v => v === "custom" && want.has(v) ? -1 : v === "all" ? 3 : v === "custom" ? 2 : want.has(v) ? 1 : 0;
+  [...new Set([...was, ...want])].filter(v => was.has(v) !== want.has(v)).sort((a, b) => order(a) - order(b)).forEach(v => {
+    if (v === "all" && !want.has("all")) return;            // All time unticks itself when something's picked
+    if (d.querySelector(`#as-dpanel [data-dp="${v}"]`).classList.contains("on") === want.has(v)) return;
+    d.querySelector(`#as-dpanel [data-dp="${v}"]`).click();
+  });
+};
+const dpGroups = () => [...d.querySelectorAll("#as-dpanel [data-group]")].map(g => g.dataset.group);
+const dpOpts = g => [...d.querySelectorAll(`#as-dpanel [data-group="${g}"] [data-dp]`)].map(b => ({ value: b.dataset.dp, textContent: b.textContent }));
+
 
 setTimeout(async () => {
   E(SEED);
@@ -97,26 +112,28 @@ setTimeout(async () => {
 
   // Dates: the native menu's options
   E(`asOpenSheet()`);
-  const dsel = $("as-s-dates");
+  const dsel = $("as-dpanel");
   // v8.1.0 (queue #1, #2): Quick (Choose dates… last, no Last 30 days), then Years, then each
   // year's months only. No Custom section, no "Whole year". Moved from v8.0.0's menu checks.
-  const groups = [...dsel.querySelectorAll("optgroup")].map(g => g.label);
+  // v8.1.2 (#2): the same sections, now in the styled Dates panel.
+  const groups = dpGroups();
   ok(groups[0] === "Quick" && groups[1] === "Years" && !groups.includes("Custom"), "Quick, then Years, no Custom: " + groups);
   ok(JSON.stringify(groups.slice(2)) === JSON.stringify(E(`Object.keys(data).sort().reverse().map(yearLabel)`)), "then one section per year, newest first (calendar)");
-  ok(JSON.stringify([...dsel.querySelectorAll('optgroup[label="Years"] option')].map(o => o.value)) === JSON.stringify(E(`Object.keys(data).sort().reverse().map(k => "y:" + k)`))
-     && dsel.querySelector('optgroup[label="Years"] option').textContent === "2026", "the whole years, newest first, named as the row shows them");
-  const y26 = [...dsel.querySelectorAll("optgroup")][2];
-  ok([...y26.querySelectorAll("option")].every(o => /^m:/.test(o.value)) && y26.querySelector("option").value === "m:2026-11"
-     && [...y26.querySelectorAll("option")].some(o => o.textContent === "October 2026") && !/Whole year/.test(dsel.textContent), "each year's months only, newest first");
-  ok([...dsel.querySelectorAll('optgroup[label="Quick"] option')].map(o => o.textContent).join() === "This month,Last month,This year,Last year,All time,Choose dates…", "quick picks (calendar), Choose dates… last");
-  ok($("as-s-dates").className === "as-rsel" && /\.as-rsel \{[^}]*font-size:16px/.test(html) && /\.as-rsel \{[^}]*opacity:0/.test(html), "invisible 16 px native menus over the rows");
+  ok(JSON.stringify(dpOpts("Years").map(o => o.value)) === JSON.stringify(E(`Object.keys(data).sort().reverse().map(k => "y:" + k)`))
+     && dpOpts("Years")[0].textContent === "2026", "the whole years, newest first, named as the row shows them");
+  const y26 = dpOpts(groups[2]);
+  ok(y26.every(o => /^m:/.test(o.value)) && y26[0].value === "m:2026-11"
+     && y26.some(o => o.textContent === "October 2026") && !/Whole year/.test(dsel.textContent), "each year's months only, newest first");
+  ok(dpOpts("Quick").map(o => o.textContent).join() === "This month,Last month,This year,Last year,All time,Choose dates…", "quick picks (calendar), Choose dates… last");
+  // v8.1.2: Dates opens its panel; the other rows keep their invisible 16 px native menus
+  ok($("as-s-amount").className === "as-rsel" && !$("as-s-dates") && /\.as-rsel \{[^}]*font-size:16px/.test(html) && /\.as-rsel \{[^}]*opacity:0/.test(html), "invisible 16 px native menus over the rows (Dates opens its panel)");
   ok(d.querySelectorAll("#as-f-body .as-frow").length === 4 && [...d.querySelectorAll("#as-f-body .as-frow-t")].map(e => e.textContent).join() === "Dates,Amount,Number search,Recurring", "rows: Dates, Amount, Number search, Recurring");
   ok(!d.querySelector("#as-f-body .as-note") && !/Pick any combination/.test($("as-f-body").textContent), "no hint lines");
   // Choose dates…: folds open, filled from the dates already picked
-  pick("as-s-dates", "m:2026-10");
+  dpSet(["m:2026-10"]);
   ok($("as-v-dates").textContent === "October 2026" && $("as-v-dates").classList.contains("set"), "the row shows the pick in gold");
   ok($("as-fold-dates").classList.contains("folded"), "the date fields stay folded");
-  pick("as-s-dates", "custom");
+  dpSet(["custom"]);
   ok(!$("as-fold-dates").classList.contains("folded") && $("as-fold-dates").classList.contains("vp-fold"), "Choose dates… folds its fields in (vpFold)");
   // v8.1.0 (queue #4): the fields are the first range's
   ok($("as-rf-0").value === "2026-10-01" && $("as-rt-0").value === "2026-10-31", "filled from the dates already picked");
@@ -127,14 +144,15 @@ setTimeout(async () => {
   E(`asCloseSheet(false)`);
   // FY mode: Last FY, This calendar year, sections per FY
   E(`yearMode = "financial"; fyStartMonth = 7; fyStartDay = 1; data = (() => { const all = vhAllTx(); const out = {}; all.forEach(t => { const k = yearKeyForDate(t.date); out[k] = out[k] || { saved: [], removed: [] }; }); for (const y in data) for (const tab of ["saved", "removed"]) data[y][tab].forEach(r => out[yearKeyForDate(r[0])][tab].push(r)); return out; })(); _dataVersion++; _invalidateYearCache(); asOpenSheet();`);
-  const q2 = [...$("as-s-dates").querySelectorAll('optgroup[label="Quick"] option')].map(o => o.textContent).join();
+  E(`asOpenSheet()`);
+  const q2 = dpOpts("Quick").map(o => o.textContent).join();
   ok(q2 === "This month,Last month,This FY,Last FY,This calendar year,All time,Choose dates…", "FY: This FY, Last FY (kept), This calendar year: " + q2);
-  ok([...$("as-s-dates").querySelectorAll("optgroup")][2].label === E(`yearLabel("26-27")`) && $("as-s-dates").querySelector('optgroup[label="Years"] option').textContent === "FY 2026-27", "Years and sections per FY by the year format (v8.1.0)");
-  pick("as-s-dates", "lastyear");
+  ok(dpGroups()[2] === E(`yearLabel("26-27")`) && dpOpts("Years")[0].textContent === "FY 2026-27", "Years and sections per FY by the year format (v8.1.0)");
+  dpSet(["lastyear"]);
   ok($("as-show").textContent === `Show ${n(`t.date >= "2025-07-01" && t.date <= "2026-06-30"`)} results`, "Last FY = 1 Jul 2025 – 30 Jun 2026");
-  pick("as-s-dates", "y:25-26");
+  dpSet(["y:25-26"]);
   ok($("as-show").textContent === `Show ${n(`t.year === "25-26"`)} results` && $("as-v-dates").textContent === "FY 2025-26", "a whole FY by its bucket");
-  pick("as-s-dates", "cal");
+  dpSet(["cal"]);
   ok($("as-show").textContent === `Show ${n(`t.date.startsWith("2026")`)} results`, "This calendar year");
   $("as-show").click();
   ok(chips()[0] === "This calendar year", "its chip");

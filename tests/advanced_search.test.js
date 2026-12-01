@@ -116,7 +116,8 @@ setTimeout(() => {
   ok(E(`document.querySelectorAll("#as-body tr").length`) === ing, "one row per result");
   const r0 = w.document.querySelector("#as-body tr");
   ok(r0.dataset.date && r0.dataset.type && r0.dataset.year && r0.dataset.txId, "rows carry what the edit popup needs");
-  ok(r0.querySelector("td.tx-account-cell .tx-acc-dot-cell") && r0.querySelector("td.tx-type-cell .type-pill") && r0.querySelector("td.num"), "same cells as the transaction list");
+  // v8.1.2 (#1): the account dot became a pill
+  ok(r0.querySelector("td.tx-account-cell .acc-pill") && r0.querySelector("td.tx-type-cell .type-pill") && r0.querySelector("td.num"), "same cells as the transaction list");
 
   // ── sort shared with the list ──
   reset();
