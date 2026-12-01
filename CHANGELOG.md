@@ -10,6 +10,41 @@ Version numbers follow [Semantic Versioning](https://semver.org/) and were assig
 
 The first release is v1.0.0. A major bump resets minor and patch to 0, a minor bump resets patch to 0, and patch rolls over into the next minor after .99. Types marked \* are judgement calls, explained in [Notes](#notes) at the end.
 
+## v8.1.1 — 2026-12-01
+
+Patch · `a7eb0ba`
+
+- Backup status on an empty app offers "Reconnect existing Vault", which opens every backup place (not just Google Drive), and "Set up new backup"
+- Loading a Vault file from a network location or a local file into an empty app no longer asks whether to merge or replace
+
+## v8.1.0 — 2026-12-01
+
+Minor · `43e0f93`
+
+- Dates in Filters: Choose dates… is now in Quick, whole years have their own section, and each year lists its months
+- Last 30 days has left the Quick picks; type "last 30 days" instead
+- Pick several dates at once, such as two Octobers to compare. A transaction shows if it's in any of them, and each has its own chip
+- Choose dates… can hold several date ranges: + Add range adds one, ✕ removes one
+- Search for several amounts at once: "250 50" finds either, and a year like 2026 still narrows
+- Type a period: "last 6 months", "past 2 weeks", "this year", "last month", "today", "yesterday"
+- Type dates the way Vault shows them: "18 nov", "18/11/2026", "nov 2026"
+- Type a withdrawal the way the list shows it: "-139.07"
+- Type a financial year: "fy26", "2025-26". If Vault shows calendar years, it offers to switch
+- Amount ranges: "over 100", "under 50", "100-500", "between 100 and 500"
+- "50" finds $50, $150 and $1,250 before $139.50; "50c" or ".50" finds the cents
+- Currencies: "£50", "50 pounds", "gbp50" find pounds; "$50" finds every dollar account; "AU$50" or "aud 50" finds Australian dollars; "1.200,50" is 1,200.50
+- Commas between words work in search ("ing, june"), a full stop at the end doesn't count, and small words like "in", "or" and "the" are ignored next to other words
+- Accents don't matter ("cafe" finds Café), and "ing sav" finds ING Savings as you type
+- More words: "once", "earned", "removed", "regular" and others
+- A word Vault can't search for now shows straight away, with "Did you mean": "nng" suggests ING
+- The "Remove …" suggestions show the right count, and two unrecognised words are removed together
+- Tap a transaction's Deposit, Interest or Withdrawal tag to show only that type; ✕ on its chip shows them all again
+- Transactions no longer has the Saved / Withdrawn / Net cards: the total is in the Total row under the list
+- Home's 🔍 quick find is back on the phone, and the keyboard opens straight away
+- Print and Export of a filtered list are titled "Transactions" (or the dates), not "All transactions", and so is the file name
+- Exported spreadsheets show a negative Net with one minus sign in Numbers
+- iPhone: the top bar should no longer look half blurred when the page is at the top
+
 ## v8.0.0 — 2026-11-20
 
 Major · `3806391`
