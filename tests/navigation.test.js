@@ -123,7 +123,8 @@ setTimeout(async () => {
   const btns = () => [...d.querySelectorAll("#ss-now-btns button")].map(b => b.textContent);
   E(`setSaveStatus("warn", "No backup"); openSaveStatusLegend()`);
   ok(/No backup/.test(d.getElementById("ss-now").textContent), "the popup leads with the current status");
-  ok(JSON.stringify(btns()) === '["Set up backup","Use Google Drive","Done"]', "No backup offers Set up backup, then Google Drive (v6.16.1): " + btns());
+  // v8.1.1 (#1): Save & backup offers every place, so the Google-only shortcut went
+  ok(JSON.stringify(btns()) === '["Set up backup","Done"]', "No backup offers Set up backup (v8.1.1): " + btns());
   ok(d.querySelector("#ss-now-btns .pbtn-primary").textContent === "Set up backup", "…as the primary button");
   ok(d.getElementById("ss-legend-body").classList.contains("folded"), "the full legend is folded away");   // v6.17.1: a fold, not a <details>
   E(`closeSaveStatusLegend(); setSaveStatus("err", "Sync failed"); openSaveStatusLegend()`);

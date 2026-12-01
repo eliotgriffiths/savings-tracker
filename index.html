@@ -1119,6 +1119,11 @@
   .as-fbtn.on .as-badge { display:inline-flex; }
   /* v8.0.0: the chips wrap (the pinned bar re-measures), led by "Showing"; each search word is a chip */
   .as-chips { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:10px 0 2px; }
+  /* v8.1.0 (#16): a typed financial year in calendar mode offers the Year format tray */
+  .as-fy-note { display:flex; align-items:center; gap:6px; padding:6px 0 2px; font-size:12.5px; color:var(--text-2); }
+  .as-fy-note .go { background:none; border:none; padding:6px 2px; color:var(--accent); font:inherit; font-weight:600; cursor:pointer; }
+  .as-fy-note .x { position:relative; margin-left:auto; background:none; border:none; color:var(--text-3); font-size:17px; line-height:1; padding:4px 6px; cursor:pointer; }
+  .as-fy-note .x::after { content:""; position:absolute; inset:-11px; }
   .as-chips-lab { font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-3); margin-right:2px; }
   .as-chip { max-width:100%; min-width:0; display:inline-flex; align-items:center; gap:4px; height:30px; padding:0 4px 0 11px; border-radius:15px; background:color-mix(in srgb, var(--accent) 10%, transparent); border:1px solid var(--gold-dim); color:var(--gold); font-size:12.5px; font-weight:500; white-space:nowrap; box-sizing:border-box; }
   .as-chip-l { overflow:hidden; text-overflow:ellipsis; min-width:0; }
@@ -1190,6 +1195,18 @@
   .as-rsel { position:absolute; inset:0; width:100%; height:100%; opacity:0; font-size:16px; cursor:pointer; -webkit-appearance:none; appearance:none; border:none; background:transparent; color:var(--text-1); }
   .as-rsel option, .as-rsel optgroup { background:var(--bg2); color:var(--text-1); }
   .as-ffold .as-range { display:flex; gap:10px; padding:2px 20px 14px; }
+  /* v8.1.0: several date ranges, each with a ✕, and "+ Add range" under them */
+  .as-rrow .as-range { padding-bottom:10px; align-items:flex-end; }
+  .as-rrow .as-inp input { padding:0 10px; }
+  .as-rx { flex:0 0 32px; height:48px; background:none; border:none; color:var(--text-3); font-size:20px; line-height:1; cursor:pointer; padding:0; -webkit-tap-highlight-color:transparent; }
+  .as-addrange { display:block; margin:0 20px 14px; padding:6px 0; background:none; border:none; color:var(--gold); font-size:13.5px; font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer; }
+  /* On a computer the Dates row opens a list of the same picks (a multiple menu is a list box there) */
+  .as-dlist { padding:0 20px 12px; }
+  .as-dlist h5 { margin:10px 0 8px; font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-3); }
+  .as-dchips { display:flex; flex-wrap:wrap; gap:6px; }
+  .as-dchip { height:34px; padding:0 12px; border-radius:9px; background:var(--bg3); border:1px solid var(--border); color:var(--text-2); font-size:13px; font-family:'DM Sans',sans-serif; cursor:pointer; }
+  .as-dchip.on { background:color-mix(in srgb, var(--gold) 14%, transparent); border-color:color-mix(in srgb, var(--gold) 60%, transparent); color:var(--gold); }
+  @media (hover: hover) and (pointer: fine) { #as-s-dates { pointer-events:none; } }
   .as-fgrp { padding:14px 20px 16px; border-top:1px solid var(--border); }
   .as-fgrp h4 { margin:0 0 10px; font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-3); }
   .as-ftypes { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
@@ -1233,6 +1250,10 @@
   .type-pill.dep { background: var(--green-dim); color: var(--green); }
   .type-pill.wit { background: var(--red-dim);   color: var(--red); }
   .type-pill.int { background: color-mix(in srgb, var(--interest) 12%, transparent); color: var(--interest); }
+  /* v8.1.0 (#23): Transactions' pills are buttons that filter by their type; a bigger touch area */
+  button.type-pill { position: relative; border: none; font-family: inherit; line-height: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  button.type-pill::after { content: ""; position: absolute; inset: -9px -6px; }
+  @media (hover:hover) { button.type-pill:hover { filter: brightness(1.2); } }
 
   /* ── Account pills (filter strip) ── */
   /* Global button press feedback. Triggered via a JS-added .btn-press class
@@ -2062,8 +2083,22 @@
     }
     #tb-add:active { transform: scale(0.95); }
     .menu-version { text-align: center; font-size: 11px; color: var(--text-3); padding: 14px 0 calc(10px + env(safe-area-inset-bottom, 0px)); letter-spacing: 0.04em; }
-    /* Search is on Transactions, in the bar, so Home's own search icon goes (rules §9) */
-    #vh-search-corner { display: none; }
+    /* v8.1.0 (queue #11): Home's 🔍 is back on the phone. Long results scroll inside the drop,
+       never under the tab bar. */
+    #home-panel .vh-search-list { max-height: min(50vh, 400px); overflow-y: auto; overscroll-behavior: none; }
+    /* …and the drop fits between the screen's edge and the ⋮ button (38 px + 8 px gap), as the field does */
+    #home-panel .vh-search-corner .vh-search-drop { width: min(340px, calc(100vw - 32px - 46px)); }
+  }
+
+  /* v8.1.0 (queue #13): iOS 26 blurs the top of the page under the status bar unless a fixed,
+     full-width box covers the top edge; WebKit then fills the status bar with that box's
+     background colour. This one paints nothing (background-clip: text, no text) and takes no
+     taps. Its colour: the top bar's while the bar is under the status bar, the page's after. */
+  #ios-top-strip { display:none; }
+  @media (max-width: 640px) {
+    #ios-top-strip { display:block; position:fixed; top:0; left:0; right:0; height:11px; z-index:120; pointer-events:none;
+      background-color:var(--bg1); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    #ios-top-strip.past { background-color:var(--bg0); }
   }
 
   /* ── Settings (v6.16.1): a panel; it sits under the popups it opens ── */
@@ -4597,13 +4632,9 @@
           <div class="as-recent" id="as-recent"></div>
         </div>
         <div class="as-chips" id="as-chips" style="display:none"></div>
+        <div class="as-fy-note" id="as-fy-note" style="display:none"></div>
       </div>
 
-      <div class="as-summary">
-        <div class="as-sum in"><div class="l" id="as-in-l">Saved</div><div class="v" id="as-in"></div><div class="c" id="as-in-c"></div></div>
-        <div class="as-sum out"><div class="l" id="as-out-l">Withdrawn</div><div class="v" id="as-out"></div><div class="c" id="as-out-c"></div></div>
-        <div class="as-sum net"><div class="l" id="as-net-l">Net</div><div class="v" id="as-net"></div><div class="c" id="as-net-c"></div></div>
-      </div>
       <div class="as-rate-note" id="as-rate-note" style="display:none"></div>
 
       <div class="as-results">
@@ -8784,7 +8815,7 @@ const SS_NOW = {
   "Reconnecting…":     { tone: "busy", text: "Restoring your backup connection after opening Vault." },
   "Fetching rates…":   { tone: "busy", text: "Getting today's exchange rates." },
   "No backup":         { tone: "warn", text: "Your data is only in this browser. If its storage is cleared, it's gone.",
-                         btn: ["Set up backup", () => { closeSaveStatusLegend(); setTimeout(openSetup, 50); }] },
+                         btn: ["Set up backup", () => ssOpenSetup()] },
   "Permission needed": { tone: "warn", text: "Vault lost access to your backup file after a restart.",
                          btn: ["Reconnect file", () => { closeSaveStatusLegend(); reauthoriseLocalFile(); }] },
   "Reconnect Drive":   { tone: "warn", text: "Google ended Vault's sign-in to your Drive. Your data here is safe. Reconnect to carry on backing up to the same file.",
@@ -8807,8 +8838,13 @@ function ssNowInfo() {
   const key = label.replace(/ · encrypted$/, "");
   const info = Object.assign({}, SS_NOW[key] || { tone: "busy", text: "" });
   if (key === "No backup" || !key) {
-    // One tap back to a Drive backup — the usual way back after a browser clears Vault
-    info.alt = [vaultIsEmpty() ? "Restore from Google Drive" : "Use Google Drive", () => { closeSaveStatusLegend(); connectGoogleDrive(); }];
+    // v8.1.1 (#1): an empty app (a new or cleared browser) is usually coming back to a Vault it
+    // already has, wherever it's kept, so the one button opens the backup places (Save & backup);
+    // connecting there loads the file without asking. With data here it stays "Set up backup".
+    // (Was "Restore from Google Drive" / "Use Google Drive", which offered Drive only.)
+    // (Eliot, 20:37) A new user who taps the pill gets "Set up new backup" beside it: the same
+    // screen, where a place with no Vault file just starts backing up there.
+    if (vaultIsEmpty()) { info.btn = ["Reconnect existing Vault", () => ssOpenSetup()]; info.alt = ["Set up new backup", () => ssOpenSetup()]; }
     if (_storagePersisted === false) info.text += " Your browser hasn't agreed to keep Vault's data for good, so it could clear it to free up space.";
   }
   return { label: label || "No backup", enc, ...info,
@@ -8842,6 +8878,9 @@ function openSaveStatusLegend() {
   document.body.style.overflow = "hidden";
 }
 
+// Save & backup from Backup status, in the same task, so it slides in sideways on a phone with ‹
+// back to Backup status (VP_REOPEN), rather than closing one tray and opening another (rules §6).
+function ssOpenSetup() { closeSaveStatusLegend(); openSetup(); }
 function closeSaveStatusLegend() {
   document.getElementById("save-status-legend-popup").classList.add("hidden");
   document.body.style.overflow = "";
@@ -9451,7 +9490,8 @@ async function loadFromLocalFile() {
       setLocalFileStatus("File appears empty or invalid.", "error"); return;
     }
 
-    const choice = await showDriveMergeDialog(
+    // v8.1.1 (#2): nothing here to merge or keep, so just load it
+    const choice = vaultIsEmpty() ? "overwrite-app" : await showDriveMergeDialog(
       "Existing Vault file found",
       "A Vault file was found at this location. How would you like to proceed?"
     );
@@ -10573,7 +10613,8 @@ async function loadFromNAS() {
     const { data: rawData, tombstones: remoteTombstones, ...settings } = unwrapPayload(parsed);
     const safe = sanitiseData(rawData);
     if (!safe || !Object.keys(safe).length) { setNASStatus("Server file appears empty or invalid.", "error"); return; }
-    const choice = await showDriveMergeDialog(
+    // v8.1.1 (#2): nothing here to merge or keep, so just load it
+    const choice = vaultIsEmpty() ? "overwrite-app" : await showDriveMergeDialog(
       "Existing Vault file found on server",
       "A Vault file already exists on your network location. How would you like to proceed?"
     );
@@ -11186,7 +11227,8 @@ async function disconnectAllBackupsAndReadData() {
 // Only fires if the old snapshot contains meaningful transaction data.
 async function applyOldBackupMergeChoice(snapshot) {
   if (!snapshot || !snapshot.data || !Object.keys(snapshot.data).length) return;
-  const choice = await showDriveMergeDialog(
+  // v8.1.1 (#2): with nothing in the app, the old place's data is all there is: load it
+  const choice = vaultIsEmpty() ? "overwrite-app" : await showDriveMergeDialog(
     "Data found in previous backup",
     "Your previous backup location had existing data. How would you like to handle it?"
   );
@@ -13533,18 +13575,192 @@ function vhParseToken(tok) {
 //   • words of the same kind mean either — "ing ubank" is both accounts
 //   • a plain number matches any amount containing those digits, ranked
 //     exact → starts with → contains; "=50" is exact and "~50" contains (v8.0.0), else
-//     Transactions' Number search decides. Every number word must match (amounts AND,
-//     since one amount can't be two numbers). A year-like number also means its dates
+//     Transactions' Number search decides. v8.1.0: numbers mean either ("250 50"), but a
+//     year-like number narrows on its own and also means its dates ("250 2026"); a minus
+//     in front is a withdrawal of that amount ("-139.07")
+//   • v8.1.0: dates as Vault shows them ("18 nov", "18/11/2026", "nov 2026") and periods
+//     ("last 6 months", "this year", "today") are one date word over their span
 //   • whole fixed words (deposits, interest, saved, recurring, june…) beat an account
 //     whose name only starts with or contains them; an account matches at its best tier
 //     only, so "ing" is ING and not the "ing" inside "Savings" (v8.0.0)
 //   • multi-word account names ("ING Savings") are recognised whole
 //   • a word that's none of these matches nothing, so a typo shows as such
+//   • v8.1.0 (#14–#21): commas and semicolons split words, a trailing full stop doesn't count,
+//     accents don't count ("cafe" finds "Café"); small linking words ("in", "or", "the") are
+//     ignored next to other words; "fy26" / "2025-26" are financial years; "50c" and ".50" are
+//     cents; "over 100", "100-500" are ranges; "£50", "50 pounds", "gbp50" narrow to that
+//     currency ("$" to every dollar currency you hold); "1.200,50" is 1,200.50
 // Scores feed Home's relevance order and Advanced Search's "closest first".
-const VH_EXACT = 3, VH_PREFIX = 2, VH_CONTAINS = 1;
+const VH_EXACT = 3, VH_PREFIX = 2, VH_CONTAINS = 1, VH_CENTS = 0.5;
 const VS_TYPE_WORDS = [["deposit", "dep"], ["interest", "int"], ["withdrawal", "wit"]];
 // v8.0.0 (plan finding 21): the other whole words for the types. "saved" is deposits and interest.
-const VS_TYPE_WHOLE = { deposits: ["dep"], withdrawals: ["wit"], withdraw: ["wit"], withdrawn: ["wit"], saved: ["dep", "int"] };
+// v8.1.0 (#18): more words for the types.
+const VS_TYPE_WHOLE = { deposits: ["dep"], withdrawals: ["wit"], withdraw: ["wit"], withdrawn: ["wit"], saved: ["dep", "int"],
+  deposited: ["dep"], interests: ["int"], earned: ["int"], removed: ["wit"], withdrew: ["wit"], withdrawing: ["wit"] };
+const VS_REC_WORDS = { recurring: "rec", regular: "rec", repeating: "rec", automatic: "rec", "one-off": "one", oneoff: "one", once: "one" };
+// v8.1.0 (#15): small linking words, ignored in a search with other words (unless an account is called that).
+const VS_LINK = new Set(["and", "or", "&", "in", "on", "at", "from", "for", "of", "to", "the", "with", "by", "during"]);
+
+// ─── Words as typed (v8.1.0, #14 and #20) ───────────────────────────────────
+// Accents and case don't count: "Café" and "cafe" are one word.
+function vsFold(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+// The words of a text, each with where it is in the text. Spaces split words, and so do commas
+// and semicolons (but not a comma inside a number: "1,250"); a full stop, ! or ? at the end of a
+// word doesn't count ("deposit." is deposit; "139.50" keeps its point). Its span keeps the mark,
+// so removing the word removes it too.
+function vsTokens(src) {
+  const out = [], s = String(src || "");
+  const re = /[^\s,;]+(?:,(?=\d)[^\s,;]*)*|[,;]+/g;
+  let m;
+  while ((m = re.exec(s))) {
+    if (/^[,;]+$/.test(m[0])) continue;
+    let w = m[0];
+    // a comma not between digits splits ("ing,june"); one between digits stays ("1,250")
+    const parts = w.split(/(?<!\d),|,(?!\d)/);
+    let off = m.index;
+    parts.forEach(p => {
+      const start = off; off += p.length + 1;
+      const t = p.replace(/[.!?]+$/, "");
+      if (t) out.push({ s: vsFold(t), start, end: start + p.length });
+    });
+  }
+  return out;
+}
+// An account's name as the search sees it: folded, its words as vsTokens makes them.
+function vsNameParts(name) { return vsTokens(name).map(t => t.s); }
+function vsNameNorm(name) { return vsNameParts(name).join(" "); }
+
+// ─── Money as typed (v8.1.0, #17, #19, #21) ─────────────────────────────────
+// A currency is a code ("gbp"), or "$" for every dollar currency you hold.
+const VS_DOLLARS = ["aud", "usd", "nzd", "cad", "hkd", "sgd", "twd", "fjd", "bnd", "bbd", "bsd", "bzd", "bmd", "jmd", "ttd", "xcd", "sbd", "nad", "lrd", "gyd", "kyd", "srd"];
+const VS_CUR_SIGNS = { "$": "$", "a$": "aud", "au$": "aud", "us$": "usd", "nz$": "nzd", "c$": "cad", "ca$": "cad", "hk$": "hkd",
+  "s$": "sgd", "sg$": "sgd", "nt$": "twd", "£": "gbp", "€": "eur", "¥": "jpy", "￥": "jpy", "₹": "inr", "₽": "rub", "₩": "krw", "r$": "brl" };
+const VS_CUR_WORDS = { pound: "gbp", pounds: "gbp", quid: "gbp", dollar: "$", dollars: "$", buck: "$", bucks: "$",
+  euro: "eur", euros: "eur", yen: "jpy", rupee: "inr", rupees: "inr" };
+const VS_CENT_WORDS = { c: "", cent: "", cents: "", "¢": "", p: "gbp", pence: "gbp", penny: "gbp" };
+// Codes recognised as words even with no account in them ("No GBP accounts"). Kept to common
+// ones, so everyday words that happen to be codes ("all", "top", "try") aren't taken.
+const VS_CODES = ["aud", "usd", "nzd", "cad", "gbp", "eur", "jpy", "cny", "hkd", "sgd", "inr", "chf", "sek", "nok", "dkk", "zar",
+  "krw", "thb", "idr", "myr", "php", "vnd", "brl", "mxn", "pln", "aed", "twd", "fjd", "czk", "huf", "ils", "sar"];
+const vsHeldCodes = () => [...new Set(accounts.map(a => String(a.currency || currencyCode).toLowerCase()))];
+// The codes a currency means among those you hold ("$" → each dollar currency you hold).
+function vsCurCodes(cur) {
+  const held = vsHeldCodes();
+  return cur === "$" ? held.filter(c => VS_DOLLARS.includes(c)) : held.includes(cur) ? [cur] : [];
+}
+function vsCurOk(t, cur) { return vsCurCodes(cur).includes(String(t.cur || "").toLowerCase()); }
+// "GBP", or "Dollars" ("AUD" when that's the only dollar currency you hold)
+function vsCurLabel(cur) {
+  if (cur !== "$") return cur.toUpperCase();
+  const c = vsCurCodes("$");
+  return c.length === 1 ? c[0].toUpperCase() : "Dollars";
+}
+const vsNoneLabel = cur => cur === "$" ? "No dollar accounts" : `No ${cur.toUpperCase()} accounts`;
+let _vsSymMemo = null;
+// Your accounts' own symbols ("kr", "zł"…) → their code
+function vsHeldSigns() {
+  const held = vsHeldCodes(), key = held.join(",");
+  if (_vsSymMemo && _vsSymMemo.key === key) return _vsSymMemo.map;
+  const map = {};
+  held.forEach(c => { try { const sg = vsFold(getCurrencySymbol(c.toUpperCase())); if (sg && !VS_CUR_SIGNS[sg] && !map[sg] && !/^[a-z]{3}$/.test(sg)) map[sg] = c; } catch {} });
+  _vsSymMemo = { key, map };
+  return map;
+}
+// What a mark next to a number means: { cur } (a currency), { cents, cur } or {} for none; null if it isn't one.
+function vsCurMark(x) {
+  if (!x) return {};
+  if (x === "¥" || x === "￥") { const h = vsHeldCodes(); return { cur: h.includes("cny") && !h.includes("jpy") ? "cny" : "jpy" }; }
+  if (VS_CUR_SIGNS[x]) return { cur: VS_CUR_SIGNS[x] };
+  if (VS_CUR_WORDS[x]) return { cur: VS_CUR_WORDS[x] };
+  if (x in VS_CENT_WORDS) return { cents: true, cur: VS_CENT_WORDS[x] || null };
+  if (/^[a-z]{3}$/.test(x) && (VS_CODES.includes(x) || vsHeldCodes().includes(x))) return { cur: x };
+  const hs = vsHeldSigns();
+  if (hs[x]) return { cur: hs[x] };
+  return null;
+}
+// A number as typed, with its currency or cents mark before or after it: "50", "$1,250", "£50",
+// "50€", "gbp50", "50aud", "A$50", "50c", "¢50", "50p", ".50", "1.200,50". Null if it isn't one.
+function vsMoney(body) {
+  const t = vsFold(body).replace(/\s+/g, "");
+  let pre, num, post;
+  const eu = /^(\D*?)(\d{1,3}(?:\.\d{3})+,\d{1,2})(\D*)$/.exec(t);      // European: 1.200,50
+  if (eu) { pre = eu[1]; num = eu[2].replace(/\./g, "").replace(",", "."); post = eu[3]; }
+  else {
+    const m = /^(\D*?)((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)(\D*)$/.exec(t);
+    if (!m) return null;
+    pre = m[1]; num = m[2].replace(/,/g, ""); post = m[3];
+  }
+  if (pre && post) return null;
+  const mk = vsCurMark(pre || post);
+  if (!mk) return null;
+  const val = parseFloat(num);
+  if (!isFinite(val)) return null;
+  if (mk.cents) return /^\d{1,2}$/.test(num) ? { raw: num, val: +num / 100, cur: mk.cur || null, cents: vsPad(+num), marked: true } : null;
+  // A decimal point and under a dollar: cents (".50", "0.50")
+  if (num.includes(".") && val < 1 && val > 0) return { raw: num, val, cur: mk.cur || null, cents: vsPad(Math.round(val * 100)), marked: !!(pre || post) };
+  return { raw: num, val, cur: mk.cur || null, cents: null, marked: !!(pre || post) };
+}
+// An amount word from a money reading (with the token's own marks)
+function vsMoneyWord(text, m, mark = "", wit = false) {
+  const w = { kind: "amt", text, raw: m.raw, val: m.val, exact: mark === "=", mark, wit,
+              year: (!wit && !m.marked && !m.cents && /^(19|20)\d{2}$/.test(m.raw)) ? m.raw : null };
+  if (m.cur) { w.cur = m.cur; if (!vsCurCodes(m.cur).length) w.none = true; }
+  if (m.cents) w.cents = m.cents;
+  return w;
+}
+// A range of amounts (#19): "over 100" (op "gt"), "under 50" ("lt"), "100-500" (both ends kept).
+function vsRangeWord(a, b, op) {
+  const cur = (a && a.cur) || (b && b.cur) || null;
+  let lo = null, hi = null, loX = false, hiX = false;
+  if (op === "gt") { lo = a.val; loX = true; }
+  else if (op === "lt") { hi = a.val; hiX = true; }
+  else { lo = Math.min(a.val, b.val); hi = Math.max(a.val, b.val); }
+  const w = { kind: "amt", range: [lo, hi], loX, hiX, raw: "", val: lo != null ? lo : hi, mark: "", exact: false, year: null };
+  if (cur) { w.cur = cur; if (!vsCurCodes(cur).length) w.none = true; }
+  return w;
+}
+// One token as an amount (marks, a minus, a currency, cents, ">100", "<50", "100-500"), or null.
+function vsAmtWord(tok) {
+  let mark = "", wit = false, body = tok;
+  const neg = /^([=~]?)[-−]([=~]?)(.+)$/.exec(body);
+  if (neg) {
+    if (neg[1] && neg[2]) return { kind: "unknown", text: tok };
+    mark = neg[1] || neg[2]; wit = true; body = neg[3];
+  } else if (body[0] === "=" || body[0] === "~") { mark = body[0]; body = body.slice(1); }
+  if (!mark && !wit) {
+    const gl = /^([<>])(.+)$/.exec(body);
+    if (gl) {
+      const m = vsMoney(gl[2]);
+      return m && !m.cents ? Object.assign(vsRangeWord(m, null, gl[1] === ">" ? "gt" : "lt"), { text: tok }) : { kind: "unknown", text: tok };
+    }
+    const hy = /^([^-]+)-([^-]+)$/.exec(body);                  // "100-500" (a day–month is a date, checked first)
+    if (hy) {
+      const a = vsMoney(hy[1]), b = vsMoney(hy[2]);
+      if (a && b && !a.cents && !b.cents) return Object.assign(vsRangeWord(a, b), { text: tok });
+    }
+  }
+  const m = vsMoney(body);
+  if (!m) return (mark || wit) ? { kind: "unknown", text: tok } : null;
+  return vsMoneyWord(tok, m, mark, wit);
+}
+
+// ─── Financial years typed (v8.1.0, #16) ────────────────────────────────────
+// "fy26", "fy2026", "fy 2025-26", "fy25-26", "2025-26" → that financial year, by the FY start,
+// whatever the year format. Returns the year it starts in, or 0.
+function vsFyFrom(s) {
+  const jan = fyStartMonth === 1 && fyStartDay === 1;
+  const yr = x => x.length === 2 ? 2000 + +x : +x;
+  let m = /^(\d{2}|\d{4})$/.exec(s || "");
+  if (m) { const y = yr(m[1]); return y >= 1990 && y <= 2099 ? (jan ? y : y - 1) : 0; }
+  m = /^(\d{2}|\d{4})-(\d{2}|\d{4})$/.exec(s || "");
+  if (m) { const a = yr(m[1]), b = yr(m[2]); return a >= 1990 && a <= 2099 && b === a + 1 ? a : 0; }
+  return 0;
+}
+function vsFyWord(text, y) {
+  const s = new Date(y, fyStartMonth - 1, fyStartDay), e = new Date(y + 1, fyStartMonth - 1, fyStartDay - 1);
+  const jan = fyStartMonth === 1 && fyStartDay === 1;
+  return { kind: "date", text, fy: true, win: [isoDate(s), isoDate(e)], label: jan ? `FY ${y}` : `FY ${y}-${String(y + 1).slice(-2)}` };
+}
 const VS_MONTHS_LONG = ["january","february","march","april","may","june","july","august","september","october","november","december"];
 const vsMonthName = m => VS_MONTHS_LONG[m][0].toUpperCase() + VS_MONTHS_LONG[m].slice(1);
 
@@ -13554,46 +13770,243 @@ function vsFixedWord(tok) {
   const ty = VS_TYPE_WORDS.find(([w]) => w === tok);
   if (ty) return { kind: "type", text: tok, t: ty[1], ts: [ty[1]], score: VH_EXACT };
   if (VS_TYPE_WHOLE[tok]) return { kind: "type", text: tok, t: VS_TYPE_WHOLE[tok][0], ts: VS_TYPE_WHOLE[tok], score: VH_EXACT };
-  if (tok === "recurring") return { kind: "rec", text: tok, want: "rec" };
-  if (tok === "one-off" || tok === "oneoff") return { kind: "rec", text: tok, want: "one" };
+  if (VS_REC_WORDS[tok]) return { kind: "rec", text: tok, want: VS_REC_WORDS[tok] };
   const m = VS_MONTHS_LONG.indexOf(tok);
   if (m >= 0) return { kind: "month", text: tok, m };
   return null;
 }
 
+// ─── Dates and periods typed in the search (v8.1.0, queue #8 and #9) ────────
+// A day and month the Australian way ("18/11", "18-11-2026", "18.11.2026"), a day next to a
+// month's name ("18 nov", "nov 18", "18th november 2026"), a month next to a year ("nov 2026"),
+// and periods ("last 6 months", "past 2 weeks", "this year", "today"). Each is one date word
+// over its span, like a multi-word account name, so its chip's ✕ removes the whole phrase.
+const VS_DIM = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const vsPad = n => String(n).padStart(2, "0");
+// Is this a real day? m is 1–12; with no year, 29 Feb counts.
+function vsValidDay(y, m, d) {
+  if (!(m >= 1 && m <= 12 && d >= 1)) return false;
+  return d <= (y == null ? VS_DIM[m - 1] : new Date(y, m, 0).getDate());
+}
+// A month's name, or its first 3+ letters ("nov", "sept"): the month (0–11), else -1.
+function vsMonthTok(tok) {
+  if (!tok || !/^[a-z]+$/.test(tok) || tok.length < 3) return -1;
+  return VS_MONTHS_LONG.findIndex(n => n.startsWith(tok));
+}
+const vsDayTok = tok => { const m = /^(\d{1,2})(st|nd|rd|th)?$/.exec(tok || ""); return m && +m[1] >= 1 && +m[1] <= 31 ? +m[1] : 0; };
+const vsYearTok = tok => /^(19|20)\d{2}$/.test(tok || "") ? +tok : 0;
+const vsCap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+function vsDayText(iso, withYear = true) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTH_NAMES_SHORT[m - 1]}${withYear ? " " + y : ""}`;
+}
+// "18 Nov 2026", "1 Oct – 31 Oct 2026", "21 May – 21 Nov 2026", "1 Dec 2025 – 5 Jan 2026"
+function vsRangeText(a, b) {
+  if (a === b) return vsDayText(a);
+  return (a.slice(0, 4) === b.slice(0, 4) ? vsDayText(a, false) : vsDayText(a)) + " – " + vsDayText(b);
+}
+function vsToday() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+// The same date `months` months before t; a day that month doesn't have is its last day
+// (31 Aug − 6 months → 28 Feb; 29 Feb − 1 year → 28 Feb).
+function vsMonthsBack(t, months) {
+  const y = t.getFullYear(), m = t.getMonth() - months;
+  return new Date(y, m, Math.min(t.getDate(), new Date(y, m + 1, 0).getDate()));
+}
+function vsYearStart(d, fy) {
+  if (!fy) return new Date(d.getFullYear(), 0, 1);
+  const s = new Date(d.getFullYear(), fyStartMonth - 1, fyStartDay);
+  return d >= s ? s : new Date(d.getFullYear() - 1, fyStartMonth - 1, fyStartDay);
+}
+const VS_UNITS = { day: "d", days: "d", week: "w", weeks: "w", month: "m", months: "m", year: "y", years: "y" };
+const VS_UNIT_NAME = { d: ["day", "days"], w: ["week", "weeks"], m: ["month", "months"], y: ["year", "years"] };
+const vsPeriodName = (w1, n, u) => `${vsCap(w1)} ${n} ${VS_UNIT_NAME[u][+n === 1 ? 0 : 1]}`;
+const vsPeriodFill = (w1, n, u) => `${w1} ${n} ${VS_UNIT_NAME[u][+n === 1 ? 0 : 1]}`;
+// Rolling (Eliot, 21 Nov): counts back from today and includes today. Days and weeks: today and
+// the N (N×7) − 1 days before it. Months and years: from the same date N months (years) ago.
+function vsPeriodWord(text, w1, n, u) {
+  const t = vsToday();
+  const s = u === "d" ? new Date(t.getFullYear(), t.getMonth(), t.getDate() - (n - 1))
+          : u === "w" ? new Date(t.getFullYear(), t.getMonth(), t.getDate() - (n * 7 - 1))
+          : vsMonthsBack(t, u === "y" ? n * 12 : n);
+  const win = [isoDate(s), isoDate(t)];
+  return { kind: "date", text, win, label: vsPeriodName(w1, n, u) + " · " + vsRangeText(win[0], win[1]) };
+}
+// Without a number the words mean what the Quick picks do: "last month" is the calendar month
+// before this one, "this year" the year in the year format, "this fy" the financial year.
+const vsNamedName = (w1, u) => vsCap(w1) + " " + (u === "month" ? "month" : (u === "fy" || yearMode === "financial") ? "FY" : "year");
+function vsNamedWindow(w1, u) {
+  const t = vsToday();
+  if (u === "month") {
+    const k = w1 === "this" ? 0 : -1;
+    return [isoDate(new Date(t.getFullYear(), t.getMonth() + k, 1)), isoDate(new Date(t.getFullYear(), t.getMonth() + k + 1, 0))];
+  }
+  let s = vsYearStart(t, u === "fy" || yearMode === "financial");
+  if (w1 === "last") s = new Date(s.getFullYear() - 1, s.getMonth(), s.getDate());
+  return [isoDate(s), isoDate(new Date(s.getFullYear() + 1, s.getMonth(), s.getDate() - 1))];
+}
+function vsNamedWord(text, w1, u) {
+  const win = vsNamedWindow(w1, u);
+  return { kind: "date", text, win, label: vsNamedName(w1, u) + " · " + vsRangeText(win[0], win[1]) };
+}
+const vsSg = (label, fill) => ({ label, fill, kind: "dates" });
+const vsPeriodSugg = (w1, n, u) => vsSg(vsPeriodName(w1, n, u), vsPeriodFill(w1, n, u));
+const vsNamedSugg = (w1, u) => vsSg(vsNamedName(w1, u), `${w1} ${u}`);
+const VS_PERIOD_START = {
+  last: () => [vsNamedSugg("last", "month"), vsNamedSugg("last", "year"), vsPeriodSugg("last", 30, "d")],
+  past: () => [vsPeriodSugg("past", 7, "d"), vsPeriodSugg("past", 30, "d"), vsPeriodSugg("past", 6, "m")],
+  this: () => [vsNamedSugg("this", "month"), vsNamedSugg("this", "year"), ...(yearMode === "financial" ? [] : [vsNamedSugg("this", "fy")])],
+};
+// A date word for a day: any year (md) or one day (iso).
+function vsDayWord(text, y, m, d) {
+  if (y == null) return vsValidDay(null, m, d) ? { kind: "date", text, md: vsPad(m) + "-" + vsPad(d), label: `${d} ${MONTH_NAMES_SHORT[m - 1]}` } : { kind: "unknown", text };
+  return vsValidDay(y, m, d) ? { kind: "date", text, iso: `${y}-${vsPad(m)}-${vsPad(d)}`, label: `${d} ${MONTH_NAMES_SHORT[m - 1]} ${y}` } : { kind: "unknown", text };
+}
+const vsMonthYearWord = (text, y, m) => ({ kind: "date", text, iso: `${y}-${vsPad(m + 1)}`, label: vsMonthName(m) + " " + y });
+
+// A period or date phrase starting at token i (only over words not used yet), or null.
+function vsPhraseAt(toks, used, i) {
+  const tk = k => (i + k < toks.length && !used[i + k]) ? toks[i + k].s : null;
+  const a = tk(0), b = tk(1), c = tk(2);
+  const span = (len, o) => Object.assign(o, { text: toks.slice(i, i + len).map(t => t.s).join(" "), start: toks[i].start, end: toks[i + len - 1].end, at: i, len });
+  const isN = s => /^\d{1,3}$/.test(s || "") && +s >= 1;
+  if ((a === "last" || a === "past") && isN(b) && c && VS_UNITS[c]) return span(3, vsPeriodWord("", a, +b, VS_UNITS[c]));
+  if ((a === "this" || a === "last") && (b === "month" || b === "year" || b === "fy")) return span(2, Object.assign(vsNamedWord("", a, b), b === "fy" ? { fy: true } : {}));
+  // v8.1.0 (#18): "one off" is One-off
+  if (a === "one" && b === "off") return span(2, { kind: "rec", want: "one" });
+  // v8.1.0 (#16): "fy 26", "fy 2026", "fy 2025-26"
+  if (a === "fy" && b && vsFyFrom(b)) return span(2, vsFyWord("", vsFyFrom(b)));
+  // v8.1.0 (#19): ranges — "over 100", "under 50", "more than 100", "between 100 and 500", "100 to 500"
+  const mo = x => { const r = x ? vsMoney(x) : null; return r && !r.cents ? r : null; };
+  if ((a === "over" || a === "above" || a === ">") && mo(b)) return span(2, vsRangeWord(mo(b), null, "gt"));
+  if ((a === "under" || a === "below" || a === "<") && mo(b)) return span(2, vsRangeWord(mo(b), null, "lt"));
+  if ((a === "more" || a === "less") && b === "than" && mo(c)) return span(3, vsRangeWord(mo(c), null, a === "more" ? "gt" : "lt"));
+  if (a === "between" && mo(b) && (c === "and" || c === "&" || c === "to") && mo(tk(3))) return span(4, vsRangeWord(mo(b), mo(tk(3))));
+  if (mo(a) && b === "to" && mo(c)) return span(3, vsRangeWord(mo(a), mo(c)));
+  // v8.1.0 (#17, #21): a number with its currency or cents as the next word ("50 pounds", "50 gbp",
+  // "50 cents", "50 p"), or a code or currency word before it ("gbp 50", "aud 50", "dollars 50")
+  if (a && b && /^[=~]?[-−]?[=~]?[\d.,]+$/.test(a) && /\d/.test(a)) {
+    const mk = vsCurMark(b);
+    if (mk && (mk.cur || mk.cents)) { const w = vsAmtWord(a + b); if (w && w.kind === "amt") return span(2, w); }
+  }
+  if (a && b && /^[a-z$£€¥]+\$?$/.test(a) && /^[\d.,]+$/.test(b) && /\d/.test(b)) {
+    const mk = vsCurMark(a);
+    if (mk && mk.cur) { const w = vsAmtWord(a + b); if (w && w.kind === "amt") return span(2, w); }
+  }
+  if (a === "today" || a === "yesterday") {
+    const t = vsToday(); if (a === "yesterday") t.setDate(t.getDate() - 1);
+    const iso = isoDate(t);
+    return span(1, { kind: "date", win: [iso, iso], label: vsCap(a) + " · " + vsDayText(iso) });
+  }
+  if (!a || !b) return null;
+  const d0 = vsDayTok(a), m0 = vsMonthTok(a), y0 = vsYearTok(a);
+  const d1 = vsDayTok(b), m1 = vsMonthTok(b), y1 = vsYearTok(b), y2 = vsYearTok(c);
+  if (d0 && m1 >= 0 && y2) return span(3, vsDayWord("", y2, m1 + 1, d0));          // 18 nov 2026
+  if (m0 >= 0 && d1 && y2) return span(3, vsDayWord("", y2, m0 + 1, d1));          // nov 18 2026
+  if (d0 && m1 >= 0) return span(2, vsDayWord("", null, m1 + 1, d0));              // 18 nov
+  if (m0 >= 0 && d1) return span(2, vsDayWord("", null, m0 + 1, d1));              // nov 18
+  if (m0 >= 0 && y1) return span(2, vsMonthYearWord("", y1, m0));                  // nov 2026
+  if (y0 && m1 >= 0) return span(2, vsMonthYearWord("", y0, m1));                  // 2026 nov
+  // Misspelt periods ("lsat 6 monts", "thsi month"): one unknown word with the fix ready
+  const near = (x, list, max) => (x && /^[a-z]+$/.test(x)) ? (list.includes(x) ? x : list.find(v => vsEditDistance(x, v) <= max) || null) : null;
+  if (c && isN(b)) {
+    const w1 = near(a, ["last", "past"], 1), u = near(c, Object.keys(VS_UNITS), c.length >= 5 ? 2 : 1);
+    if (w1 && u && (w1 !== a || u !== c)) return span(3, { kind: "unknown", sugg: vsPeriodSugg(w1, +b, VS_UNITS[u]) });
+  }
+  if (!/\d/.test(b)) {
+    const w1 = near(a, ["this", "last"], 1), u = b === "fy" ? "fy" : near(b, ["month", "year"], 1);
+    if (w1 && u && (w1 !== a || u !== b)) return span(2, { kind: "unknown", sugg: vsNamedSugg(w1, u) });
+  }
+  return null;
+}
+// The end of the search while a period or date is still being typed ("last", "last 6",
+// "last 6 mo", "this ye", "18 n"): one unknown word marked pending, with its completions.
+// Transactions leaves it out while it's being typed and offers the completions.
+function vsPendingTail(toks, used) {
+  const n = toks.length;
+  if (!n || used[n - 1]) return null;
+  const free = k => n - k >= 0 && !used[n - k];
+  const at = k => toks[n - k].s;
+  const mk = (len, comp) => ({ kind: "unknown", pending: true, text: toks.slice(n - len).map(t => t.s).join(" "),
+    start: toks[n - len].start, end: toks[n - 1].end, at: n - len, len, comp, sugg: comp[0] || null });
+  const isN = s => /^\d{1,3}$/.test(s) && +s >= 1;
+  const lp = s => s === "last" || s === "past";
+  const units = (w1, num, pre) => ["months", "weeks", "days", "years"].filter(u => u.startsWith(pre)).map(u => vsPeriodSugg(w1, +num, VS_UNITS[u]));
+  if (free(3) && lp(at(3)) && isN(at(2)) && /^[a-z]+$/.test(at(1)) && !VS_UNITS[at(1)]) {
+    const c = units(at(3), at(2), at(1));
+    if (c.length) return mk(3, c);
+  }
+  if (free(2) && lp(at(2)) && isN(at(1))) return mk(2, units(at(2), at(1), ""));
+  if (free(2) && (at(2) === "this" || at(2) === "last") && /^[a-z]+$/.test(at(1))) {
+    const c = ["month", "year", "fy"].filter(u => u.startsWith(at(1)) && u !== at(1)).map(u => vsNamedSugg(at(2), u));
+    if (c.length) return mk(2, c);
+  }
+  if (free(2) && vsDayTok(at(2)) && /^[a-z]{1,2}$/.test(at(1))) {
+    const d = vsDayTok(at(2));
+    const c = VS_MONTHS_LONG.map((m, i) => [m, i]).filter(([m, i]) => m.startsWith(at(1)) && vsValidDay(null, i + 1, d))
+      .slice(0, 3).map(([m, i]) => vsSg(`${d} ${vsMonthName(i)}`, `${d} ${m}`));
+    if (c.length) return mk(2, c);
+  }
+  if (VS_PERIOD_START[at(1)]) return mk(1, VS_PERIOD_START[at(1)]());
+  // v8.1.0 (#16, #19): a range or a financial year still being typed ("over", "more than",
+  // "between 100", "between 100 and", "fy", "fy 2025-")
+  const num = s => { const r = vsMoney(s); return !!r && !r.cents; };
+  if (free(3) && at(3) === "between" && num(at(2)) && (at(1) === "and" || at(1) === "&" || at(1) === "to")) return mk(3, []);
+  if (free(2) && at(2) === "between" && num(at(1))) return mk(2, []);
+  if (free(2) && (at(2) === "more" || at(2) === "less") && at(1) === "than") return mk(2, []);
+  if (free(2) && at(2) === "fy" && /^\d{1,4}(-\d{0,3})?$/.test(at(1)) && !vsFyFrom(at(1))) return mk(2, []);
+  if (at(1) === "fy" && n >= 2 && (at(2) === "this" || at(2) === "last")) return null;     // "this fy" is whole
+  if (["over", "under", "above", "below", "between", "more", "less", ">", "<", "fy"].includes(at(1))) return mk(1, []);
+  return null;
+}
+
 function vsClassify(tok) {
-  const pt = vhParseToken(tok);
-  if (pt.mark) {
-    const raw = pt.num != null ? pt.num : pt.raw, v = parseFloat(raw);
-    return (pt.raw && isFinite(v)) ? { kind: "amt", text: tok, raw, val: v, exact: pt.mark === "=", mark: pt.mark,
-                                       year: /^(19|20)\d{2}$/.test(raw) ? raw : null }
-                                   : { kind: "unknown", text: tok };
+  // v8.1.0: a word that's a day and month ("18-11") or a whole date, a financial year
+  // ("2025-26", "fy26"), a date that doesn't exist ("2026-13", "31/11") isn't recognised (queue #9)
+  let fy = /^fy(.+)$/.exec(tok);
+  if (fy && vsFyFrom(fy[1])) return vsFyWord(tok, vsFyFrom(fy[1]));
+  fy = /^(\d{4})-(\d{2}|\d{4})$/.exec(tok);
+  if (fy && vsFyFrom(tok)) return vsFyWord(tok, vsFyFrom(tok));                     // 2025-26 (#16)
+  if (/^\d{4}-\d{0,2}(-\d{0,2})?$/.test(tok)) {
+    const [, mm, dd] = tok.split("-");
+    if ((mm && mm.length === 2 && !(+mm >= 1 && +mm <= 12)) || (dd && dd.length === 2 && !vsValidDay(+tok.slice(0, 4), +mm, +dd)))
+      return { kind: "unknown", text: tok };
+    return { kind: "date", text: tok, iso: tok };
   }
-  if (/^\d{4}-\d{0,2}(-\d{0,2})?$/.test(tok)) return { kind: "date", text: tok };
-  if (pt.num != null) {
-    // A four-digit year-like number can mean either: "2026" finds amounts containing
-    // 2026 and anything dated in 2026, as Home always did.
-    return { kind: "amt", text: tok, raw: pt.num, val: parseFloat(pt.num), exact: false, mark: "",
-             year: /^(19|20)\d{2}$/.test(pt.num) ? pt.num : null };
+  let dm = /^(\d{1,2})([\/-])(\d{1,2})$/.exec(tok);                                  // 18/11, 18-11: any year
+  if (dm) {
+    const d = vsDayWord(tok, null, +dm[3], +dm[1]);
+    // v8.1.0 (#19): "10-12" is a day and month (Australian order), with the amounts offered while
+    // it's typed; a hyphen pair that isn't a day ("10-50") is a range of amounts
+    if (d.kind === "date") return Object.assign(d, { text: tok }, dm[2] === "-" ? { comp: [{ label: `${aud(+dm[1])} – ${aud(+dm[3])}`, fill: `${dm[1]} to ${dm[3]}`, kind: "amounts" }] } : {});
+    if (dm[2] === "/") return { kind: "unknown", text: tok };
   }
+  dm = /^(\d{1,2})([\/.-])(\d{1,2})\2(\d{2}|\d{4})$/.exec(tok);                     // 18/11/2026, 18.11.26
+  if (dm) return Object.assign(vsDayWord(tok, dm[4].length === 2 ? 2000 + +dm[4] : +dm[4], +dm[3], +dm[1]), { text: tok });
+  // Numbers: a minus (a withdrawal, queue #10), = or ~, a currency or cents (#17, #21), ranges (#19)
+  const amt = vsAmtWord(tok);
+  if (amt) return amt;
   const fixed = vsFixedWord(tok);
-  if (fixed && !accounts.some(a => (a.name || "").toLowerCase().trim() === tok)) return fixed;
+  if (fixed && !accounts.some(a => vsNameNorm(a.name) === tok)) return fixed;
   // Accounts at the best tier only (finding 23): a whole name or a word's start beats a match
   // inside a word, so "ing" is ING, while "bank" still finds UBank when nothing starts with it.
   const hits = {};
   let best = 0;
   accounts.forEach(a => {
-    const n = (a.name || "").toLowerCase().trim();
+    const n = vsNameNorm(a.name);
     if (!n) return;
     const sc = n === tok ? VH_EXACT
-             : (n.startsWith(tok) || n.split(/\s+/).some(w => w.startsWith(tok))) ? VH_PREFIX
+             : (n.startsWith(tok) || n.split(" ").some(w => w.startsWith(tok))) ? VH_PREFIX
              : (tok.length >= 3 && n.includes(tok)) ? VH_CONTAINS : 0;
     if (sc) { hits[a.id] = sc; best = Math.max(best, sc); }
   });
   Object.keys(hits).forEach(id => { if (hits[id] < best) delete hits[id]; });
   if (best) return { kind: "acc", text: tok, hits };
-  if (tok.length === 3 && accounts.some(a => (a.currency || currencyCode).toLowerCase() === tok))
-    return { kind: "cur", text: tok, code: tok };
+  // A currency (#21): a code, a sign or a currency's name on its own ("gbp", "£", "pounds", "$").
+  // One you hold no account in reads "No GBP accounts" and finds nothing.
+  if (!(tok in VS_CENT_WORDS)) {
+    const cm = vsCurMark(tok);
+    if (cm && cm.cur) return Object.assign({ kind: "cur", text: tok, code: cm.cur }, vsCurCodes(cm.cur).length ? {} : { none: true });
+  }
   if (tok.length >= 3) {
     const m = VS_MONTHS_LONG.findIndex(n => n.startsWith(tok));
     if (m >= 0) return { kind: "month", text: tok, m };
@@ -13608,58 +14021,130 @@ function vsClassify(tok) {
 // Parse once per search. Returns { words: [...] } in the order typed. v8.0.0: each word has
 // its start and end in the text as typed (a multi-word account name is one word over its
 // span), so a chip's ✕, ⇄ or "did you mean" can edit just that word (plan finding 29).
+// v8.1.0: periods and dates over several words are one word too, after account names.
+// v8.1.0 (#14, #20): words split on commas too, accents don't count, and an account name with a
+// full stop or comma in it ("St. George", "Smith, J.") is matched as its words. While the last
+// words are still being typed ("ing sav"), they go with the longer name they start (ING Savings).
+// (#15) Linking words are dropped when there are other words, unless an account is called that.
 function vsParse(q) {
   const src = String(q || "");
-  const toks = [];
-  const re = /\S+/g;
-  let m;
-  while ((m = re.exec(src))) toks.push({ s: m[0].toLowerCase(), start: m.index, end: m.index + m[0].length });
+  const toks = vsTokens(src);
   const used = toks.map(() => false);
   const words = [];
+  const named = accounts.map(a => ({ a, parts: vsNameParts(a.name) })).filter(x => x.parts.length > 1)
+    .sort((x, y) => y.parts.join(" ").length - x.parts.join(" ").length);
   // Whole multi-word account names first, longest first.
-  [...accounts].filter(a => /\s/.test((a.name || "").trim()))
-    .sort((a, b) => b.name.trim().length - a.name.trim().length)
-    .forEach(a => {
-      const parts = a.name.toLowerCase().trim().split(/\s+/);
-      for (let i = 0; i + parts.length <= toks.length; i++) {
-        if (parts.every((pt, k) => !used[i + k] && toks[i + k].s === pt)) {
-          words.push({ kind: "acc", text: parts.join(" "), hits: { [a.id]: VH_EXACT }, start: toks[i].start, end: toks[i + parts.length - 1].end, at: i });
-          for (let k = 0; k < parts.length; k++) used[i + k] = true;
-          break;
-        }
+  named.forEach(({ a, parts }) => {
+    for (let i = 0; i + parts.length <= toks.length; i++) {
+      if (parts.every((pt, k) => !used[i + k] && toks[i + k].s === pt)) {
+        words.push({ kind: "acc", text: parts.join(" "), hits: { [a.id]: VH_EXACT }, start: toks[i].start, end: toks[i + parts.length - 1].end, at: i });
+        for (let k = 0; k < parts.length; k++) used[i + k] = true;
+        break;
       }
-    });
-  toks.forEach((t, i) => { if (!used[i]) words.push(Object.assign(vsClassify(t.s), { start: t.start, end: t.end, at: i })); });
+    }
+  });
+  // The end of the search, still being typed (no space after it): the start of a longer name
+  if (toks.length && !/[\s,;]$/.test(src) && !used[toks.length - 1]) {
+    const n = toks.length;
+    for (let len = Math.min(n, 6); len >= 2; len--) {
+      const i = n - len;
+      if (toks.slice(i).some((t, k) => used[i + k])) continue;
+      const hit = named.filter(({ parts }) => parts.length >= len
+        && toks.slice(i, n - 1).every((t, k) => t.s === parts[k]) && parts[len - 1].startsWith(toks[n - 1].s) && parts[len - 1] !== toks[n - 1].s);
+      if (hit.length) {
+        const hits = {}; hit.forEach(({ a }) => { hits[a.id] = VH_PREFIX; });
+        words.push({ kind: "acc", text: toks.slice(i).map(t => t.s).join(" "), hits, start: toks[i].start, end: toks[n - 1].end, at: i, part: true });
+        for (let k = i; k < n; k++) used[k] = true;
+        break;
+      }
+    }
+  }
+  const take = w => { if (!w) return; for (let k = 0; k < w.len; k++) used[w.at + k] = true; delete w.len; words.push(w); };
+  take(vsPendingTail(toks, used));
+  for (let i = 0; i < toks.length; i++) if (!used[i]) take(vsPhraseAt(toks, used, i));
+  toks.forEach((t, i) => { if (!used[i]) words.push(Object.assign(vsClassify(t.s), { start: t.start, end: t.end, at: i }, VS_LINK.has(t.s) ? { link: true } : {})); });
   words.sort((a, b) => a.start - b.start);
+  // Linking words: ignored next to any other word, unless an account has that whole name
+  if (words.some(w => !w.link)) {
+    const keep = w => !w.link || (w.kind === "acc" && Object.values(w.hits).some(v => v === VH_EXACT));
+    return { words: words.filter(keep) };
+  }
   return { words };
 }
 // The text with one parsed word replaced (rep "" removes it). Spaces collapse; letters keep their case.
+// v8.1.0 (#14): a comma left with nothing on one side goes too ("ing, june" − ING → "june").
+function vsTidy(s) { return s.replace(/\s+/g, " ").replace(/^[\s,;]+/, "").replace(/[\s]*[,;](\s*[,;])+/g, ",").replace(/[\s,;]+$/, m => / $/.test(m) && !/[,;]/.test(m) ? " " : ""); }
 function vsEditSpan(q, w, rep) {
   const s = String(q || "");
-  const out = (s.slice(0, w.start) + rep + s.slice(w.end)).replace(/\s+/g, " ");
+  const out = vsTidy(s.slice(0, w.start) + rep + s.slice(w.end));
   return rep.endsWith(" ") ? out.replace(/^ /, "") : out.trim();
 }
+// The text with several parsed words taken out (v8.1.0: "Remove “a” and “b”").
+function vsDropWords(q, list) {
+  let s = String(q || "");
+  [...list].sort((a, b) => b.start - a.start).forEach(w => { s = s.slice(0, w.start) + s.slice(w.end); });
+  return vsTidy(s).trim();
+}
 // Is this number exact? Its own mark wins ("=" exactly, "~" contains), else the Number search setting.
-function vsIsExact(w, exactAmts) { return w.mark === "=" || (w.mark !== "~" && !!exactAmts); }
+// v8.1.0: a range or cents are neither (#17, #19).
+function vsIsExact(w, exactAmts) { if (w.range || w.cents) return false; return w.mark === "=" || (w.mark !== "~" && !!exactAmts); }
+// A word being typed that can still become something Vault knows (v8.1.0, queue #7): the start
+// of a word Vault knows (an account, a currency, a fixed word, a month, a period's words), a
+// period or date still being typed, or a number or date on its way ("18/", "-", "18t").
+const VS_PERIOD_WORDS = ["last", "past", "this", "today", "yesterday"];
+function vsCanGrow(w) {
+  if (!w || w.kind !== "unknown") return false;
+  if (w.pending) return true;
+  const s = vsFold(w.text);
+  if (!s) return false;
+  if (/^[\d\/.,\-−=~$<>£€¥¢₹]+$/.test(s) || /^\d{1,2}(s|st|n|nd|r|rd|t|th)?$/.test(s)) return true;
+  // a number with a currency or cents on its way ("50p", "50 po", "gbp5", "a$", "us$5", "fy2")
+  const m = /^([a-z$£€¥]*)([\d.,]*)([a-z$£€¥¢]*)$/.exec(s);
+  if (m && (m[2] || /\$$/.test(m[1]))) {
+    const grows = x => !x || vsCurMark(x) || Object.keys(VS_CUR_SIGNS).concat(Object.keys(VS_CUR_WORDS), Object.keys(VS_CENT_WORDS), VS_CODES, ["fy"]).some(k => k.startsWith(x));
+    if (grows(m[1]) && grows(m[3])) return true;
+  }
+  if (VS_PERIOD_WORDS.some(p => p.startsWith(s))) return true;
+  return vsVocab().some(v => v.term.startsWith(s));
+}
 
 function vsWordScore(t, w, exactAmts) {
   switch (w.kind) {
     case "acc":   return w.hits[t.accId] || 0;
-    case "cur":   return (t.cur || "").toLowerCase() === w.code ? VH_EXACT : 0;
-    case "date":  return t.date === w.text ? VH_EXACT : t.date.startsWith(w.text) ? VH_PREFIX : 0;
+    case "cur":   return vsCurOk(t, w.code) ? VH_EXACT : 0;
+    case "date": {
+      if (w.win) return t.date >= w.win[0] && t.date <= w.win[1] ? VH_EXACT : 0;
+      if (w.md) return t.date.slice(5) === w.md ? VH_EXACT : 0;
+      const p = w.iso || w.text;
+      return t.date === p ? VH_EXACT : t.date.startsWith(p) ? VH_PREFIX : 0;
+    }
     case "month": return Number(t.date.slice(5, 7)) === w.m + 1 ? VH_PREFIX : 0;
     case "type":  return (w.ts || [w.t]).includes(t.kind) ? w.score : 0;
     case "rec":   return (w.want === "rec") === vhIsRecurring(t) ? VH_PREFIX : 0;
     case "amt": {
+      if (w.none || (w.cur && !vsCurOk(t, w.cur))) return 0;    // "£50": GBP accounts only (#21)
+      if (w.wit && t.kind !== "wit") return 0;       // "-139.07": withdrawals only (queue #10)
+      if (w.range) {                                  // "over 100", "100-500" (#19)
+        const [lo, hi] = w.range;
+        const ok = (lo == null || (w.loX ? t.amt > lo + 0.005 : t.amt > lo - 0.005))
+                && (hi == null || (w.hiX ? t.amt < hi - 0.005 : t.amt < hi + 0.005));
+        return ok ? VH_PREFIX : 0;
+      }
+      // "50c", ".50": amounts whose cents are .50; exactly 50c first (#17)
+      if (w.cents) return Math.abs(t.amt - w.val) < 0.005 ? VH_EXACT : t.amt.toFixed(2).slice(-2) === w.cents ? VH_PREFIX : 0;
       // A year-like number keeps its dates in exact mode too: "Exactly $2,026.00 or dated 2026" (finding 28)
       if (vsIsExact(w, exactAmts)) return Math.abs(t.amt - w.val) < 0.005 ? VH_EXACT : (w.year && t.date.startsWith(w.year)) ? VH_PREFIX : 0;
       // Match against the amount as written (cents included). A rounded copy used
       // to be checked too, which invented digits: $659.96 became "660" and so
       // matched a search for "60".
-      const s2 = t.amt.toFixed(2);
+      // v8.1.0 (#17): without a decimal point, a match in the dollars ranks above one only in
+      // the cents ("50": $50, $150, $1,250 before $139.50).
+      const s2 = t.amt.toFixed(2), dol = s2.slice(0, -3);
       let sc = Math.abs(t.amt - w.val) < 0.005 ? VH_EXACT
-             : s2.startsWith(w.raw) ? VH_PREFIX
-             : s2.includes(w.raw) ? VH_CONTAINS : 0;
+             : w.raw.includes(".") ? (s2.startsWith(w.raw) ? VH_PREFIX : s2.includes(w.raw) ? VH_CONTAINS : 0)
+             : dol.startsWith(w.raw) ? VH_PREFIX
+             : dol.includes(w.raw) ? VH_CONTAINS
+             : s2.includes(w.raw) ? VH_CENTS : 0;
       if (w.year && t.date.startsWith(w.year)) sc = Math.max(sc, VH_PREFIX);
       return sc;
     }
@@ -13667,26 +14152,39 @@ function vsWordScore(t, w, exactAmts) {
   }
 }
 
-// 0 = no match; otherwise a relevance score.
+// 0 = no match; otherwise a relevance score. v8.1.0 (queue #5): numbers mean either, like
+// accounts ("250 50"); a year-like number still narrows on its own ("250 50 2026").
 function vsMatch(t, P, exactAmts = false) {
   if (!P.words.length || P.words.some(w => w.kind === "unknown")) return 0;
-  let total = 0;
+  let total = 0, amtAny = false, amtBest = 0;
   const best = {};
   for (const w of P.words) {
     const sc = vsWordScore(t, w, exactAmts);
-    if (w.kind === "amt") { if (!sc) return 0; total += sc; continue; }   // amounts AND
+    if (w.kind === "amt") {
+      if (w.year && !w.wit) { if (!sc) return 0; total += sc; continue; }
+      amtAny = true; amtBest = Math.max(amtBest, sc); continue;
+    }
     best[w.kind] = Math.max(best[w.kind] || 0, sc);                        // same kind: either
   }
+  if (amtAny) { if (!amtBest) return 0; total += amtBest; }
   for (const k in best) { if (!best[k]) return 0; total += best[k]; }
   return total;
 }
 
-// Advanced Search's "closest first": how well the number words match.
+// Advanced Search's "closest first": how well the number words match (the best of the
+// either-numbers, plus each year-like one).
 function vsAmtScore(t, P, exactAmts) {
-  return P.words.filter(w => w.kind === "amt" && !vsIsExact(w, exactAmts)).reduce((s, w) => s + vsWordScore(t, w, false), 0);
+  let best = 0, sum = 0;
+  P.words.forEach(w => {
+    if (w.kind !== "amt" || vsIsExact(w, exactAmts)) return;
+    const sc = vsWordScore(t, w, false);
+    if (w.year && !w.wit) sum += sc; else best = Math.max(best, sc);
+  });
+  return best + sum;
 }
-// "Closest matches first" while the first number is in contains mode (queue #5).
-function vsRanks(P, exactAmts) { const a = P.words.find(w => w.kind === "amt"); return !!a && !vsIsExact(a, exactAmts); }
+// "Closest matches first" while the first number is in contains mode (queue #5), or is cents
+// (v8.1.0, #17). A range has no closest; the next number decides.
+function vsRanks(P, exactAmts) { const a = P.words.find(w => w.kind === "amt" && !w.range); return !!a && (!!a.cents || !vsIsExact(a, exactAmts)); }
 
 // Plain-English label for a parsed word: chips, "Remove …", print and export (one wording, finding 27).
 function vsWordLabel(w, exactAmts) {
@@ -13695,8 +14193,9 @@ function vsWordLabel(w, exactAmts) {
       const names = Object.keys(w.hits).map(id => getAccountName(id));
       return names.length === 1 ? names[0] : names.join(" or ");
     }
-    case "cur":   return w.code.toUpperCase();
+    case "cur":   return w.none ? vsNoneLabel(w.code) : vsCurLabel(w.code);
     case "date": {
+      if (w.label) return w.label;
       const m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(w.text);
       if (m && +m[2] >= 1 && +m[2] <= 12) return m[3] ? fmtDate(w.text) : vsMonthName(+m[2] - 1) + " " + m[1];
       return w.text;
@@ -13704,7 +14203,19 @@ function vsWordLabel(w, exactAmts) {
     case "month": return vsMonthName(w.m);
     case "type":  return (w.ts && w.ts.length > 1) ? "Deposits + Interest" : { dep: "Deposits", int: "Interest", wit: "Withdrawals" }[w.t];
     case "rec":   return w.want === "rec" ? "Recurring" : "One-off";
-    case "amt":   return (vsIsExact(w, exactAmts) ? "Exactly " + aud(w.val) : "Contains " + w.raw) + (w.year ? " or dated " + w.year : "");
+    case "amt": {
+      if (w.none) return vsNoneLabel(w.cur);
+      // v8.1.0: "GBP · Contains 50", "Cents · .50", "Over $100.00", "$100.00 – $500.00"
+      const money = v => (w.cur && w.cur !== "$") ? fmtCurrency(v, w.cur.toUpperCase()) : aud(v);
+      const pre = (w.wit ? "Withdrawals · " : "") + (w.cur ? vsCurLabel(w.cur) + " · " : "");
+      let core;
+      if (w.range) {
+        const [lo, hi] = w.range;
+        core = lo != null && hi != null ? `${money(lo)} – ${money(hi)}` : lo != null ? "Over " + money(lo) : "Under " + money(hi);
+      } else if (w.cents) core = "Cents · ." + w.cents;
+      else core = vsIsExact(w, exactAmts) ? "Exactly " + money(w.val) : "Contains " + w.raw;
+      return pre + core + (w.year ? " or dated " + w.year : "");
+    }
     default:      return "“" + w.text + "” not recognised";
   }
 }
@@ -13713,12 +14224,14 @@ function vsWordLabel(w, exactAmts) {
 // The words Vault knows, built fresh on every call from your data: every account's name
 // (whole, and each word of a longer name, which suggests the whole name), the currencies
 // your accounts use, and the fixed words. Deleted accounts are gone from `accounts`.
+// v8.1.0: and the common periods ("last month", "today"…), after everything else.
 function vsVocab() {
   const v = [];
   accounts.forEach(a => {
     const name = (a.name || "").trim();
     if (!name) return;
-    const full = name.toLowerCase().replace(/\s+/g, " ");
+    const full = vsNameNorm(name);          // v8.1.0: folded, as the search reads it
+    if (!full) return;
     v.push({ term: full, label: name, kind: "account", fill: full });
     const parts = full.split(" ");
     if (parts.length > 1) parts.forEach(pt => { if (pt.length >= 2) v.push({ term: pt, label: name, kind: "account", fill: full }); });
@@ -13727,10 +14240,19 @@ function vsVocab() {
     .forEach(c => v.push({ term: c, label: c.toUpperCase(), kind: "currency", fill: c }));
   // The plural and other forms come after the base word when both are as close ("withdrawl" → Withdrawal)
   [["deposit", "Deposit"], ["deposits", "Deposits", 1], ["interest", "Interest"], ["withdrawal", "Withdrawal"],
-   ["withdrawals", "Withdrawals", 1], ["withdrawn", "Withdrawn", 1], ["saved", "Saved"]]
+   ["withdrawals", "Withdrawals", 1], ["withdrawn", "Withdrawn", 1], ["saved", "Saved"],
+   ["deposited", "Deposits", 1], ["interests", "Interest", 1], ["earned", "Interest", 1], ["removed", "Withdrawals", 1],
+   ["withdrew", "Withdrawals", 1], ["withdrawing", "Withdrawals", 1]]
     .forEach(([t, l, pri]) => v.push({ term: t, label: l, kind: "type", fill: t, pri: pri || 0 }));
-  [["recurring", "Recurring"], ["one-off", "One-off"]].forEach(([t, l]) => v.push({ term: t, label: l, kind: "recurring", fill: t }));
+  [["recurring", "Recurring"], ["one-off", "One-off"], ["regular", "Recurring", 1], ["repeating", "Recurring", 1],
+   ["automatic", "Recurring", 1], ["once", "One-off", 1]].forEach(([t, l, pri]) => v.push({ term: t, label: l, kind: "recurring", fill: t, pri: pri || 0 }));
+  // v8.1.0 (#16, #19, #21): words that start a range, a financial year or a currency, so they can be typed
+  ["over", "under", "above", "below", "between", "more than", "less than"].forEach(t => v.push({ term: t, label: vsCap(t) + " …", kind: "amounts", fill: t, pri: 3 }));
+  Object.keys(VS_CUR_WORDS).concat(["cents", "pence"]).forEach(t => v.push({ term: t, label: vsCap(t), kind: "currency", fill: t, pri: 3 }));
   VS_MONTHS_LONG.forEach((m, i) => v.push({ term: m, label: vsMonthName(i), kind: "month", fill: m }));
+  [vsSg("Today", "today"), vsSg("Yesterday", "yesterday"), vsNamedSugg("this", "month"), vsNamedSugg("last", "month"),
+   vsNamedSugg("this", "year"), vsNamedSugg("last", "year"), vsPeriodSugg("last", 7, "d"), vsPeriodSugg("last", 30, "d"),
+   vsPeriodSugg("last", 6, "m")].forEach(s => v.push({ term: s.fill, label: s.label, kind: "dates", fill: s.fill, pri: 2 }));
   return v;
 }
 // Damerau–Levenshtein (optimal string alignment): a swapped pair of letters is one edit.
@@ -13745,21 +14267,21 @@ function vsEditDistance(a, b) {
   return d[a.length][b.length];
 }
 // Up to three suggestions for a word, closest first: a near spelling (1 edit for 4–6 letters,
-// 2 from 7, one swapped pair for 3 letters: "uds" → USD), and while typing (from 2 letters) the
-// words it's the start of ("ub" → UBank). A whole word Vault knows, or a number, gets none.
+// 2 from 7; for 3 letters, one letter changed or a swapped pair, against other 3-letter words
+// only: "uds" → USD, "nng" → ING, v8.1.0), and while typing (from 2 letters) the words it's
+// the start of ("ub" → UBank). A whole word Vault knows, or a number, gets none.
 function vsSuggest(word, typing) {
-  const w = String(word || "").toLowerCase();
-  if (w.length < 2 || /^[=~$\d]/.test(w) || vhAmountToken(w) != null) return [];
+  const w = vsFold(word);
+  if (w.length < 2 || /^[=~$\d\-−<>£€¥¢]/.test(w) || vhAmountToken(w) != null || vsMoney(w)) return [];
   const vocab = vsVocab();
   if (vocab.some(v => v.term === w)) return [];
   const max = w.length >= 7 ? 2 : w.length >= 4 ? 1 : 0;
-  const sorted = s => [...s].sort().join("");
   const out = [];
   vocab.forEach(v => {
     if (typing && v.term.startsWith(w)) { out.push(Object.assign({ rank: 0 }, v)); return; }
     const dist = vsEditDistance(w, v.term);
     if (dist <= max) { out.push(Object.assign({ rank: dist }, v)); return; }
-    if (w.length === 3 && v.term.length === 3 && dist === 1 && sorted(w) === sorted(v.term)) { out.push(Object.assign({ rank: 1 }, v)); return; }
+    if (w.length === 3 && v.term.length === 3 && dist === 1) { out.push(Object.assign({ rank: 1 }, v)); return; }
     if (typing && w.length >= 4 && vsEditDistance(w, v.term.slice(0, w.length)) <= 1) out.push(Object.assign({ rank: 3 }, v));
   });
   out.sort((a, b) => a.rank - b.rank || (a.pri || 0) - (b.pri || 0) || a.term.length - b.term.length);
@@ -13771,6 +14293,12 @@ function vsSuggest(word, typing) {
     if (res.length === 3) break;
   }
   return res;
+}
+// The one fix for an unknown word, for its chip, the empty state and Home (v8.1.0): a misspelt
+// period knows its own ("lsat 6 monts" → Last 6 months), else the closest word.
+function vsSuggestWord(w) {
+  if (!w) return null;
+  return w.sugg || vsSuggest(w.text)[0] || null;
 }
 
 function vhSearchMatches(q) {
@@ -13795,7 +14323,10 @@ function vhSearchToggle() {
   if (corner.classList.contains("open")) { vhSearchClose(); return; }
   corner.classList.add("open");
   const inp = document.getElementById("vh-search-input");
-  if (inp) setTimeout(() => inp.focus(), 60);
+  // v8.1.0: focused inside the tap, so iPhone opens the keyboard (it only does for a focus in
+  // the tap itself); the field stays laid out at width 0, so it can take focus. The timer is
+  // only a fallback for a mouse.
+  if (inp) { try { inp.focus({ preventScroll: true }); } catch {} setTimeout(() => { if (document.activeElement !== inp) inp.focus(); }, 60); }
   vhRenderSearch();
   // Close when tapping anywhere outside the corner. Registered next tick so the
   // opening tap itself doesn't immediately close it.
@@ -13851,7 +14382,7 @@ function vhRenderSearch() {
     box.classList.add("has-content");
     // v8.0.0 (queue #6): a misspelt word gets the same "Did you mean" as Transactions
     const bad = vsParse(_vhSearchQ).words.find(w => w.kind === "unknown");
-    const sg = bad ? vsSuggest(bad.text)[0] : null;
+    const sg = vsSuggestWord(bad);
     box.innerHTML = `<div class="vh-search-hint">No matches for &ldquo;${escapeHTML(_vhSearchQ)}&rdquo;.</div>`
                   + (sg ? `<button class="vh-search-dym" id="vh-search-dym" type="button">Did you mean <b>${escapeHTML(sg.label)}</b>?</button>` : "")
                   + `<button class="vh-search-all solo" id="vh-search-all">Open in Transactions &rarr;</button>`;
@@ -16507,7 +17038,7 @@ function switchTab(t) {
 // their own (txOpenFrom).
 const AS_RECENT_KEY = "vault_search_recent_v1";   // this device only, never synced
 const AS_RECENT_MAX = 5;
-const asBlank = () => ({ date: "all", from: "", to: "", types: [], accs: [], curs: [],
+const asBlank = () => ({ dates: [], types: [], accs: [], curs: [],
   amtMode: "range", amin: "", amax: "", aexact: "", exactAmts: false, rec: "all", rule: "" });
 let asF = asBlank();       // applied filters
 let asD = asBlank();       // draft while the Filters sheet is open
@@ -16532,34 +17063,39 @@ function asYearStart(d) {
   const start = new Date(d.getFullYear(), fyStartMonth - 1, fyStartDay);
   return d >= start ? start : new Date(d.getFullYear() - 1, fyStartMonth - 1, fyStartDay);
 }
-// v8.0.0: also "cal" (this calendar year, in FY mode), "y:<year key>" (a whole year as the
-// app buckets it, so it agrees with the year format) and "m:YYYY-MM" (a month).
+// The Quick picks. v8.0.0: also "cal" (this calendar year, in FY mode). v8.1.0: Last 30 days
+// went (queue #2; "last 30 days" can be typed), and Choose dates… is the last Quick pick (#1).
 function asDateOpts() {
   const fy = yearMode === "financial";
-  return [["month", "This month"], ["lastmonth", "Last month"], ["30", "Last 30 days"],
+  return [["month", "This month"], ["lastmonth", "Last month"],
           ["year", fy ? "This FY" : "This year"], ["lastyear", fy ? "Last FY" : "Last year"],
           ...(fy ? [["cal", "This calendar year"]] : []), ["all", "All time"], ["custom", "Choose dates…"]];
 }
 const asMonthLabel = ym => vsMonthName(Number(ym.slice(5, 7)) - 1) + " " + ym.slice(0, 4);
-// [from, to] inclusive ISO dates, or null for all time. "This month" and "This FY"
-// cover the whole period, so anything dated later in it is included.
-function asDateWindow(f) {
+// v8.1.0 (queue #3, #4): Dates takes several picks (f.dates), and a row matches any of them.
+// A pick is a Quick pick ("month", "lastmonth", "year", "lastyear", "cal"), a whole year as the
+// app buckets it ("y:<year key>", so it agrees with the year format), a month ("m:YYYY-MM") or
+// a range ("r:FROM:TO", either end may be empty: open-ended). No picks = all time.
+// An old single pick (f.date, f.from/f.to: tests, an old Back entry) reads as one pick.
+function asPicks(f) {
+  const out = Array.isArray(f.dates) ? f.dates.slice() : [];
+  const d = f.date;
+  if (d && d !== "all") out.push(d === "custom" ? `r:${f.from || ""}:${f.to || ""}` : d);
+  return out.filter(p => p !== "r::");
+}
+// One pick's [from, to] inclusive ISO dates. "This month" and "This FY" cover the whole period,
+// so anything dated later in it is included. Null for a value that isn't a pick.
+function asPickWindow(p) {
   const now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const dayBefore = d => { const x = new Date(d); x.setDate(x.getDate() - 1); return x; };
-  switch (f.date) {
+  switch (p) {
     case "month":     return [asIso(new Date(t.getFullYear(), t.getMonth(), 1)), asIso(new Date(t.getFullYear(), t.getMonth() + 1, 0))];
     case "lastmonth": return [asIso(new Date(t.getFullYear(), t.getMonth() - 1, 1)), asIso(new Date(t.getFullYear(), t.getMonth(), 0))];
-    case "30":        { const d = new Date(t); d.setDate(d.getDate() - 29); return [asIso(d), asIso(t)]; }
     case "year":      { const s = asYearStart(t); const e = new Date(s); e.setFullYear(e.getFullYear() + 1); return [asIso(s), asIso(dayBefore(e))]; }
     case "lastyear":  { const s0 = asYearStart(t); const s = new Date(s0); s.setFullYear(s.getFullYear() - 1); return [asIso(s), asIso(dayBefore(s0))]; }
     case "cal":       return [`${t.getFullYear()}-01-01`, `${t.getFullYear()}-12-31`];
-    case "custom": {
-      // Reversed dates are swapped rather than matching nothing; either one alone is open-ended.
-      if (f.from && f.to) return f.from <= f.to ? [f.from, f.to] : [f.to, f.from];
-      return [f.from || "0000-01-01", f.to || "9999-12-31"];
-    }
     default: {
-      const d = String(f.date || "");
+      const d = String(p || "");
       if (/^y:/.test(d)) {
         const s = yearStartISO(d.slice(2)), e = new Date(s + "T00:00:00");
         e.setFullYear(e.getFullYear() + 1);
@@ -16569,9 +17105,30 @@ function asDateWindow(f) {
         const [y, m] = d.slice(2).split("-").map(Number);
         return [`${d.slice(2)}-01`, asIso(new Date(y, m, 0))];
       }
+      const r = /^r:(\d{4}-\d{2}-\d{2})?:(\d{4}-\d{2}-\d{2})?$/.exec(d);
+      if (r) {
+        // Reversed dates are swapped rather than matching nothing; either one alone is open-ended.
+        const a = r[1] || "", b = r[2] || "";
+        if (a && b) return a <= b ? [a, b] : [b, a];
+        return a || b ? [a || "0000-01-01", b || "9999-12-31"] : null;
+      }
       return null;
     }
   }
+}
+// From the first picked date to the last (Choose dates… starts from it), or null for all time.
+function asDateWindow(f) {
+  const ws = asPicks(f).map(asPickWindow).filter(Boolean);
+  if (!ws.length) return null;
+  return [ws.reduce((a, w) => w[0] < a ? w[0] : a, ws[0][0]), ws.reduce((a, w) => w[1] > a ? w[1] : a, ws[0][1])];
+}
+// Does a row fall in any pick? A whole year by its bucket.
+function asInPicks(t, picks) {
+  return picks.some(p => {
+    if (/^y:/.test(p)) return t.year === p.slice(2);
+    const w = asPickWindow(p);
+    return !!w && t.date >= w[0] && t.date <= w[1];
+  });
 }
 
 // ── Amount range: reversed min/max swapped, negatives ignored ─────────────
@@ -16607,7 +17164,7 @@ function asKindsAllow(t, f, words) {
   const ty = by("type");
   if ((f.types.length || ty.length) && !(f.types.includes(t.kind) || ty.some(w => (w.ts || [w.t]).includes(t.kind)))) return false;
   const cu = by("cur");
-  if ((f.curs.length || cu.length) && !(f.curs.includes(t.cur) || cu.some(w => (t.cur || "").toLowerCase() === w.code))) return false;
+  if ((f.curs.length || cu.length) && !(f.curs.includes(t.cur) || cu.some(w => vsCurOk(t, w.code)))) return false;
   const re = by("rec");
   if (f.rec !== "all" || re.length) {
     const isRec = vhIsRecurring(t);
@@ -16617,11 +17174,8 @@ function asKindsAllow(t, f, words) {
   return true;
 }
 function asMatches(t, f, P) {
-  if (/^y:/.test(f.date)) { if (t.year !== f.date.slice(2)) return false; }   // the year's bucket
-  else {
-    const w = asDateWindow(f);
-    if (w && (t.date < w[0] || t.date > w[1])) return false;
-  }
+  const picks = asPicks(f);
+  if (picks.length && !asInPicks(t, picks)) return false;     // any picked date (v8.1.0)
   if (f.amtMode === "exact") {
     const v = parseFloat(f.aexact);
     if (f.aexact !== "" && isFinite(v) && Math.abs(t.amt - Math.abs(v)) > 0.005) return false;
@@ -16643,11 +17197,17 @@ function asResults(f = asF, q = asMatchQ()) {
 }
 // The word being typed (finding 25): while the box has focus and the last word has no space
 // after it, that word gets no chip yet and, if it's unknown, is left out of the matching.
+// v8.1.0 (queue #7): an unknown word is left out only while it can still become something
+// Vault knows ("ub", "18/", "last 6 mo"); one that can't ("nng") is finished at once.
 function asTypingWord(P, q = asQ) {
   const inp = document.getElementById("as-q");
-  if (!inp || document.activeElement !== inp || !q || /\s$/.test(q)) return null;
+  if (!inp || document.activeElement !== inp || !q) return null;
   const last = P.words[P.words.length - 1];
-  return last && last.end === q.length ? last : null;
+  if (!last) return null;
+  const tail = q.slice(last.end);
+  if (last.pending ? !!tail.trim() : tail !== "") return null;
+  if (last.kind === "unknown" && !vsCanGrow(last)) return null;
+  return last;
 }
 function asMatchQ(q = asQ) {
   const tw = asTypingWord(vsParse(q), q);
@@ -16665,33 +17225,44 @@ function asSorted(rows, f = asF, q = asMatchQ()) {
 }
 
 // ── Chips ─────────────────────────────────────────────────────────────────
-function asDay(iso, withYear = true) {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${d} ${MONTH_NAMES_SHORT[m - 1]}${withYear ? " " + y : ""}`;
-}
-function asRangeLabel(a, b) {
-  if (a === b) return asDay(a);
-  return (a.slice(0, 4) === b.slice(0, 4) ? asDay(a, false) : asDay(a)) + " – " + asDay(b);
-}
-function asDateLabel(f) {
-  if (f.date === "custom") {
-    if (f.from && f.to) return f.from <= f.to ? asRangeLabel(f.from, f.to) : asRangeLabel(f.to, f.from);
-    return f.from ? "From " + asDay(f.from) : f.to ? "Up to " + asDay(f.to) : "Any date";
+function asDay(iso, withYear = true) { return vsDayText(iso, withYear); }
+function asRangeLabel(a, b) { return vsRangeText(a, b); }
+// "a", "a and b", "a, b and c"
+function asJoinAnd(list) { return list.length < 2 ? (list[0] || "") : list.slice(0, -1).join(", ") + " and " + list[list.length - 1]; }
+// One pick in words, for its chip: "October 2026", "FY 2025-26", "1 Oct – 31 Oct 2026", "From 1 Oct 2026".
+function asPickLabel(p) {
+  const r = /^r:([\d-]*):([\d-]*)$/.exec(p);
+  if (r) {
+    const a = r[1], b = r[2];
+    if (a && b) return a <= b ? asRangeLabel(a, b) : asRangeLabel(b, a);
+    return a ? "From " + asDay(a) : b ? "Up to " + asDay(b) : "Any date";
   }
-  if (/^y:/.test(f.date)) return yearLabelParts(f.date.slice(2))[0];
-  if (/^m:/.test(f.date)) return asMonthLabel(f.date.slice(2));
-  return (asDateOpts().find(o => o[0] === f.date) || [, ""])[1];
+  if (/^y:/.test(p)) return yearLabelParts(p.slice(2))[0];
+  if (/^m:/.test(p)) return asMonthLabel(p.slice(2));
+  return (asDateOpts().find(o => o[0] === p) || [, ""])[1];
 }
-// The print/export title: the dates, named ("All transactions", "October 2026", "FY 2025-26").
-function asTitle(f = asF) {
-  if (f.date === "all") return "All transactions";
-  const w = asDateWindow(f);
-  if (!w) return asDateLabel(f);
-  if (f.date === "month" || f.date === "lastmonth") return asMonthLabel(w[0].slice(0, 7));
-  if (f.date === "year" || f.date === "lastyear") return yearLabelParts(yearKeyForDate(w[0]))[0];
-  if (f.date === "cal") return w[0].slice(0, 4);
-  if (f.date === "30") return asRangeLabel(w[0], w[1]);
-  return asDateLabel(f);
+// One pick named for a title: the month or year it is ("October 2026", "FY 2025-26").
+function asPickTitle(p) {
+  const w = asPickWindow(p);
+  if (!w) return asPickLabel(p);
+  if (p === "month" || p === "lastmonth") return asMonthLabel(w[0].slice(0, 7));
+  if (p === "year" || p === "lastyear") return yearLabelParts(yearKeyForDate(w[0]))[0];
+  if (p === "cal") return w[0].slice(0, 4);
+  return asPickLabel(p);
+}
+// The Dates row: the first pick, and "+ N more" for the rest.
+function asDateLabel(f) {
+  const picks = asPicks(f);
+  if (!picks.length) return (f.dates || []).length ? "Choose dates…" : "All time";
+  return asPickLabel(picks[0]) + (picks.length > 1 ? ` + ${picks.length - 1} more` : "");
+}
+// The print/export title: the dates, named ("October 2026", "October 2025 and October 2026").
+// v8.1.0 (queue #12): "All transactions" only when nothing narrows the list; otherwise
+// "Transactions", and the filters go in the subtitle (asDescribe).
+function asTitle(f = asF, q = asQ) {
+  const picks = asPicks(f);
+  if (!picks.length) return (asFilterChips(f).length || String(q || "").trim()) ? "Transactions" : "All transactions";
+  return asJoinAnd(picks.map(asPickTitle));
 }
 const AS_TYPE_LABEL = { dep: "Deposits", int: "Interest", wit: "Withdrawals" };
 function asAmtUi(f) { return f._amtUi || (f.amtMode === "exact" ? "exact" : (f.amin !== "" || f.amax !== "") ? "range" : "any"); }
@@ -16714,7 +17285,9 @@ function asRecLabel(f) {
 // Filters' chips, one per filter group; each knows how to remove itself from `f`.
 function asFilterChips(f = asF) {
   const c = [];
-  if (f.date !== "all") c.push({ key: "date", label: asDateLabel(f), clear: x => { x.date = "all"; x.from = x.to = ""; } });
+  // One chip per picked date (v8.1.0), each removing just itself
+  asPicks(f).forEach(p => c.push({ key: "date", label: asPickLabel(p),
+    clear: x => { x.dates = asPicks(x).filter(v => v !== p); delete x.date; delete x.from; delete x.to; } }));
   if (f.types.length) c.push({ key: "types", label: ["dep", "int", "wit"].filter(k => f.types.includes(k)).map(k => AS_TYPE_LABEL[k]).join(" + "), clear: x => { x.types = []; } });
   if (f.accs.length) c.push({ key: "accs", label: f.accs.map(id => getAccountName(id)).join(" + "),
                               dot: f.accs.length === 1 ? getAccountColor(f.accs[0]) : null, clear: x => { x.accs = []; } });
@@ -16730,8 +17303,9 @@ function asFilterChips(f = asF) {
 // Filters and typed too reads as either: "ING or UBank" (queue #7).
 function asDescribe(f = asF, q = asMatchQ()) {
   const parts = [];
-  const w = asDateWindow(f);
-  parts.push(w ? `${w[0] === "0000-01-01" ? "Any date" : fmtDate(w[0])} – ${w[1] === "9999-12-31" ? "any date" : fmtDate(w[1])}` : "All dates");
+  const ws = asPicks(f).map(asPickWindow).filter(Boolean);
+  const dt = w => `${w[0] === "0000-01-01" ? "Any date" : fmtDate(w[0])} – ${w[1] === "9999-12-31" ? "any date" : fmtDate(w[1])}`;
+  parts.push(ws.length ? ws.map(dt).join(" or ") : "All dates");
   const P = vsParse(q);
   const by = k => P.words.filter(x => x.kind === k).map(x => vsWordLabel(x, f.exactAmts));
   const either = (fromF, kind) => { const l = [...(fromF.length ? [fromF.join(" + ")] : []), ...by(kind)]; if (l.length) parts.push(l.join(" or ")); };
@@ -16757,12 +17331,21 @@ function asRelaxations() {
     const n = asResults(f2).length;
     if (n) out.push({ label: c.label, n, apply: () => { asF = f2; } });
   });
+  // v8.1.0 (queue #6): every word counts as finished except the one really being typed in the
+  // whole search, so the count is what the tap (and leaving the box) shows. With several words
+  // not recognised, removing any one alone finds nothing: one offer removes them all.
   const P = vsParse(asQ), tw = asTypingWord(P);
-  P.words.filter(w => w !== tw).forEach(w => {
-    const rest = vsEditSpan(asQ, w, "");
-    const n = asResults(asF, asMatchQ(rest)).length;
-    if (n) out.push({ label: w.kind === "unknown" ? "“" + w.text + "”" : vsWordLabel(w, asF.exactAmts), n,
-                      apply: () => { asSetQuery(rest); } });
+  const out1 = tw && tw.kind === "unknown" ? [tw] : [];
+  const trail = /\s$/.test(asQ);
+  const finished = P.words.filter(w => w !== tw);
+  const bad = finished.filter(w => w.kind === "unknown");
+  const quote = w => "“" + w.text + "”";
+  (bad.length >= 2 ? [bad] : finished.map(w => [w])).forEach(list => {
+    const n = asResults(asF, vsDropWords(asQ, list.concat(out1))).length;
+    if (!n) return;
+    const rest = vsDropWords(asQ, list), q2 = trail && rest ? rest + " " : rest;
+    out.push({ label: list.length > 1 ? asJoinAnd(list.map(quote)) : list[0].kind === "unknown" ? quote(list[0]) : vsWordLabel(list[0], asF.exactAmts),
+               n, apply: () => { asSetQuery(q2); } });
   });
   return out.sort((a, b) => b.n - a.n).slice(0, 3);
 }
@@ -16773,8 +17356,13 @@ function asRelaxations() {
 function asCleanFilters(f = asF) {
   f.accs = f.accs.filter(id => !!getAccountById(id));
   if (f.rule && !asRules().some(r => String(r.id) === String(f.rule))) f.rule = "";
-  if (/^y:/.test(f.date) && !data[f.date.slice(2)]) f.date = "all";
-  if (/^m:/.test(f.date) && !/^m:\d{4}-\d{2}$/.test(f.date)) f.date = "all";
+  // v8.1.0: the picked dates. An old single pick (f.date) becomes one; a whole year that's gone
+  // (year format or FY start changed), a value that isn't a pick (the old "30") and repeats go.
+  const okPick = p => ["month", "lastmonth", "year", "lastyear", "cal"].includes(p)
+    || (/^y:/.test(p) && !!data[p.slice(2)]) || /^m:\d{4}-(0[1-9]|1[0-2])$/.test(p)
+    || /^r:(\d{4}-\d{2}-\d{2})?:(\d{4}-\d{2}-\d{2})?$/.test(p);
+  f.dates = [...new Set(asPicks(f).filter(okPick))];
+  delete f.date; delete f.from; delete f.to;
   const held = new Set(accounts.map(a => a.currency || currencyCode));
   f.curs = f.curs.filter(c => held.has(c));
   return f;
@@ -16802,9 +17390,38 @@ function asClearAll() { asF = asBlank(); asSetQuery(""); asPage = 1; asRender();
 // ⇄ on a number's chip: just that number between contains and exactly. A mark goes in the box
 // only when it differs from Number search's default: "=250" exactly, "~250" contains (queue #5).
 function asFlipNumber(w) {
-  const bare = asQ.slice(w.start, w.end).replace(/^[=~]/, "");
+  const bare = asQ.slice(w.start, w.end).replace(/^([=~]?)([-\u2212]?)([=~]?)/, "$2");   // marks off, a minus stays
   const want = !vsIsExact(w, asF.exactAmts), def = !!asF.exactAmts;
   asSetQuery(vsEditSpan(asQ, w, (want === def ? "" : want ? "=" : "~") + bare));
+  asPage = 1; asRender();
+}
+// v8.1.0 (#16): a typed financial year while the year format is calendar years offers to switch.
+// It's a note where you're looking, not a toast (rules §7). "Year format…" opens the Year format
+// tray, where the choice is made; ✕ hides it until tomorrow on this device.
+const AS_FY_NOTE_KEY = "vault_fy_note_hidden";
+function asFyNoteHidden() { try { return localStorage.getItem(AS_FY_NOTE_KEY) === todayISO(); } catch { return false; } }
+function asDrawFyNote(words) {
+  const el = document.getElementById("as-fy-note");
+  if (!el) return;
+  const show = yearMode !== "financial" && words.some(w => w.fy) && !asFyNoteHidden();
+  if (!show) { if (el.style.display !== "none") { el.style.display = "none"; el.innerHTML = ""; } return; }
+  if (el.style.display === "none") {
+    el.innerHTML = `<span>Switch Vault to financial years?</span><button type="button" class="go" id="as-fy-go">Year format…</button>`
+      + `<button type="button" class="x" id="as-fy-x" aria-label="Hide until tomorrow">&times;</button>`;
+    el.style.display = "";
+    document.getElementById("as-fy-go").onclick = () => openYearFormatPopup();
+    document.getElementById("as-fy-x").onclick = () => { try { localStorage.setItem(AS_FY_NOTE_KEY, todayISO()); } catch {} asRender(); };
+  }
+}
+// v8.1.0 (#23): tapping a row's Deposit, Interest or Withdrawal pill shows only that type (Filters'
+// Types, so its chip and Filters show it). Tapping one again, with only that type showing, shows every
+// type. Applies at once, like a chip. A hold on the row still edits it: a tap just after a hold opened
+// the edit tray is ignored.
+let _asHeldAt = 0;
+function asPillType(k) {
+  if (Date.now() - _asHeldAt < 900) return;
+  const on = asF.types.length === 1 && asF.types[0] === k;
+  asF.types = on ? [] : [k];
   asPage = 1; asRender();
 }
 // Six-figure totals shrink to fit their card rather than being cut off ("$296,654…").
@@ -16833,10 +17450,10 @@ function asRender() {
   const dot = c => c ? `<span class="as-chip-dot" style="background:${c}"></span>` : "";
   const wordChip = w => {
     const i = P.words.indexOf(w), x = `<button type="button" data-unword="${i}" aria-label="Remove">&times;</button>`;
-    if (w.kind === "amt")
+    if (w.kind === "amt" && !w.range && !w.cents && !w.none)
       return `<span class="as-chip numc"><button type="button" class="as-flip" data-flip="${i}" aria-label="Switch between contains and exactly">${AS_FLIP_SVG}</button><span class="as-chip-l">${esc(vsWordLabel(w, asF.exactAmts))}</span>${x}</span>`;
     if (w.kind === "unknown") {
-      const sg = vsSuggest(w.text)[0];
+      const sg = vsSuggestWord(w);
       return `<span class="as-chip bad"><span class="as-chip-l">“${esc(w.text)}”${sg ? ` <span class="dym">did you mean</span>` : " not recognised"}</span>`
            + (sg ? `<button type="button" class="as-fix" data-fix="${i}" data-term="${esc(sg.fill)}">${esc(sg.label)}</button>` : "") + `${x}</span>`;
     }
@@ -16857,13 +17474,15 @@ function asRender() {
   chips.querySelectorAll("[data-flip]").forEach(b => b.onclick = () => asFlipNumber(P.words[+b.dataset.flip]));
   chips.querySelectorAll("[data-fix]").forEach(b => b.onclick = () => { asSetQuery(vsEditSpan(asQ, P.words[+b.dataset.fix], b.dataset.term)); asPage = 1; asRender(); });
   const ca = document.getElementById("as-clearall"); if (ca) ca.onclick = asClearAll;
+  asDrawFyNote(words);
   const fb = document.getElementById("as-fbtn");
   fb.classList.toggle("on", fc.length > 0);
   document.getElementById("as-badge").textContent = fc.length;
   asQueuePin();   // the chips' height may have changed while pinned
 
-  // Results + summary (converted to the global currency, like the rest of the app) — except
-  // with one foreign-currency account in view, whose own currency the cards use (from the list).
+  // Results and their total (converted to the global currency, like the rest of the app) — except
+  // with one foreign-currency account in view, whose own currency the Total row uses (from the list).
+  // v8.1.0 (#23): the Saved / Withdrawn / Net cards are gone; a row's type pill filters instead.
   const rows = asSorted(asResults());
   _asRows = rows;
   const oneAcc = asOneAccountId(), oneCur = oneAcc ? getAccountCurrency(oneAcc) : null;
@@ -16872,23 +17491,10 @@ function asRender() {
   const money = n => native ? fmtCurrency(n, oneCur) : aud(n);
   const inn = rows.filter(t => t.kind !== "wit"), out = rows.filter(t => t.kind === "wit");
   const tin = inn.reduce((s, t) => s + g(t), 0), tout = out.reduce((s, t) => s + g(t), 0), net = tin - tout;
-  const plural = n => n + " transaction" + (n === 1 ? "" : "s");
-  const sym = native ? ` ${oneCur} ${getCurrencySymbol(oneCur)}` : "";
-  document.getElementById("as-in-l").textContent = "Saved" + sym;
-  document.getElementById("as-out-l").textContent = "Withdrawn" + sym;
-  document.getElementById("as-net-l").textContent = "Net" + sym;
-  document.getElementById("as-in").textContent = money(tin);
-  document.getElementById("as-in-c").textContent = plural(inn.length);
-  document.getElementById("as-out").textContent = money(tout);
-  document.getElementById("as-out-c").textContent = plural(out.length);
-  document.getElementById("as-net").textContent = money(net);
-  document.getElementById("as-net").parentElement.classList.toggle("neg", netNeg(net));
-  document.getElementById("as-net-c").textContent = netNeg(net) ? "deficit" : "surplus";
   const rn = document.getElementById("as-rate-note");
   const mixed = new Set(rows.map(t => t.cur)).size > 1;
   rn.textContent = native ? rateDescription(oneCur) : mixed ? `≈ ${currencyCode} (converted)` : "";
   rn.style.display = rn.textContent ? "" : "none";
-  asFitFigures();
 
   const table = document.getElementById("as-table"), body = document.getElementById("as-body");
   const empty = document.getElementById("as-empty"), note = document.getElementById("as-rank-note");
@@ -16904,7 +17510,7 @@ function asRender() {
     const sugg = asRelaxations();
     // A finished unknown word: "Did you mean …?" first, with its count (queue #6)
     const bad = words.find(w => w.kind === "unknown");
-    const sg = bad ? vsSuggest(bad.text)[0] : null;
+    const sg = vsSuggestWord(bad);
     const fixQ = sg ? vsEditSpan(asQ, bad, sg.fill) : null;
     const fixN = sg ? asResults(asF, asMatchQ(fixQ)).length : 0;
     const res = n => `<span>${n.toLocaleString()} result${n === 1 ? "" : "s"}</span>`;
@@ -16952,7 +17558,7 @@ function asRender() {
     return `<tr data-date="${t.date}" data-amt="${t.amt}" data-type="${t.kind === "wit" ? "removed" : "saved"}" data-year="${escapeHTML(t.year || "")}" data-tx-id="${escapeHTML(t.id || "")}">`
       + `<td>${fmtDate(t.date)}</td>`
       + `<td class="tx-account-cell"><span class="tx-acc-dot-cell" style="background:${showAccDot ? getAccountColor(t.accId) : "transparent"}" title="${escapeHTML(getAccountName(t.accId) || "")}"></span></td>`
-      + `<td class="tx-type-cell"><span class="type-pill ${t.kind}">${label}</span></td>`
+      + `<td class="tx-type-cell"><button type="button" class="type-pill ${t.kind}" data-as-type="${t.kind}" aria-label="Show only ${AS_TYPE_LABEL[t.kind] || label}">${label}</button></td>`
       + `<td class="num" style="color:${t.kind === "wit" ? "var(--red)" : "var(--green)"}">${amt}</td></tr>`;
   }).join("");
   document.getElementById("as-foot-label").textContent = `Total (${rows.length.toLocaleString()} entries)`;
@@ -16990,17 +17596,57 @@ const AS_ICONS = {
 };
 const AS_UPDOWN_SVG = `<svg width="10" height="14" viewBox="0 0 10 14" fill="none" aria-hidden="true"><path d="M2 5 5 2l3 3M2 9l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const asOptHTML = (v, l) => `<option value="${escapeHTML(v)}">${escapeHTML(l)}</option>`;
-// Dates: the quick picks, then each year (in the year format) with its months, then Choose dates…
-function asDatesMenuHTML() {
-  const opts = asDateOpts();
-  let h = `<optgroup label="Quick">` + opts.filter(o => o[0] !== "custom").map(([k, l]) => asOptHTML(k, l)).join("") + `</optgroup>`;
+// Dates (v8.1.0, queue #1): Quick (ending with Choose dates…), then the whole years, newest
+// first, named as the row shows them, then each year's months. Rebuilt every time Filters opens,
+// so it follows the year format. One list for the iPhone menu and the computer's list.
+function asDatesMenu() {
+  const groups = [["Quick", asDateOpts()]];
   const byYear = {};
   vhAllTx().forEach(t => { (byYear[t.year] = byYear[t.year] || new Set()).add(t.date.slice(0, 7)); });
-  Object.keys(byYear).filter(k => data[k]).sort().reverse().forEach(k => {
-    h += `<optgroup label="${escapeHTML(yearLabel(k))}">` + asOptHTML("y:" + k, "Whole year")
-       + [...byYear[k]].sort().reverse().map(ym => asOptHTML("m:" + ym, asMonthLabel(ym))).join("") + `</optgroup>`;
-  });
-  return h + `<optgroup label="Custom">${asOptHTML("custom", "Choose dates…")}</optgroup>`;
+  const keys = Object.keys(byYear).filter(k => data[k]).sort().reverse();
+  if (keys.length) groups.push(["Years", keys.map(k => ["y:" + k, yearLabelParts(k)[0]])]);
+  keys.forEach(k => groups.push([yearLabel(k), [...byYear[k]].sort().reverse().map(ym => ["m:" + ym, asMonthLabel(ym)])]));
+  return groups;
+}
+function asDatesMenuHTML() {
+  return asDatesMenu().map(([g, opts]) => `<optgroup label="${escapeHTML(g)}">` + opts.map(([k, l]) => asOptHTML(k, l)).join("") + `</optgroup>`).join("");
+}
+// On a computer a multiple menu is a list box, so the row opens this list of the same picks instead.
+function asDatesListHTML() {
+  return `<div class="vp-fold as-ffold folded" id="as-fold-dlist"><div class="vp-fold-in"><div class="as-dlist">`
+    + asDatesMenu().map(([g, opts]) => `<h5>${escapeHTML(g)}</h5><div class="as-dchips">`
+      + opts.map(([k, l]) => `<button type="button" class="as-dchip" data-dp="${escapeHTML(k)}">${escapeHTML(l)}</button>`).join("") + `</div>`).join("")
+    + `</div></div></div>`;
+}
+const asFinePointer = () => { try { return !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches); } catch { return false; } };
+// What the Dates menu shows ticked: the picks, All time when there are none, Choose dates… with a range.
+function asDatesTicked(D) {
+  const d = D.dates || [];
+  const set = new Set(d.filter(p => !p.startsWith("r:")));
+  if (!d.length) set.add("all");
+  if (d.some(p => p.startsWith("r:"))) set.add("custom");
+  return set;
+}
+// A new range from Choose dates…: the dates already picked (to today at the latest), else this month so far.
+function asNewRange(base) {
+  const today = todayISO(), w = asDateWindow({ dates: base.filter(p => !p.startsWith("r:")) });
+  const okW = w && w[0] !== "0000-01-01" && w[1] !== "9999-12-31";
+  let a = okW ? w[0] : asIso(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+  const b = okW ? (w[1] > today ? today : w[1]) : today;
+  if (a > b) a = b;
+  return `r:${a}:${b}`;
+}
+// Tick or untick one Dates value in the draft. All time clears every pick; Choose dates… adds a
+// range (filled from `base`, the picks before this change) or takes every range away.
+function asDatesToggle(D, v, on, base = D.dates) {
+  if (v === "all") { if (on) D.dates = []; return; }
+  if (v === "custom") {
+    if (on && !D.dates.some(p => p.startsWith("r:"))) D.dates.push(asNewRange(base));
+    if (!on) D.dates = D.dates.filter(p => !p.startsWith("r:"));
+    return;
+  }
+  D.dates = D.dates.filter(p => p !== v);
+  if (on) D.dates.push(v);
 }
 function asRecurMenuHTML() {
   return asOptHTML("all", "All") + asOptHTML("one", "One-off only")
@@ -17012,13 +17658,56 @@ function asRowHTML(key, title, menu, fold) {
     + `<select class="as-rsel" id="as-s-${key}" aria-label="${title}">${menu}</select></div>` + (fold || "");
 }
 const asFoldHTML = (id, inner) => `<div class="vp-fold as-ffold folded" id="${id}"><div class="vp-fold-in"><div class="as-range">${inner}</div></div></div>`;
+// Choose dates… (v8.1.0, queue #4): a list of ranges, each From / To with a ✕, and "+ Add range".
+// Each range row folds in and out on its own (rules §6), so the list is updated in place.
+const asRangeRowHTML = (i, folded) => `<div class="vp-fold as-rrow${folded ? " folded" : ""}" data-ri="${i}"><div class="vp-fold-in"><div class="as-range">`
+  + `<div class="as-inp"><label for="as-rf-${i}">From</label><input type="date" id="as-rf-${i}" data-rf="1"></div>`
+  + `<div class="as-inp"><label for="as-rt-${i}">To</label><input type="date" id="as-rt-${i}" data-rt="1"></div>`
+  + `<button type="button" class="as-rx" data-rx="1" aria-label="Remove these dates">&times;</button></div></div></div>`;
+const asRangesOf = D => (D.dates || []).filter(p => p.startsWith("r:"));
+const asRangeParts = p => { const m = /^r:([\d-]*):([\d-]*)$/.exec(p) || []; return [m[1] || "", m[2] || ""]; };
+// The range rows from the draft: missing rows fold in, values follow the draft. Rows of ranges
+// that went all at once (Choose dates… unticked) stay until the list folds shut, then go.
+function asDrawRanges(D, instant) {
+  const box = document.getElementById("as-ranges");
+  if (!box) return;
+  const ranges = asRangesOf(D);
+  if (!ranges.length) { box.querySelectorAll(".as-rrow").forEach(r => r.dataset.stale = "1"); return; }
+  box.querySelectorAll('.as-rrow[data-stale="1"]').forEach(r => r.remove());
+  let rows = [...box.querySelectorAll(".as-rrow:not(.going)")];
+  while (rows.length > ranges.length) rows.pop().remove();
+  for (let i = rows.length; i < ranges.length; i++) {
+    box.insertAdjacentHTML("beforeend", asRangeRowHTML(i, !instant));
+    const row = box.lastElementChild;
+    if (!instant) { void row.offsetHeight; requestAnimationFrame(() => vpFold(row, true)); }
+  }
+  rows = [...box.querySelectorAll(".as-rrow:not(.going)")];
+  rows.forEach((row, i) => {
+    row.dataset.ri = i;
+    const [a, b] = asRangeParts(ranges[i]);
+    const f = row.querySelector("[data-rf]"), t = row.querySelector("[data-rt]");
+    f.id = "as-rf-" + i; t.id = "as-rt-" + i;
+    row.querySelector("label[for^='as-rf']").htmlFor = f.id; row.querySelector("label[for^='as-rt']").htmlFor = t.id;
+    if (f.value !== a) f.value = a;
+    if (t.value !== b) t.value = b;
+  });
+}
+// Set range i's ends in the draft.
+function asSetRange(D, i, a, b) {
+  let k = -1;
+  D.dates = D.dates.map(p => (p.startsWith("r:") && ++k === i) ? `r:${a}:${b}` : p);
+}
 const asInpHTML = (id, label, type, ph) => `<div class="as-inp"><label for="as-${id}">${label}</label><input type="${type}" id="as-${id}"`
   + (type === "number" ? ` inputmode="decimal" min="0" step="0.01" placeholder="${ph}"` : "") + `></div>`;
 function asBuildSheet() {
   const body = document.getElementById("as-f-body");
   if (!body) return;
   const curs = asForeignCurrencies();
-  let h = asRowHTML("dates", "Dates", asDatesMenuHTML(), asFoldHTML("as-fold-dates", asInpHTML("from", "From", "date") + asInpHTML("to", "To", "date")));
+  const dsel = asRowHTML("dates", "Dates", asDatesMenuHTML()).replace(`<select class="as-rsel" id="as-s-dates"`, `<select class="as-rsel" id="as-s-dates" multiple`);
+  let h = dsel + asDatesListHTML()
+    + `<div class="vp-fold as-ffold folded" id="as-fold-dates"><div class="vp-fold-in"><div id="as-ranges">`
+    + asRangesOf(asD).map((_, i) => asRangeRowHTML(i)).join("")
+    + `</div><button type="button" class="as-addrange" id="as-addrange">+ Add range</button></div></div>`;
   h += `<div class="as-fgrp"><h4>Type</h4><div class="as-ftypes">` + ["dep", "int", "wit"].map(k =>
        `<button type="button" class="as-ftype ft-${k}" data-tp="${k}">${AS_TYPE_LABEL[k]}</button>`).join("") + `</div></div>`;
   if (accounts.length > 1) h += `<div class="as-fgrp" id="as-sec-acc"><h4>Accounts</h4><div class="as-faccs">` + accounts.map(a =>
@@ -17031,7 +17720,8 @@ function asBuildSheet() {
   h += asRowHTML("num", "Number search", asOptHTML("closest", "Contains") + asOptHTML("exact", "Exactly"));
   h += asRowHTML("recur", "Recurring", asRecurMenuHTML());
   body.innerHTML = h;
-  ["from", "to", "amin", "amax", "aexact"].forEach(k => { const el = document.getElementById("as-" + k); if (el) el.value = asD[k] || ""; });
+  ["amin", "amax", "aexact"].forEach(k => { const el = document.getElementById("as-" + k); if (el) el.value = asD[k] || ""; });
+  asDrawRanges(asD, true);
 }
 // Everything in the sheet from the draft, in place (so the folds can animate).
 function asDrawSheet(instant) {
@@ -17039,9 +17729,13 @@ function asDrawSheet(instant) {
   if (!body || !document.getElementById("as-s-dates")) return;
   const setV = (k, val, fallback) => { const el = document.getElementById("as-v-" + k); el.textContent = val || fallback; el.classList.toggle("set", !!val); };
   const setSel = (k, v) => { const s = document.getElementById("as-s-" + k); s.value = v; if (s.value !== v) s.selectedIndex = -1; };
-  setV("dates", D.date === "all" ? null : asDateLabel(D), "All time");
-  setSel("dates", D.date);
-  vpFold("as-fold-dates", D.date === "custom", instant);
+  // Dates: several picks (v8.1.0). The row: the first and "+ N more", in gold.
+  setV("dates", (D.dates || []).length ? asDateLabel(D) : null, "All time");
+  const ticked = asDatesTicked(D);
+  [...document.getElementById("as-s-dates").options].forEach(o => { o.selected = ticked.has(o.value); });
+  body.querySelectorAll("[data-dp]").forEach(b => b.classList.toggle("on", ticked.has(b.dataset.dp)));
+  asDrawRanges(D, instant);
+  vpFold("as-fold-dates", ticked.has("custom"), instant);
   const ui = asAmtUi(D);
   setV("amount", asAmtLabel(D) || (ui === "range" ? "Between…" : ui === "exact" ? "Exactly…" : null), "Any");
   document.getElementById("as-v-amount").classList.toggle("set", ui !== "any");
@@ -17058,23 +17752,21 @@ function asDrawSheet(instant) {
   const n = asResults(D).length;
   document.getElementById("as-show").textContent = `Show ${n.toLocaleString()} result${n === 1 ? "" : "s"}`;
 }
-// Choose dates… opens filled with the dates already picked (to today at the latest), else this month so far.
-function asStartCustom(D) {
-  const today = todayISO(), w = asDateWindow(D);
-  const okW = w && w[0] !== "0000-01-01" && w[1] !== "9999-12-31";
-  D.from = okW ? w[0] : asIso(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
-  D.to = okW ? (w[1] > today ? today : w[1]) : today;
-  if (D.from > D.to) D.from = D.to;
-  D.date = "custom";
-  document.getElementById("as-from").value = D.from;
-  document.getElementById("as-to").value = D.to;
-}
+
 function asSheetChange(e) {
   const el = e.target, D = asD;
   if (!D) return;
   if (el.id === "as-s-dates") {
-    if (el.value === "custom") asStartCustom(D);
-    else { D.date = el.value; D.from = D.to = ""; }
+    // Several picks (v8.1.0): what changed since the menu was drawn. Unticks first, then new
+    // picks, then Choose dates…, then All time (which clears the rest).
+    const before = D.dates.slice(), was = asDatesTicked(D);
+    const now = new Set([...el.options].filter(o => o.selected).map(o => o.value));
+    const order = v => v === "all" ? 3 : v === "custom" ? 2 : now.has(v) ? 1 : 0;
+    [...new Set([...was, ...now])].filter(v => was.has(v) !== now.has(v)).sort((a, b) => order(a) - order(b))
+      .forEach(v => asDatesToggle(D, v, now.has(v), before));
+  } else if (el.matches && el.matches("[data-rf], [data-rt]")) {
+    const row = el.closest(".as-rrow"), i = +row.dataset.ri;
+    asSetRange(D, i, row.querySelector("[data-rf]").value, row.querySelector("[data-rt]").value);
   } else if (el.id === "as-s-amount") {
     D._amtUi = el.value;
     if (el.value === "any")   { D.amtMode = "range"; D.amin = D.amax = D.aexact = ""; }
@@ -17087,14 +17779,36 @@ function asSheetChange(e) {
     const v = el.value;
     if (v === "all" || v === "one") { D.rec = v; D.rule = ""; }
     else { D.rec = "rec"; D.rule = v.startsWith("r:") ? v.slice(2) : ""; }
-  } else if (/^as-(from|to|amin|amax|aexact)$/.test(el.id)) {
+  } else if (/^as-(amin|amax|aexact)$/.test(el.id)) {
     D[el.id.slice(3)] = el.value;
   } else return;
   asDrawSheet();
 }
 function asSheetTap(e) {
+  if (!asD) return;
+  // Dates on a computer: the row opens the list; the list's buttons tick and untick (v8.1.0)
+  const dp = e.target.closest("[data-dp]");
+  if (dp) { const v = dp.dataset.dp; asDatesToggle(asD, v, !asDatesTicked(asD).has(v)); asDrawSheet(); return; }
+  if (e.target.closest('[data-row="dates"]') && asFinePointer()) {
+    const fl = document.getElementById("as-fold-dlist");
+    vpFold(fl, fl.classList.contains("folded"));
+    return;
+  }
+  if (e.target.closest("#as-addrange")) { asD.dates.push("r::"); asDrawSheet(); document.getElementById("as-rf-" + (asRangesOf(asD).length - 1))?.focus?.({ preventScroll: true }); return; }
+  const rx = e.target.closest("[data-rx]");
+  if (rx) {
+    const row = rx.closest(".as-rrow"), i = +row.dataset.ri;
+    let k = -1;
+    asD.dates = asD.dates.filter(p => !(p.startsWith("r:") && ++k === i));
+    if (asRangesOf(asD).length) {
+      row.classList.add("going"); row.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));   // its ids pass to the rows below
+      vpFold(row, false); setTimeout(() => row.remove(), 320);
+    }
+    asDrawSheet();
+    return;
+  }
   const b = e.target.closest("[data-tp],[data-ac],[data-cu]");
-  if (!b || !asD) return;
+  if (!b) return;
   const tog = (arr, v) => arr.includes(v) ? arr.filter(x => x !== v) : [...arr, v];
   if (b.dataset.tp) asD.types = tog(asD.types, b.dataset.tp);
   else if (b.dataset.ac) asD.accs = tog(asD.accs, b.dataset.ac);
@@ -17113,7 +17827,7 @@ function asOpenSheet() {
   document.documentElement.classList.add("as-locked");
 }
 function asCloseSheet(apply) {
-  if (apply) { delete asD._amtUi; asF = JSON.parse(JSON.stringify(asD)); asPage = 1; }
+  if (apply) { delete asD._amtUi; asF = asCleanFilters(JSON.parse(JSON.stringify(asD))); asPage = 1; }   // empty ranges add nothing
   const sh = document.getElementById("as-sheet");
   document.getElementById("as-scrim").classList.remove("open");
   sh.classList.remove("open", "dragging"); sh.style.transform = "";
@@ -17134,9 +17848,11 @@ function asRemember() {
 function asDrawRecent() {
   const el = document.getElementById("as-recent"), inp = document.getElementById("as-q");
   // While a word is being typed: suggestions for it (a tap fills it in and keeps the keyboard up)
-  if (document.activeElement === inp && inp.value && !/\s$/.test(inp.value)) {
-    const P = vsParse(inp.value), last = P.words[P.words.length - 1];
-    const sg = last && last.end === inp.value.length ? vsSuggest(inp.value.slice(last.start, last.end), true) : [];
+  const P0 = document.activeElement === inp && inp.value.trim() ? vsParse(inp.value) : null;
+  const last = P0 && P0.words[P0.words.length - 1];
+  const tail = last ? inp.value.slice(last.end) : "x";
+  if (last && (tail === "" || (last.pending && !tail.trim()))) {
+    const sg = last.comp || vsSuggest(inp.value.slice(last.start, last.end), true);
     el.classList.toggle("show", sg.length > 0);
     if (!sg.length) return;
     el.innerHTML = `<div class="as-recent-head"><span>Did you mean</span></div>`
@@ -17208,13 +17924,28 @@ function asInit() {
   fbody.addEventListener("change", asSheetChange);
   fbody.addEventListener("input", e => { if (e.target.tagName === "INPUT") asSheetChange(e); });
   fbody.addEventListener("click", asSheetTap);
+  // v8.1.0: a multiple menu is a list box on a computer, so a mouse on the Dates row opens the list
+  // of picks instead (where the media query hasn't already switched the menu off).
+  let datesMouse = false;
+  fbody.addEventListener("pointerdown", e => {
+    datesMouse = !!e.target.closest?.("#as-s-dates") && e.pointerType === "mouse";   // an option can be the target
+    if (!datesMouse) return;
+    e.preventDefault();
+    const fl = document.getElementById("as-fold-dlist");
+    vpFold(fl, fl.classList.contains("folded"));
+  });
+  fbody.addEventListener("mousedown", e => { if (datesMouse && e.target.closest?.("#as-s-dates")) e.preventDefault(); });
   window.addEventListener("resize", () => { if (activeTab === "all") asFitFigures(); });
   document.querySelectorAll("#as-table th[data-as-sort]").forEach(th => th.addEventListener("click", () => { asPage = 1; setSort(th.dataset.asSort); }));
   // Swipe the handle or title down to dismiss (same as tapping outside: draft dropped).
   vpSwipe(document.getElementById("as-sheet"), [document.getElementById("as-sh-drag")], () => { asCloseSheet(false); return true; },
           document.querySelector("#as-sheet .as-sh-body"));
   document.addEventListener("keydown", e => { if (e.key === "Escape" && asSheetOpen()) asCloseSheet(false); });
-  _bindRowHold(document.getElementById("as-body"), () => asRemember());
+  _bindRowHold(document.getElementById("as-body"), () => { _asHeldAt = Date.now(); asRemember(); });
+  document.getElementById("as-body").addEventListener("click", e => {
+    const p = e.target.closest("button.type-pill[data-as-type]");
+    if (p) asPillType(p.dataset.asType);
+  });
   window.addEventListener("scroll", asQueuePin, { passive: true });
   document.getElementById("report-panel").addEventListener("scroll", asQueuePin, { passive: true });
   window.addEventListener("resize", asQueuePin);
@@ -17231,6 +17962,22 @@ function asEnter(prevTab) {
 
 // Home's quick-find "Open in Transactions →" / "See all in Transactions →": the search as typed.
 function vhSearchHandoff(q) { txOpenFrom({ q }); }
+
+// ─── iPhone's top edge (v8.1.0, queue #13) ──────────────────────────────────
+// The invisible strip at the top (#ios-top-strip) takes the top bar's colour while the bar is
+// under the status bar, and the page's once the bar has scrolled up past it. Checked once a
+// frame while scrolling, and after every render (a tab switch moves the page).
+let _iosStripRaf = 0;
+function iosStripSync() {
+  _iosStripRaf = 0;
+  const s = document.getElementById("ios-top-strip"), h = document.getElementById("header");
+  if (!s || !h) return;
+  const cs = getComputedStyle(h);
+  s.classList.toggle("past", cs.display === "none" || h.getBoundingClientRect().bottom <= (parseFloat(cs.paddingTop) || 0) + 0.5);
+}
+function iosStripQueue() { if (!_iosStripRaf) _iosStripRaf = requestAnimationFrame(iosStripSync); }
+window.addEventListener("scroll", iosStripQueue, { passive: true });
+window.addEventListener("resize", iosStripQueue);
 
 // ─── charts (v7.2.0) ──────────────────────────────────────────────────────────────────────────
 // One big chart, set up with presets and one Customise tray (spec-charts.md, preview round 3).
@@ -18875,7 +19622,8 @@ function printCurrentView() {
 function viewScopeLabel() {
   if (activeTab !== "all") return "All transactions";
   const n = _asRows.length;
-  const parts = [`${n.toLocaleString()} transaction${n === 1 ? "" : "s"}`, asF.date === "all" ? "All time" : asDateLabel(asF)];
+  const picks = asPicks(asF);
+  const parts = [`${n.toLocaleString()} transaction${n === 1 ? "" : "s"}`, picks.length ? asJoinAnd(picks.map(asPickLabel)) : "All time"];
   asFilterChips(asF).forEach(c => { if (c.key !== "date") parts.push(c.label); });
   if (asQ.trim()) parts.push("“" + asQ.trim() + "”");
   return parts.join(" · ");
@@ -19145,7 +19893,9 @@ ${rateNotes ? `<div class="rate-banner">
 // The .xlsx has the formatting the export harness (tests/export) proved in LibreOffice, Gnumeric,
 // Google Sheets, iPhone's file preview, Excel and Numbers: real dates, a 2-decimal money format,
 // Arial, a height on every row, a frozen bold header, centred currency codes and no colours.
-const EXPORT_MONEY = "#,##0.00;-#,##0.00";
+// v8.1.0 (#22): one section only. With a negative section of its own ("…;-#,##0.00") Numbers adds
+// its own minus as well and shows "--1,500.00"; with one section every app adds the minus once.
+const EXPORT_MONEY = "#,##0.00";
 const EXPORT_DATE = "d mmm yyyy";
 const EXPORT_FONT = "Arial";      // iPhone has no Calibri (SheetJS's default) and drew it as Times
 const EXPORT_FORMATS = {
@@ -22000,7 +22750,7 @@ const VP_REOPEN = {
   "settings-popup": () => openSettingsPage(), "setup-modal": () => openSetup(), "import-popup": () => openImportPopup(),
   "recurring-modal": () => openRecurringModal(), "accounts-modal": () => openAccountsModal(), "goals-modal": () => openGoalsModal(),
   "enc-menu-popup": () => openEncryptionMenu(), "ai-provider-popup": () => openAIProviderSettings(), "layout-modal": () => openLayoutModal(),
-  "chart-custom-popup": () => openChartCustomise(),
+  "chart-custom-popup": () => openChartCustomise(), "save-status-legend-popup": () => openSaveStatusLegend(),
 };
 const VP_SHEET_IDS = ["menu-sheet", "add-sheet"];
 const VP_BACK_SVG = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3.5 6 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -23680,6 +24430,7 @@ function navKey(st) { return st ? String(st.tab) : ""; }
 // Called at the end of every render(): a new view pushes an entry; anything else
 // (a re-render, a different account pill) updates the current one.
 function navSync() {
+  try { iosStripQueue(); } catch {}
   if (!_navReady) { _navLeaveY = null; return; }
   const st = navState();
   try {
@@ -23717,8 +24468,8 @@ function navRestore(st) {
       asF = asBlank(); asSetQuery(""); asPage = 1;
       if (tab === "saved") asF.types = ["dep", "int"];
       if (tab === "removed") asF.types = ["wit"];
-      if (st.month && /^\d{4}-\d{2}$/.test(st.month)) asF.date = "m:" + st.month;
-      else if (st.year && st.year !== "all-years" && data[st.year]) asF.date = "y:" + st.year;
+      if (st.month && /^\d{4}-\d{2}$/.test(st.month)) asF.dates = ["m:" + st.month];
+      else if (st.year && st.year !== "all-years" && data[st.year]) asF.dates = ["y:" + st.year];
       if (st.acc && st.acc !== "all" && getAccountById(st.acc)) asF.accs = [st.acc];
     }
     if (tab === "saved" || tab === "removed" || tab === "report") tab = "all";
@@ -24027,7 +24778,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.0.0</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.1.1</div>
         </div>
 
         <div class="pp-cards">
@@ -24140,7 +24891,8 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.0.0</div>
+  <div id="version-footer">v8.1.1</div>
+  <div id="ios-top-strip" aria-hidden="true"></div>
 
 <!-- Lightweight Charts 4.2.3 (Apache-2.0, TradingView, Inc.): draws the Charts screen. -->
 <script>

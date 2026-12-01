@@ -215,7 +215,8 @@ setTimeout(async () => {
   E(`Object.keys(data).forEach(k => { data[k].saved = []; data[k].removed = []; })`);
   ok(E(`vaultIsEmpty()`) === true, "(an emptied browser)");
   E(`openSaveStatusLegend()`);
-  ok($$("#ss-now-btns button").map(txt).includes("Restore from Google Drive"), "No backup on an empty app offers Restore from Google Drive");
+  // v8.1.1 (#1): "Reconnect existing Vault" opens every backup place (was Restore from Google Drive)
+  ok($$("#ss-now-btns button").map(txt).includes("Reconnect existing Vault"), "No backup on an empty app offers Reconnect existing Vault");
   E(`closeSaveStatusLegend()`);
   await redirect(null);
   const after = E(`Object.values(data).reduce((n, y) => n + y.saved.length + y.removed.length, 0)`);
