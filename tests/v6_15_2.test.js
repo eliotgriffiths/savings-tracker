@@ -43,8 +43,9 @@ const txt = el => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
     // the Filters sheet (a native menu, so the folding chevrons tested here went with it).
     E(`switchTab("all"); asOpenSheet();`);
     ok(!d.getElementById("year-sheet") && !/\.ps-exp \{/.test(html), "no period picker");
-    const g26 = [...d.querySelectorAll("#as-s-dates optgroup")].find(g => g.label === "2026");
-    ok(!!g26 && [...g26.querySelectorAll("option")].some(o => o.textContent === "November 2026"), "2026's months are in the Dates menu");
+    // v8.1.2: in the Dates panel now
+    const g26 = d.querySelector('#as-dpanel [data-group="2026"]');
+    ok(!!g26 && [...g26.querySelectorAll("[data-dp]")].some(o => o.textContent === "November 2026"), "2026's months are in the Dates menu");
     E(`asCloseSheet(false)`);
     ok(E(`document.getElementById("about-version-meta").textContent.trim().replace("Version ", "")`) === E(`document.getElementById("version-footer").textContent.trim()`), "About matches the footer");
     const v = E(`document.getElementById("version-footer").textContent.trim()`).replace("v", "").split(".").map(Number);

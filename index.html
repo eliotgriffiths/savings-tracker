@@ -362,8 +362,8 @@
   /* Table fills the available content area; no max-width cap */
   table { width: 100%; border-collapse: collapse; }
   /* Account dot column: small fixed width centred */
-  #tx-table th.sort-col-account, #as-table th.sort-col-account { width: 50px; }
-  #tx-table td.tx-account-cell, #as-table td.tx-account-cell { width: 50px; }
+  #tx-table th.sort-col-account, #as-table th.sort-col-account { width: 130px; }
+  #tx-table td.tx-account-cell, #as-table td.tx-account-cell { width: 130px; }
   thead tr { border-bottom: 1px solid var(--border); }
   th {
     padding: 10px 14px;
@@ -1199,6 +1199,30 @@
   .as-rrow .as-range { padding-bottom:10px; align-items:flex-end; }
   .as-rrow .as-inp input { padding:0 10px; }
   .as-rx { flex:0 0 32px; height:48px; background:none; border:none; color:var(--text-3); font-size:20px; line-height:1; cursor:pointer; padding:0; -webkit-tap-highlight-color:transparent; }
+  /* v8.1.2 (#2): the Dates panel. The Dates row opens it inside the Filters sheet, sideways, with ‹
+     back to Filters; rows in the Menu's look, a gold ✓ on what's picked (option cards' tick). */
+  .as-sheet { transition-property: transform, height; }
+  .as-sheet.dmode .as-sh-head, .as-sheet.dmode .as-sh-body, .as-sheet.dmode .as-sh-foot { display:none; }
+  .as-dpanel { display:none; }
+  .as-sheet.dmode .as-dpanel { display:flex; flex-direction:column; flex:1; min-height:0; animation:asDpIn 0.36s cubic-bezier(0.4, 0, 0.2, 1); }
+  .as-sheet.dback .as-sh-body, .as-sheet.dback .as-sh-head { animation:asDpBack 0.36s cubic-bezier(0.4, 0, 0.2, 1); }
+  @keyframes asDpIn { 0% { opacity:0; transform:translateX(28%); } 30% { opacity:0; } 100% { opacity:1; transform:none; } }
+  @keyframes asDpBack { 0% { opacity:0; transform:translateX(-10%); } 30% { opacity:0; } 100% { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .as-sheet.dmode .as-dpanel, .as-sheet.dback .as-sh-body, .as-sheet.dback .as-sh-head { animation:none; } }
+  .as-dp-head { display:flex; align-items:center; gap:8px; padding:0 14px 12px 12px; }
+  .as-dp-head h3 { flex:1; margin:0; font-family:'DM Serif Display',serif; font-weight:400; font-size:20px; color:var(--text-1); }
+  .as-dp-back { width:36px; height:36px; display:flex; align-items:center; justify-content:center; background:none; border:none; color:var(--text-2); cursor:pointer; padding:0; }
+  .as-dp-done { background:none; border:none; color:var(--gold); font-size:14px; font-weight:600; font-family:'DM Sans',sans-serif; cursor:pointer; padding:8px 6px; }
+  .as-dp-body { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:none; padding:0 0 16px; }
+  .as-dp-sec h5 { margin:14px 20px 6px; font-size:10px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-3); }
+  .as-dp-row { display:flex; align-items:center; width:100%; min-height:48px; padding:0 20px; gap:12px; background:none; border:none; border-top:1px solid var(--border);
+    color:var(--text-1); font-size:14px; font-family:'DM Sans',sans-serif; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .as-dp-sec .as-dp-row:first-of-type { border-top:none; }
+  .as-dp-row > span:first-child { flex:1; min-width:0; }
+  .as-dp-tick { width:22px; height:22px; border-radius:50%; flex-shrink:0; border:1.5px solid var(--border-hi); display:flex; align-items:center; justify-content:center; color:transparent; }
+  .as-dp-row.on { color:var(--gold); }
+  .as-dp-row.on .as-dp-tick { border-color:var(--accent); background:var(--accent); color:var(--accent-ink); }
+  @media (hover:hover) { .as-dp-row:hover { background:color-mix(in srgb, var(--text-1) 4%, transparent); } }
   .as-addrange { display:block; margin:0 20px 14px; padding:6px 0; background:none; border:none; color:var(--gold); font-size:13.5px; font-weight:500; font-family:'DM Sans',sans-serif; cursor:pointer; }
   /* On a computer the Dates row opens a list of the same picks (a multiple menu is a list box there) */
   .as-dlist { padding:0 20px 12px; }
@@ -1250,6 +1274,15 @@
   .type-pill.dep { background: var(--green-dim); color: var(--green); }
   .type-pill.wit { background: var(--red-dim);   color: var(--red); }
   .type-pill.int { background: color-mix(in srgb, var(--interest) 12%, transparent); color: var(--interest); }
+  /* v8.1.2 (#1): the account as a pill in the type pill's shape, tinted with the account's colour
+     (--ac, the account's own colour from its settings); tapping it filters by the account. A colour
+     too dark to read on the tint (.lo) keeps the text light and the colour on the edge. */
+  .acc-pill { position:relative; display:inline-block; max-width:100%; box-sizing:border-box; vertical-align:middle; padding:2px 9px; border-radius:20px; border:none;
+    font-size:11px; font-weight:500; letter-spacing:0.03em; line-height:inherit; font-family:inherit; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    background:color-mix(in srgb, var(--ac) 14%, transparent); color:var(--ac); cursor:pointer; -webkit-appearance:none; appearance:none; }
+  .acc-pill.lo { color:var(--text-1); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ac) 70%, transparent); }
+  .acc-pill::after { content:""; position:absolute; inset:-9px -4px; }
+  @media (hover:hover) { .acc-pill:hover { filter:brightness(1.2); } }
   /* v8.1.0 (#23): Transactions' pills are buttons that filter by their type; a bigger touch area */
   button.type-pill { position: relative; border: none; font-family: inherit; line-height: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
   button.type-pill::after { content: ""; position: absolute; inset: -9px -6px; }
@@ -1326,7 +1359,7 @@
     display: inline-block; width: 8px; height: 8px; border-radius: 50%; opacity: 0.9;
   }
   td.tx-account-cell {
-    width: 50px; padding: 11px 0; text-align: center;
+    width: 130px; padding: 11px 6px; text-align: center;
   }
 
   /* ── Accounts manager modal list ── */
@@ -1699,10 +1732,10 @@
     /* When account column is visible, use fixed layout with even column distribution */
     body.multi-account #tx-table, body.multi-account #as-table { table-layout: fixed; }
     body.multi-account #tx-table th.sort-col, body.multi-account #as-table th.sort-col { width: 26%; }
-    body.multi-account #tx-table th.sort-col-account, body.multi-account #as-table th.sort-col-account { width: 22%; }
-    body.multi-account #tx-table th.sort-col-type, body.multi-account #as-table th.sort-col-type { width: 26%; text-align: center; }
+    body.multi-account #tx-table th.sort-col-account, body.multi-account #as-table th.sort-col-account { width: 23%; }
+    body.multi-account #tx-table th.sort-col-type, body.multi-account #as-table th.sort-col-type { width: 24%; text-align: center; }
     body.multi-account td.tx-type-cell { text-align: center; padding: 11px 0; }
-    body.multi-account #tx-table th.sort-col.right, body.multi-account #as-table th.sort-col.right { width: 26%; }
+    body.multi-account #tx-table th.sort-col.right, body.multi-account #as-table th.sort-col.right { width: 27%; }
     body.multi-account td { padding: 11px 0; font-size: 13px; }
     body.multi-account th { padding: 9px 0; }
     body.multi-account td:first-child,
@@ -1710,8 +1743,8 @@
     body.multi-account td:last-child,
     body.multi-account th:last-child  { padding-right: 16px; }
     body.multi-account td.num { white-space: nowrap; }
-    body.multi-account td.tx-account-cell { padding: 11px 0; text-align: center; }
-    body.multi-account th.sort-col-account { padding: 9px 0; text-align: center; width: 22%; }
+    body.multi-account td.tx-account-cell { padding: 11px 4px; text-align: center; }
+    body.multi-account th.sort-col-account { padding: 9px 0; text-align: center; width: 23%; }
     body.multi-account #table-wrap { padding: 16px 0 24px; }
 
     /* slide-up sheets */
@@ -2093,12 +2126,12 @@
   /* v8.1.0 (queue #13): iOS 26 blurs the top of the page under the status bar unless a fixed,
      full-width box covers the top edge; WebKit then fills the status bar with that box's
      background colour. This one paints nothing (background-clip: text, no text) and takes no
-     taps. Its colour: the top bar's while the bar is under the status bar, the page's after. */
+     taps. v8.1.2: it's in the page only while the top bar is at rest, so the bar isn't blurred
+     there, and Safari's darkened blur comes back over the content once the bar has scrolled away. */
   #ios-top-strip { display:none; }
   @media (max-width: 640px) {
     #ios-top-strip { display:block; position:fixed; top:0; left:0; right:0; height:11px; z-index:120; pointer-events:none;
       background-color:var(--bg1); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    #ios-top-strip.past { background-color:var(--bg0); }
   }
 
   /* ── Settings (v6.16.1): a panel; it sits under the popups it opens ── */
@@ -4665,6 +4698,7 @@
         </div>
         <div class="as-sh-body" id="as-f-body"></div>
         <div class="as-sh-foot"><button type="button" class="as-show" id="as-show">Show results</button></div>
+        <div class="as-dpanel" id="as-dpanel" hidden></div>
       </div>
     </div>
     <!-- Charts panel (v7.2.0): one chart; Presets and Customise set it up -->
@@ -17417,6 +17451,29 @@ function asDrawFyNote(words) {
 // Types, so its chip and Filters show it). Tapping one again, with only that type showing, shows every
 // type. Applies at once, like a chip. A hold on the row still edits it: a tap just after a hold opened
 // the edit tray is ignored.
+// v8.1.2 (#1): the account pill. Tapping it shows only that account (Filters' Accounts, so its chip
+// and Filters show it); tapping again with only that account showing shows them all.
+function asAccPillHTML(id) {
+  const c = getAccountColor(id) || "var(--gold)", name = getAccountName(id) || "";
+  return `<button type="button" class="acc-pill${asAccLow(c) ? " lo" : ""}" data-as-acc="${escapeHTML(id)}" style="--ac:${escapeHTML(c)}" aria-label="Show only ${escapeHTML(name)}">${escapeHTML(name)}</button>`;
+}
+// Is this colour too dark to read as text on the page (under 4.5:1)? Hex colours only; anything else reads as fine.
+const _asLowMemo = {};
+function asAccLow(c) {
+  if (c in _asLowMemo) return _asLowMemo[c];
+  const lum = hex => { const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim()); if (!m) return null;
+    const n = parseInt(m[1], 16), ch = [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]; };
+  let bg = null; try { bg = lum(getComputedStyle(document.documentElement).getPropertyValue("--bg0")); } catch {}
+  const L = lum(c);
+  return (_asLowMemo[c] = L != null && bg != null && (Math.max(L, bg) + 0.05) / (Math.min(L, bg) + 0.05) < 4.5);
+}
+function asPillAcc(id) {
+  if (Date.now() - _asHeldAt < 900) return;
+  const on = asF.accs.length === 1 && asF.accs[0] === id;
+  asF.accs = on ? [] : [id];
+  asPage = 1; asRender();
+}
 let _asHeldAt = 0;
 function asPillType(k) {
   if (Date.now() - _asHeldAt < 900) return;
@@ -17557,7 +17614,7 @@ function asRender() {
     const label = t.kind === "wit" ? "Withdrawal" : t.kind === "int" ? "Interest" : "Deposit";
     return `<tr data-date="${t.date}" data-amt="${t.amt}" data-type="${t.kind === "wit" ? "removed" : "saved"}" data-year="${escapeHTML(t.year || "")}" data-tx-id="${escapeHTML(t.id || "")}">`
       + `<td>${fmtDate(t.date)}</td>`
-      + `<td class="tx-account-cell"><span class="tx-acc-dot-cell" style="background:${showAccDot ? getAccountColor(t.accId) : "transparent"}" title="${escapeHTML(getAccountName(t.accId) || "")}"></span></td>`
+      + `<td class="tx-account-cell">${showAccDot ? asAccPillHTML(t.accId) : ""}</td>`
       + `<td class="tx-type-cell"><button type="button" class="type-pill ${t.kind}" data-as-type="${t.kind}" aria-label="Show only ${AS_TYPE_LABEL[t.kind] || label}">${label}</button></td>`
       + `<td class="num" style="color:${t.kind === "wit" ? "var(--red)" : "var(--green)"}">${amt}</td></tr>`;
   }).join("");
@@ -17699,15 +17756,48 @@ function asSetRange(D, i, a, b) {
 }
 const asInpHTML = (id, label, type, ph) => `<div class="as-inp"><label for="as-${id}">${label}</label><input type="${type}" id="as-${id}"`
   + (type === "number" ? ` inputmode="decimal" min="0" step="0.01" placeholder="${ph}"` : "") + `></div>`;
+// v8.1.2 (#2): the Dates panel, built each time Filters opens (it follows the year format)
+const AS_TICK_SVG = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.2 5 8.6l4.5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const AS_CHEV_SVG = `<svg width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function asDatesPanelHTML(D) {
+  const ranges = `<div class="vp-fold as-ffold folded" id="as-fold-dates"><div class="vp-fold-in"><div id="as-ranges">`
+    + asRangesOf(D).map((_, i) => asRangeRowHTML(i)).join("")
+    + `</div><button type="button" class="as-addrange" id="as-addrange">+ Add range</button></div></div>`;
+  return `<div class="as-dp-head"><button type="button" class="as-dp-back" id="as-dp-back" aria-label="Back to Filters">${VP_BACK_SVG}</button>`
+    + `<h3>Dates</h3><button type="button" class="as-dp-done" id="as-dp-done">Done</button></div><div class="as-dp-body" id="as-dp-body">`
+    + asDatesMenu().map(([g, opts]) => `<div class="as-dp-sec" data-group="${escapeHTML(g)}"><h5>${escapeHTML(g)}</h5>`
+      + opts.map(([k, l]) => `<button type="button" class="as-dp-row" data-dp="${escapeHTML(k)}" aria-pressed="false"><span>${escapeHTML(l)}</span><span class="as-dp-tick">${AS_TICK_SVG}</span></button>`
+        + (k === "custom" ? ranges : "")).join("") + `</div>`).join("")
+    + `</div>`;
+}
+// Open or close the Dates panel inside the sheet. The sheet keeps at least its height (and grows
+// to 560 px, up to 90 % of the screen) so the list has room, gliding between heights.
+function asDatesPanel(open) {
+  const sh = document.getElementById("as-sheet"), p = document.getElementById("as-dpanel");
+  if (!sh || !p || open === sh.classList.contains("dmode")) return;
+  sh.classList.remove("dback");
+  if (open) {
+    const h0 = sh.offsetHeight;
+    sh.style.height = h0 + "px";
+    sh.classList.add("dmode"); p.hidden = false;
+    const want = Math.max(h0, Math.min(560, Math.round(window.innerHeight * 0.9)));
+    requestAnimationFrame(() => { sh.style.height = want + "px"; });
+    const b = document.getElementById("as-dp-body"); if (b) b.scrollTop = 0;
+  } else {
+    sh.classList.remove("dmode"); p.hidden = true; sh.classList.add("dback");
+    sh.style.height = "";
+    setTimeout(() => sh.classList.remove("dback"), 380);
+  }
+}
+const asDatesPanelOpen = () => !!document.getElementById("as-sheet")?.classList.contains("dmode");
 function asBuildSheet() {
   const body = document.getElementById("as-f-body");
   if (!body) return;
   const curs = asForeignCurrencies();
-  const dsel = asRowHTML("dates", "Dates", asDatesMenuHTML()).replace(`<select class="as-rsel" id="as-s-dates"`, `<select class="as-rsel" id="as-s-dates" multiple`);
-  let h = dsel + asDatesListHTML()
-    + `<div class="vp-fold as-ffold folded" id="as-fold-dates"><div class="vp-fold-in"><div id="as-ranges">`
-    + asRangesOf(asD).map((_, i) => asRangeRowHTML(i)).join("")
-    + `</div><button type="button" class="as-addrange" id="as-addrange">+ Add range</button></div></div>`;
+  const dp = document.getElementById("as-dpanel");
+  if (dp) dp.innerHTML = asDatesPanelHTML(asD);
+  let h = `<div class="as-frow" data-row="dates" role="button" tabindex="0" aria-label="Dates"><span class="as-fico">${AS_ICONS.dates}</span><span class="as-frow-t">Dates</span>`
+    + `<span class="as-frow-v" id="as-v-dates"></span><span class="as-fud">${AS_CHEV_SVG}</span></div>`;
   h += `<div class="as-fgrp"><h4>Type</h4><div class="as-ftypes">` + ["dep", "int", "wit"].map(k =>
        `<button type="button" class="as-ftype ft-${k}" data-tp="${k}">${AS_TYPE_LABEL[k]}</button>`).join("") + `</div></div>`;
   if (accounts.length > 1) h += `<div class="as-fgrp" id="as-sec-acc"><h4>Accounts</h4><div class="as-faccs">` + accounts.map(a =>
@@ -17726,14 +17816,13 @@ function asBuildSheet() {
 // Everything in the sheet from the draft, in place (so the folds can animate).
 function asDrawSheet(instant) {
   const D = asD, body = document.getElementById("as-f-body");
-  if (!body || !document.getElementById("as-s-dates")) return;
+  if (!body || !document.getElementById("as-v-dates")) return;
   const setV = (k, val, fallback) => { const el = document.getElementById("as-v-" + k); el.textContent = val || fallback; el.classList.toggle("set", !!val); };
   const setSel = (k, v) => { const s = document.getElementById("as-s-" + k); s.value = v; if (s.value !== v) s.selectedIndex = -1; };
   // Dates: several picks (v8.1.0). The row: the first and "+ N more", in gold.
   setV("dates", (D.dates || []).length ? asDateLabel(D) : null, "All time");
   const ticked = asDatesTicked(D);
-  [...document.getElementById("as-s-dates").options].forEach(o => { o.selected = ticked.has(o.value); });
-  body.querySelectorAll("[data-dp]").forEach(b => b.classList.toggle("on", ticked.has(b.dataset.dp)));
+  document.querySelectorAll("#as-dpanel [data-dp]").forEach(b => { const on = ticked.has(b.dataset.dp); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
   asDrawRanges(D, instant);
   vpFold("as-fold-dates", ticked.has("custom"), instant);
   const ui = asAmtUi(D);
@@ -17756,15 +17845,7 @@ function asDrawSheet(instant) {
 function asSheetChange(e) {
   const el = e.target, D = asD;
   if (!D) return;
-  if (el.id === "as-s-dates") {
-    // Several picks (v8.1.0): what changed since the menu was drawn. Unticks first, then new
-    // picks, then Choose dates…, then All time (which clears the rest).
-    const before = D.dates.slice(), was = asDatesTicked(D);
-    const now = new Set([...el.options].filter(o => o.selected).map(o => o.value));
-    const order = v => v === "all" ? 3 : v === "custom" ? 2 : now.has(v) ? 1 : 0;
-    [...new Set([...was, ...now])].filter(v => was.has(v) !== now.has(v)).sort((a, b) => order(a) - order(b))
-      .forEach(v => asDatesToggle(D, v, now.has(v), before));
-  } else if (el.matches && el.matches("[data-rf], [data-rt]")) {
+  if (el.matches && el.matches("[data-rf], [data-rt]")) {
     const row = el.closest(".as-rrow"), i = +row.dataset.ri;
     asSetRange(D, i, row.querySelector("[data-rf]").value, row.querySelector("[data-rt]").value);
   } else if (el.id === "as-s-amount") {
@@ -17786,14 +17867,11 @@ function asSheetChange(e) {
 }
 function asSheetTap(e) {
   if (!asD) return;
-  // Dates on a computer: the row opens the list; the list's buttons tick and untick (v8.1.0)
+  // v8.1.2 (#2): the Dates row opens the panel; its rows tick and untick; ‹ and Done go back
+  if (e.target.closest('[data-row="dates"]')) { asDatesPanel(true); return; }
+  if (e.target.closest("#as-dp-back, #as-dp-done")) { asDatesPanel(false); return; }
   const dp = e.target.closest("[data-dp]");
   if (dp) { const v = dp.dataset.dp; asDatesToggle(asD, v, !asDatesTicked(asD).has(v)); asDrawSheet(); return; }
-  if (e.target.closest('[data-row="dates"]') && asFinePointer()) {
-    const fl = document.getElementById("as-fold-dlist");
-    vpFold(fl, fl.classList.contains("folded"));
-    return;
-  }
   if (e.target.closest("#as-addrange")) { asD.dates.push("r::"); asDrawSheet(); document.getElementById("as-rf-" + (asRangesOf(asD).length - 1))?.focus?.({ preventScroll: true }); return; }
   const rx = e.target.closest("[data-rx]");
   if (rx) {
@@ -17818,6 +17896,7 @@ function asSheetTap(e) {
 function asOpenSheet() {
   asCleanFilters(asF);
   asD = JSON.parse(JSON.stringify(asF));
+  asDatesPanel(false);
   asBuildSheet();
   asDrawSheet(true);
   const body = document.getElementById("as-f-body");
@@ -17829,6 +17908,7 @@ function asOpenSheet() {
 function asCloseSheet(apply) {
   if (apply) { delete asD._amtUi; asF = asCleanFilters(JSON.parse(JSON.stringify(asD))); asPage = 1; }   // empty ranges add nothing
   const sh = document.getElementById("as-sheet");
+  sh.classList.remove("dmode", "dback"); sh.style.height = ""; const dpn = document.getElementById("as-dpanel"); if (dpn) dpn.hidden = true;
   document.getElementById("as-scrim").classList.remove("open");
   sh.classList.remove("open", "dragging"); sh.style.transform = "";
   document.documentElement.classList.remove("as-locked");
@@ -17924,6 +18004,14 @@ function asInit() {
   fbody.addEventListener("change", asSheetChange);
   fbody.addEventListener("input", e => { if (e.target.tagName === "INPUT") asSheetChange(e); });
   fbody.addEventListener("click", asSheetTap);
+  // v8.1.2 (#2): the Dates panel (its rows, ranges and ‹ / Done) and the Dates row by keyboard
+  const dpanel = document.getElementById("as-dpanel");
+  if (dpanel) {
+    dpanel.addEventListener("click", asSheetTap);
+    dpanel.addEventListener("change", asSheetChange);
+    dpanel.addEventListener("input", e => { if (e.target.tagName === "INPUT") asSheetChange(e); });
+  }
+  fbody.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest('[data-row="dates"]')) { e.preventDefault(); asDatesPanel(true); } });
   // v8.1.0: a multiple menu is a list box on a computer, so a mouse on the Dates row opens the list
   // of picks instead (where the media query hasn't already switched the menu off).
   let datesMouse = false;
@@ -17945,6 +18033,8 @@ function asInit() {
   document.getElementById("as-body").addEventListener("click", e => {
     const p = e.target.closest("button.type-pill[data-as-type]");
     if (p) asPillType(p.dataset.asType);
+    const ap = e.target.closest("button.acc-pill[data-as-acc]");
+    if (ap) asPillAcc(ap.dataset.asAcc);
   });
   window.addEventListener("scroll", asQueuePin, { passive: true });
   document.getElementById("report-panel").addEventListener("scroll", asQueuePin, { passive: true });
@@ -17963,21 +18053,39 @@ function asEnter(prevTab) {
 // Home's quick-find "Open in Transactions →" / "See all in Transactions →": the search as typed.
 function vhSearchHandoff(q) { txOpenFrom({ q }); }
 
-// ─── iPhone's top edge (v8.1.0, queue #13) ──────────────────────────────────
-// The invisible strip at the top (#ios-top-strip) takes the top bar's colour while the bar is
-// under the status bar, and the page's once the bar has scrolled up past it. Checked once a
-// frame while scrolling, and after every render (a tab switch moves the page).
-let _iosStripRaf = 0;
+// ─── iPhone's top edge (v8.1.0 #13, v8.1.2 #3) ──────────────────────────────
+// The invisible strip (#ios-top-strip) is in the page only while the top bar is at rest or still
+// partly under the status bar: Safari then fills the status bar with the bar's colour and doesn't
+// blur it. Once the bar has scrolled up past the status bar, the strip is taken out, so Safari's
+// darkened blur comes back over the content scrolling under it (Eliot, 1 Dec 21:09–21:21: the
+// look of a page in the Safari browser). It's added and removed, not hidden: Safari looks again
+// when a fixed box appears or goes. Nothing happens during the start-up fade (html.vboot): at
+// opacity 0 Safari ignores the strip and didn't look again until the Menu opened (v8.1.1).
+// Checked once a frame while scrolling, after every render, after the fade, and on coming back.
+let _iosStripRaf = 0, _iosStrip = null;
+function iosStripEl() {
+  if (!_iosStrip) {
+    _iosStrip = document.getElementById("ios-top-strip") || document.createElement("div");
+    _iosStrip.id = "ios-top-strip"; _iosStrip.setAttribute("aria-hidden", "true");
+  }
+  return _iosStrip;
+}
 function iosStripSync() {
   _iosStripRaf = 0;
-  const s = document.getElementById("ios-top-strip"), h = document.getElementById("header");
-  if (!s || !h) return;
+  const root = document.documentElement, h = document.getElementById("header");
+  if (!h || !document.body || root.classList.contains("vboot") || root.classList.contains("vboot-in")) return;
   const cs = getComputedStyle(h);
-  s.classList.toggle("past", cs.display === "none" || h.getBoundingClientRect().bottom <= (parseFloat(cs.paddingTop) || 0) + 0.5);
+  const past = cs.display === "none" || h.getBoundingClientRect().bottom <= (parseFloat(cs.paddingTop) || 0) + 0.5;
+  const want = !past && (window.innerWidth || 0) <= 640;
+  const s = iosStripEl();
+  if (want && !s.isConnected) document.body.appendChild(s);
+  else if (!want && s.isConnected) s.remove();
 }
 function iosStripQueue() { if (!_iosStripRaf) _iosStripRaf = requestAnimationFrame(iosStripSync); }
 window.addEventListener("scroll", iosStripQueue, { passive: true });
 window.addEventListener("resize", iosStripQueue);
+window.addEventListener("pageshow", iosStripQueue);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) iosStripQueue(); });
 
 // ─── charts (v7.2.0) ──────────────────────────────────────────────────────────────────────────
 // One big chart, set up with presets and one Customise tray (spec-charts.md, preview round 3).
@@ -23351,7 +23459,8 @@ function welcomeUseBrowser() {
 function vaultBootReveal() {
   const h = document.documentElement;
   if (!h.classList.contains("vboot")) return;
-  const go = () => { h.classList.add("vboot-in"); h.classList.remove("vboot"); setTimeout(() => h.classList.remove("vboot-in"), 260); };
+  // v8.1.2: the top strip goes in once the page is fully shown (iosStripSync waits for it)
+  const go = () => { h.classList.add("vboot-in"); h.classList.remove("vboot"); setTimeout(() => { h.classList.remove("vboot-in"); try { iosStripQueue(); } catch {} }, 260); };
   if (typeof requestAnimationFrame === "function") requestAnimationFrame(go); else go();
 }
 
@@ -24504,6 +24613,7 @@ function navCloseTop() {
   if (add && add.classList.contains("open") && add.dataset.dirty === "1") { toastNudge("Tap Cancel to leave without saving"); return true; }
   if (document.querySelector("#add-sheet.open, #menu-sheet.open")) { closeSheets(); return true; }
   const as = document.getElementById("as-sheet");
+  if (as && as.classList.contains("open") && as.classList.contains("dmode") && typeof asDatesPanel === "function") { asDatesPanel(false); return true; }   // v8.1.2
   if (as && as.classList.contains("open") && typeof asCloseSheet === "function") { asCloseSheet(); return true; }
   const vs = document.getElementById("vh-search-corner");
   if (vs && vs.classList.contains("open")) { vhSearchClose(); return true; }
@@ -24778,7 +24888,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.1.1</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.1.2</div>
         </div>
 
         <div class="pp-cards">
@@ -24891,8 +25001,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.1.1</div>
-  <div id="ios-top-strip" aria-hidden="true"></div>
+  <div id="version-footer">v8.1.2</div>
 
 <!-- Lightweight Charts 4.2.3 (Apache-2.0, TradingView, Inc.): draws the Charts screen. -->
 <script>
