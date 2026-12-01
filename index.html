@@ -8815,7 +8815,7 @@ const SS_NOW = {
   "Reconnecting…":     { tone: "busy", text: "Restoring your backup connection after opening Vault." },
   "Fetching rates…":   { tone: "busy", text: "Getting today's exchange rates." },
   "No backup":         { tone: "warn", text: "Your data is only in this browser. If its storage is cleared, it's gone.",
-                         btn: ["Set up backup", () => { closeSaveStatusLegend(); setTimeout(openSetup, 50); }] },
+                         btn: ["Set up backup", () => ssOpenSetup()] },
   "Permission needed": { tone: "warn", text: "Vault lost access to your backup file after a restart.",
                          btn: ["Reconnect file", () => { closeSaveStatusLegend(); reauthoriseLocalFile(); }] },
   "Reconnect Drive":   { tone: "warn", text: "Google ended Vault's sign-in to your Drive. Your data here is safe. Reconnect to carry on backing up to the same file.",
@@ -8838,8 +8838,13 @@ function ssNowInfo() {
   const key = label.replace(/ · encrypted$/, "");
   const info = Object.assign({}, SS_NOW[key] || { tone: "busy", text: "" });
   if (key === "No backup" || !key) {
-    // One tap back to a Drive backup — the usual way back after a browser clears Vault
-    info.alt = [vaultIsEmpty() ? "Restore from Google Drive" : "Use Google Drive", () => { closeSaveStatusLegend(); connectGoogleDrive(); }];
+    // v8.1.1 (#1): an empty app (a new or cleared browser) is usually coming back to a Vault it
+    // already has, wherever it's kept, so the one button opens the backup places (Save & backup);
+    // connecting there loads the file without asking. With data here it stays "Set up backup".
+    // (Was "Restore from Google Drive" / "Use Google Drive", which offered Drive only.)
+    // (Eliot, 20:37) A new user who taps the pill gets "Set up new backup" beside it: the same
+    // screen, where a place with no Vault file just starts backing up there.
+    if (vaultIsEmpty()) { info.btn = ["Reconnect existing Vault", () => ssOpenSetup()]; info.alt = ["Set up new backup", () => ssOpenSetup()]; }
     if (_storagePersisted === false) info.text += " Your browser hasn't agreed to keep Vault's data for good, so it could clear it to free up space.";
   }
   return { label: label || "No backup", enc, ...info,
@@ -8873,6 +8878,9 @@ function openSaveStatusLegend() {
   document.body.style.overflow = "hidden";
 }
 
+// Save & backup from Backup status, in the same task, so it slides in sideways on a phone with ‹
+// back to Backup status (VP_REOPEN), rather than closing one tray and opening another (rules §6).
+function ssOpenSetup() { closeSaveStatusLegend(); openSetup(); }
 function closeSaveStatusLegend() {
   document.getElementById("save-status-legend-popup").classList.add("hidden");
   document.body.style.overflow = "";
@@ -9482,7 +9490,8 @@ async function loadFromLocalFile() {
       setLocalFileStatus("File appears empty or invalid.", "error"); return;
     }
 
-    const choice = await showDriveMergeDialog(
+    // v8.1.1 (#2): nothing here to merge or keep, so just load it
+    const choice = vaultIsEmpty() ? "overwrite-app" : await showDriveMergeDialog(
       "Existing Vault file found",
       "A Vault file was found at this location. How would you like to proceed?"
     );
@@ -10604,7 +10613,8 @@ async function loadFromNAS() {
     const { data: rawData, tombstones: remoteTombstones, ...settings } = unwrapPayload(parsed);
     const safe = sanitiseData(rawData);
     if (!safe || !Object.keys(safe).length) { setNASStatus("Server file appears empty or invalid.", "error"); return; }
-    const choice = await showDriveMergeDialog(
+    // v8.1.1 (#2): nothing here to merge or keep, so just load it
+    const choice = vaultIsEmpty() ? "overwrite-app" : await showDriveMergeDialog(
       "Existing Vault file found on server",
       "A Vault file already exists on your network location. How would you like to proceed?"
     );
@@ -11217,7 +11227,8 @@ async function disconnectAllBackupsAndReadData() {
 // Only fires if the old snapshot contains meaningful transaction data.
 async function applyOldBackupMergeChoice(snapshot) {
   if (!snapshot || !snapshot.data || !Object.keys(snapshot.data).length) return;
-  const choice = await showDriveMergeDialog(
+  // v8.1.1 (#2): with nothing in the app, the old place's data is all there is: load it
+  const choice = vaultIsEmpty() ? "overwrite-app" : await showDriveMergeDialog(
     "Data found in previous backup",
     "Your previous backup location had existing data. How would you like to handle it?"
   );
@@ -22739,7 +22750,7 @@ const VP_REOPEN = {
   "settings-popup": () => openSettingsPage(), "setup-modal": () => openSetup(), "import-popup": () => openImportPopup(),
   "recurring-modal": () => openRecurringModal(), "accounts-modal": () => openAccountsModal(), "goals-modal": () => openGoalsModal(),
   "enc-menu-popup": () => openEncryptionMenu(), "ai-provider-popup": () => openAIProviderSettings(), "layout-modal": () => openLayoutModal(),
-  "chart-custom-popup": () => openChartCustomise(),
+  "chart-custom-popup": () => openChartCustomise(), "save-status-legend-popup": () => openSaveStatusLegend(),
 };
 const VP_SHEET_IDS = ["menu-sheet", "add-sheet"];
 const VP_BACK_SVG = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11.5 3.5 6 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -24767,7 +24778,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.1.0</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.1.1</div>
         </div>
 
         <div class="pp-cards">
@@ -24880,7 +24891,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.1.0</div>
+  <div id="version-footer">v8.1.1</div>
   <div id="ios-top-strip" aria-hidden="true"></div>
 
 <!-- Lightweight Charts 4.2.3 (Apache-2.0, TradingView, Inc.): draws the Charts screen. -->
