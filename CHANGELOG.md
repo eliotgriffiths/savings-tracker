@@ -10,6 +10,14 @@ Version numbers follow [Semantic Versioning](https://semver.org/) and were assig
 
 The first release is v1.0.0. A major bump resets minor and patch to 0, a minor bump resets patch to 0, and patch rolls over into the next minor after .99. Types marked \* are judgement calls, explained in [Notes](#notes) at the end.
 
+## v8.1.2 — 2026-12-01
+
+Patch · `99d0002`
+
+- iPhone: the top bar isn't blurred at rest, and the darkened blur comes back over the page once you scroll, as in Safari
+- Each transaction's account is now a coloured tag; tap it to show only that account
+- Dates in Filters opens its own list in Vault's style: tick several months or years, and Choose dates… works properly
+
 ## v8.1.1 — 2026-12-01
 
 Patch · `a7eb0ba`
