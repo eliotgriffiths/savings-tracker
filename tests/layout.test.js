@@ -106,7 +106,8 @@ setTimeout(async () => {
   // tested in v8_0_0.test.js ─────────────────────────────────────────────
   ok(!$("#year-sheet") && !$("#fy-title") && E(`typeof openPeriodSheet`) === "undefined", "no period picker");
   E(`switchTab("all"); asOpenSheet();`);
-  ok(!!$("#as-s-dates") && $$("#as-s-dates optgroup").length === E(`Object.keys(data).length`) + 2, "Dates in Filters: Quick, Years, one section per year (v8.1.0)");
+  // v8.1.2: the Dates panel's sections (iPhone's own list went)
+  ok(!$("#as-s-dates") && $$("#as-dpanel [data-group]").length === E(`Object.keys(data).length`) + 2, "Dates in Filters: Quick, Years, one section per year (v8.1.0)");
   E(`asCloseSheet(false)`);
   ok(!/ysheet|confirmYsheetYear|renderYearSheet|menu-tx-|toggleMenuTxDropdown|toggleDesktopSettingsDropdown/.test(html), "the old Years sheet and menu dropdowns are gone (N12)");
 

@@ -2113,5 +2113,22 @@
       "Loading a Vault file from a network location or a local file into an empty app no longer asks whether to merge or replace"
     ],
     "versioned_at_release": true
+  },
+  {
+    "tag": "v8.1.2",
+    "sha": "99d00022c9bce5926da85abe266f03087ad738fa",
+    "commits": [
+      "99d0002"
+    ],
+    "date": "2026-12-01",
+    "type": "Patch",
+    "judgement_call": false,
+    "previous_version": null,
+    "notes": [
+      "iPhone: the top bar isn't blurred at rest, and the darkened blur comes back over the page once you scroll, as in Safari",
+      "Each transaction's account is now a coloured tag; tap it to show only that account",
+      "Dates in Filters opens its own list in Vault's style: tick several months or years, and Choose dates… works properly"
+    ],
+    "versioned_at_release": true
   }
 ]

@@ -37,7 +37,21 @@ const words = q => E(`JSON.stringify(vsParse(${JSON.stringify(q)}).words.map(w =
 const W = q => JSON.parse(words(q));
 const homeQ = q => E(`(vhSearchMatches(${JSON.stringify(q)}) || []).length`);
 const showN = () => +$("as-show").textContent.replace(/\D/g, "");
-const tickDates = vals => { const s = $("as-s-dates"); [...s.options].forEach(o => { o.selected = vals.includes(o.value); }); fire(s, "change"); };
+// v8.1.2 (#2): the Dates panel replaced iPhone's own list. Ticks the rows in the panel until exactly
+// `vals` are ticked: Choose dates… first (so it fills from what's picked), then unticks, picks, All time.
+const dpSet = vals => {
+  E(`asDatesPanel(true)`);
+  const want = new Set(vals), was = new Set([...d.querySelectorAll("#as-dpanel [data-dp].on")].map(b => b.dataset.dp));
+  const order = v => v === "custom" && want.has(v) ? -1 : v === "all" ? 3 : v === "custom" ? 2 : want.has(v) ? 1 : 0;
+  [...new Set([...was, ...want])].filter(v => was.has(v) !== want.has(v)).sort((a, b) => order(a) - order(b)).forEach(v => {
+    if (v === "all" && !want.has("all")) return;            // All time unticks itself when something's picked
+    if (d.querySelector(`#as-dpanel [data-dp="${v}"]`).classList.contains("on") === want.has(v)) return;
+    d.querySelector(`#as-dpanel [data-dp="${v}"]`).click();
+  });
+};
+const dpGroups = () => [...d.querySelectorAll("#as-dpanel [data-group]")].map(g => g.dataset.group);
+const dpOpts = g => [...d.querySelectorAll(`#as-dpanel [data-group="${g}"] [data-dp]`)].map(b => ({ value: b.dataset.dp, textContent: b.textContent }));
+const tickDates = vals => dpSet(vals);
 const rebucket = mode => E(`yearMode = "${mode}"; fyStartMonth = 7; fyStartDay = 1; data = (() => { const out = {}; for (const y in data) for (const tab of ["saved", "removed"]) data[y][tab].forEach(r => { const k = yearKeyForDate(r[0]); out[k] = out[k] || { saved: [], removed: [] }; out[k][tab].push(r); }); return out; })(); _dataVersion++; _invalidateYearCache();`);
 
 setTimeout(async () => {
@@ -61,9 +75,9 @@ setTimeout(async () => {
 
   // ══ #1, #2 the Dates menu ══════════════════════════════════════════════
   E(`asOpenSheet()`);
-  const dsel = $("as-s-dates");
-  const groups = () => [...$("as-s-dates").querySelectorAll("optgroup")].map(g => g.label);
-  const opts = g => [...$("as-s-dates").querySelectorAll(`optgroup[label="${g}"] option`)];
+  const dsel = $("as-dpanel");   // v8.1.2: the Dates panel's sections and rows
+  const groups = dpGroups;
+  const opts = dpOpts;
   ok(groups()[0] === "Quick" && groups()[1] === "Years" && JSON.stringify(groups().slice(2)) === JSON.stringify(["2026", "2025"]), "#1 Quick, Years, then a section per year: " + groups());
   ok(opts("Quick").map(o => o.textContent).join() === "This month,Last month,This year,Last year,All time,Choose dates…", "#1 Choose dates… is the last Quick pick; #2 no Last 30 days: " + opts("Quick").map(o => o.textContent));
   ok(!groups().includes("Custom") && !/Whole year/.test(dsel.textContent), "#1 no Custom section, no Whole year");
@@ -83,13 +97,13 @@ setTimeout(async () => {
 
   // ══ #3 several dates ═══════════════════════════════════════════════════
   E(`asOpenSheet()`);
-  ok($("as-s-dates").multiple === true, "#3 the Dates menu takes several picks (multiple)");
-  ok([...$("as-s-dates").selectedOptions].map(o => o.value).join() === "all", "#3 nothing picked = All time ticked");
+  ok(!$("as-s-dates") && !!d.querySelector('#as-f-body [data-row="dates"]') && !d.querySelector('#as-f-body [data-row="dates"] select'), "#3 (v8.1.2) the Dates row opens the styled panel: several picks, no native menu");
+  ok([...d.querySelectorAll("#as-dpanel [data-dp].on")].map(b => b.dataset.dp).join() === "all", "#3 nothing picked = All time ticked");
   tickDates(["all", "m:2026-10", "m:2025-12"]);
   const octs = n(`t.date.startsWith("2026-10") || t.date.startsWith("2025-12")`);
   ok(E(`asD.dates.join()`) === "m:2026-10,m:2025-12" && showN() === octs, "#3 October 2026 and December 2025: either (" + showN() + ")");
   ok($("as-v-dates").textContent === "October 2026 + 1 more" && $("as-v-dates").classList.contains("set"), "#3 the row: the first pick + 1 more, in gold: " + $("as-v-dates").textContent);
-  ok(![...$("as-s-dates").selectedOptions].some(o => o.value === "all"), "#3 All time unticks");
+  ok(![...d.querySelectorAll("#as-dpanel [data-dp].on")].some(b => b.dataset.dp === "all"), "#3 All time unticks");
   tickDates(["all", "m:2026-10", "m:2025-12"]);   // All time ticked again: clears the picks
   ok(E(`asD.dates.length`) === 0 && showN() === total, "#3 ticking All time clears every pick");
   tickDates(["month", "m:2026-11"]);
@@ -274,25 +288,14 @@ setTimeout(async () => {
   reset();
 
   // ══ #13 the invisible strip at the top ══════════════════════════════════
-  const strip = $("ios-top-strip");
-  ok(!!strip && strip.getAttribute("aria-hidden") === "true" && strip.parentElement === d.body, "#13 the strip is in the page");
+  // v8.1.2: the strip is added by script and only while the top bar is at rest; the at-rest,
+  // scrolled-past and back checks moved to tests/v8_1_2.test.js (moved, not weakened).
   const css = html.match(/@media \(max-width: 640px\) \{\s*#ios-top-strip \{([^}]*)\}/);
   ok(!!css && /position:fixed/.test(css[1]) && /top:0/.test(css[1]) && /left:0/.test(css[1]) && /right:0/.test(css[1]) && /height:11px/.test(css[1])
      && /pointer-events:none/.test(css[1]) && /-webkit-background-clip:text/.test(css[1]) && /background-clip:text/.test(css[1]) && /background-color:var\(--bg1\)/.test(css[1]), "#13 fixed, full width, 11 px, paints nothing, takes no taps, the top bar's colour");
-  ok(/#ios-top-strip \{ display:none; \}/.test(html) && /#ios-top-strip\.past \{ background-color:var\(--bg0\); \}/.test(html), "#13 phone layout only; the page's colour once past");
+  ok(/#ios-top-strip \{ display:none; \}/.test(html), "#13 phone layout only");
   const z = +css[1].match(/z-index:(\d+)/)[1];
   ok(z > 50 && z < 130, "#13 above the page and the pinned search bar (50), below the tab bar (130) and every tray: " + z);
-  // Its colour follows the top bar: stub the bar's position (jsdom has no layout)
-  const hdr = $("header");
-  hdr.style.paddingTop = "62px";
-  let bottom = 114;
-  hdr.getBoundingClientRect = () => ({ top: bottom - 114, bottom, left: 0, right: 390, width: 390, height: 114 });
-  E(`iosStripSync()`);
-  ok(!strip.classList.contains("past"), "#13 at rest: the top bar's colour");
-  bottom = 60; fire(w, "scroll"); await sleep(40);
-  ok(strip.classList.contains("past"), "#13 scrolled past the status bar: the page's colour");
-  bottom = 90; fire(w, "scroll"); await sleep(40);
-  ok(!strip.classList.contains("past"), "#13 scrolled back up: the top bar's colour again");
   ok(!/apple-mobile-web-app-status-bar-style" content="black-translucent/.test(html) && /apple-mobile-web-app-status-bar-style" content="black"/.test(html), "#13 the status bar style is unchanged (black)");
 
   // ══ Version ═══════════════════════════════════════════════════════════
