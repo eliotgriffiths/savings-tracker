@@ -30,54 +30,10 @@ const fire = (el, type) => el.dispatchEvent(new w.Event(type, { bubbles: true })
 const inPage = () => !!$("ios-top-strip");
 
 setTimeout(async () => {
-  ok(!/<div id="ios-top-strip"/.test(html), "the strip isn't in the HTML: script adds it once the page is visible");
+  // v8.1.3: the strip went (option B didn't hold on the iPhone): its checks are retired, and
+  // tests/v8_1_3.test.js checks it's gone and the top bar rests below the blur.
   E(SEED);
   E(`document.getElementById("welcome-modal")?.classList.add("hidden"); render();`);
-  // The top bar's position, stubbed (jsdom has no layout)
-  const hdr = $("header");
-  hdr.style.paddingTop = "62px";
-  let bottom = 114;
-  hdr.getBoundingClientRect = () => ({ top: bottom - 114, bottom, left: 0, right: 390, width: 390, height: 114 });
-
-  // Start-up: nothing while the page is still fading in
-  E(`document.documentElement.classList.add("vboot")`);
-  E(`iosStripSync()`);
-  ok(!inPage(), "during the start-up fade (html.vboot) the strip isn't added: Safari would ignore it at opacity 0");
-  E(`document.documentElement.classList.remove("vboot"); document.documentElement.classList.add("vboot-in")`);
-  E(`iosStripSync()`);
-  ok(!inPage(), "…nor while the fade is still running");
-  // The real reveal adds it once the fade has finished
-  E(`document.documentElement.classList.remove("vboot-in"); document.documentElement.classList.add("vboot"); vaultBootReveal()`);
-  await sleep(400);
-  ok(inPage() && $("ios-top-strip").parentElement === d.body && $("ios-top-strip").getAttribute("aria-hidden") === "true", "after the fade the strip is in the page, at rest");
-
-  bottom = 90; fire(w, "scroll"); await sleep(40);
-  ok(inPage(), "the bar part way under the status bar: still in (the bar slides under a solid band)");
-  bottom = 60; fire(w, "scroll"); await sleep(40);
-  ok(!inPage(), "the bar scrolled past the status bar: the strip is taken out, so Safari's blur comes back");
-  bottom = 62.4; fire(w, "scroll"); await sleep(40);
-  ok(!inPage(), "…right at the edge, still out");
-  bottom = 100; fire(w, "scroll"); await sleep(40);
-  ok(inPage(), "scrolled back up: the strip is back");
-  ok(d.querySelectorAll("#ios-top-strip").length === 1, "never more than one");
-
-  // Coming back to the app checks again
-  bottom = 40; fire(w, "pageshow"); await sleep(40);
-  ok(!inPage(), "pageshow checks again");
-  bottom = 114; Object.defineProperty(d, "hidden", { value: false, configurable: true }); fire(d, "visibilitychange"); await sleep(40);
-  ok(inPage(), "coming back on screen checks again");
-
-  // A screen without the top bar (hidden header): no strip
-  hdr.style.display = "none"; E(`iosStripSync()`);
-  ok(!inPage(), "no top bar showing: no strip");
-  hdr.style.display = ""; E(`iosStripSync()`);
-  ok(inPage(), "the bar back: the strip back");
-
-  // A wide screen: never
-  w.innerWidth = 1024; E(`iosStripSync()`);
-  ok(!inPage(), "on a wide screen there's no strip");
-  w.innerWidth = 390; E(`iosStripSync()`);
-  ok(inPage(), "back on a phone width");
 
   // ══ #1 the account pill ═══════════════════════════════════════════════
   E(`switchTab("all"); asF = asBlank(); asSetQuery(""); asRender();`);

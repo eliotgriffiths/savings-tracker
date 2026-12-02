@@ -10,6 +10,12 @@ Version numbers follow [Semantic Versioning](https://semver.org/) and were assig
 
 The first release is v1.0.0. A major bump resets minor and patch to 0, a minor bump resets patch to 0, and patch rolls over into the next minor after .99. Types marked \* are judgement calls, explained in [Notes](#notes) at the end.
 
+## v8.1.3 — 2026-12-02
+
+Patch · `eedab42`
+
+- iPhone: the top bar sits a little lower, below the darkened blur iOS adds at the top, so it's clear at rest and the page still scrolls under the blur (replaces v8.1.2's strip, which left a solid band)
+
 ## v8.1.2 — 2026-12-01
 
 Patch · `99d0002`

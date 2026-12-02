@@ -2130,5 +2130,20 @@
       "Dates in Filters opens its own list in Vault's style: tick several months or years, and Choose dates… works properly"
     ],
     "versioned_at_release": true
+  },
+  {
+    "tag": "v8.1.3",
+    "sha": "eedab428cbf38fc8281c6f8660a951e0fd02a66c",
+    "commits": [
+      "eedab42"
+    ],
+    "date": "2026-12-02",
+    "type": "Patch",
+    "judgement_call": false,
+    "previous_version": null,
+    "notes": [
+      "iPhone: the top bar sits a little lower, below the darkened blur iOS adds at the top, so it's clear at rest and the page still scrolls under the blur (replaces v8.1.2's strip, which left a solid band)"
+    ],
+    "versioned_at_release": true
   }
 ]
