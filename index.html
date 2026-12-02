@@ -1102,7 +1102,7 @@
      (asPinTop): the app scrolls the whole page and every ancestor clips its
      overflow, so CSS position:sticky can't work here. */
   .as-top { position:relative; z-index:20; background:var(--bg0); padding:10px 0 10px; margin-top:-10px; }
-  .as-top.pinned { position:fixed; top:env(safe-area-inset-top, 0px); z-index:50; margin:0; box-shadow:0 10px 18px -10px rgba(0,0,0,0.6); }
+  .as-top.pinned { position:fixed; top:var(--top-clear); z-index:50; margin:0; box-shadow:0 10px 18px -10px rgba(0,0,0,0.6); }
   .as-bar-wrap { position:relative; }
   .as-bar { display:flex; gap:8px; }
   .as-field { flex:1; min-width:0; display:flex; align-items:center; height:42px; background:var(--bg1); border:1px solid var(--border-hi); border-radius:var(--radius); }
@@ -1689,11 +1689,16 @@
     }
   }
 
+  /* v8.1.3: how far down iOS 26's top blur reaches in an installed web app (the status bar, then
+     about 40–43 pt more). The top bar rests below it, and Transactions' search bar pins there. */
+  :root { --top-clear: env(safe-area-inset-top, 0px); }
   @media (max-width: 640px) {
+    :root { --top-clear: calc(env(safe-area-inset-top, 0px) + max(44px, calc(env(safe-area-inset-top, 0px) * 0.72))); }
     #sidebar { display: none; }
     .header-btns .btn-ghost { display: none; }
     .header-btns .btn-gold { display: none; }
-    #header { padding: env(safe-area-inset-top, 0px) 16px 0; height: calc(52px + env(safe-area-inset-top, 0px)); }
+    /* v8.1.3: below iOS 26's top blur (see --top-clear) */
+    #header { padding: var(--top-clear) 16px 0; height: calc(52px + var(--top-clear)); }
     #header h1 { font-size: 18px; }
     #layout { flex-direction: column; }
     #main { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }   /* clear of the tab bar */
@@ -2123,16 +2128,6 @@
     #home-panel .vh-search-corner .vh-search-drop { width: min(340px, calc(100vw - 32px - 46px)); }
   }
 
-  /* v8.1.0 (queue #13): iOS 26 blurs the top of the page under the status bar unless a fixed,
-     full-width box covers the top edge; WebKit then fills the status bar with that box's
-     background colour. This one paints nothing (background-clip: text, no text) and takes no
-     taps. v8.1.2: it's in the page only while the top bar is at rest, so the bar isn't blurred
-     there, and Safari's darkened blur comes back over the content once the bar has scrolled away. */
-  #ios-top-strip { display:none; }
-  @media (max-width: 640px) {
-    #ios-top-strip { display:block; position:fixed; top:0; left:0; right:0; height:11px; z-index:120; pointer-events:none;
-      background-color:var(--bg1); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  }
 
   /* ── Settings (v6.16.1): a panel; it sits under the popups it opens ── */
   #settings-popup { position: fixed; inset: 0; z-index: 180; }
@@ -17964,7 +17959,9 @@ function asPinTop() {
   _asPinRaf = 0;
   const top = document.getElementById("as-top"), sp = document.getElementById("as-top-spacer"), panel = document.getElementById("report-panel");
   if (!top || !sp || !panel) return;
-  const on = activeTab === "all" && panel.style.display !== "none" && sp.getBoundingClientRect().top < 0;
+  // v8.1.3: it pins where it reaches its pinned spot (below the top blur on a phone), so it doesn't jump
+  const pinAt = (window.innerWidth || 0) <= 640 ? (parseFloat(getComputedStyle(document.getElementById("header") || document.body).paddingTop) || 0) : 0;
+  const on = activeTab === "all" && panel.style.display !== "none" && sp.getBoundingClientRect().top < pinAt;
   if (on) {
     const pr = panel.getBoundingClientRect(), cs = getComputedStyle(panel);
     // Re-measured each time: the chips wrap, so the bar's height changes as filters come and go
@@ -18053,39 +18050,6 @@ function asEnter(prevTab) {
 // Home's quick-find "Open in Transactions →" / "See all in Transactions →": the search as typed.
 function vhSearchHandoff(q) { txOpenFrom({ q }); }
 
-// ─── iPhone's top edge (v8.1.0 #13, v8.1.2 #3) ──────────────────────────────
-// The invisible strip (#ios-top-strip) is in the page only while the top bar is at rest or still
-// partly under the status bar: Safari then fills the status bar with the bar's colour and doesn't
-// blur it. Once the bar has scrolled up past the status bar, the strip is taken out, so Safari's
-// darkened blur comes back over the content scrolling under it (Eliot, 1 Dec 21:09–21:21: the
-// look of a page in the Safari browser). It's added and removed, not hidden: Safari looks again
-// when a fixed box appears or goes. Nothing happens during the start-up fade (html.vboot): at
-// opacity 0 Safari ignores the strip and didn't look again until the Menu opened (v8.1.1).
-// Checked once a frame while scrolling, after every render, after the fade, and on coming back.
-let _iosStripRaf = 0, _iosStrip = null;
-function iosStripEl() {
-  if (!_iosStrip) {
-    _iosStrip = document.getElementById("ios-top-strip") || document.createElement("div");
-    _iosStrip.id = "ios-top-strip"; _iosStrip.setAttribute("aria-hidden", "true");
-  }
-  return _iosStrip;
-}
-function iosStripSync() {
-  _iosStripRaf = 0;
-  const root = document.documentElement, h = document.getElementById("header");
-  if (!h || !document.body || root.classList.contains("vboot") || root.classList.contains("vboot-in")) return;
-  const cs = getComputedStyle(h);
-  const past = cs.display === "none" || h.getBoundingClientRect().bottom <= (parseFloat(cs.paddingTop) || 0) + 0.5;
-  const want = !past && (window.innerWidth || 0) <= 640;
-  const s = iosStripEl();
-  if (want && !s.isConnected) document.body.appendChild(s);
-  else if (!want && s.isConnected) s.remove();
-}
-function iosStripQueue() { if (!_iosStripRaf) _iosStripRaf = requestAnimationFrame(iosStripSync); }
-window.addEventListener("scroll", iosStripQueue, { passive: true });
-window.addEventListener("resize", iosStripQueue);
-window.addEventListener("pageshow", iosStripQueue);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) iosStripQueue(); });
 
 // ─── charts (v7.2.0) ──────────────────────────────────────────────────────────────────────────
 // One big chart, set up with presets and one Customise tray (spec-charts.md, preview round 3).
@@ -23459,8 +23423,7 @@ function welcomeUseBrowser() {
 function vaultBootReveal() {
   const h = document.documentElement;
   if (!h.classList.contains("vboot")) return;
-  // v8.1.2: the top strip goes in once the page is fully shown (iosStripSync waits for it)
-  const go = () => { h.classList.add("vboot-in"); h.classList.remove("vboot"); setTimeout(() => { h.classList.remove("vboot-in"); try { iosStripQueue(); } catch {} }, 260); };
+  const go = () => { h.classList.add("vboot-in"); h.classList.remove("vboot"); setTimeout(() => h.classList.remove("vboot-in"), 260); };
   if (typeof requestAnimationFrame === "function") requestAnimationFrame(go); else go();
 }
 
@@ -24539,7 +24502,6 @@ function navKey(st) { return st ? String(st.tab) : ""; }
 // Called at the end of every render(): a new view pushes an entry; anything else
 // (a re-render, a different account pill) updates the current one.
 function navSync() {
-  try { iosStripQueue(); } catch {}
   if (!_navReady) { _navLeaveY = null; return; }
   const st = navState();
   try {
@@ -24888,7 +24850,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.1.2</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.1.3</div>
         </div>
 
         <div class="pp-cards">
@@ -25001,7 +24963,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.1.2</div>
+  <div id="version-footer">v8.1.3</div>
 
 <!-- Lightweight Charts 4.2.3 (Apache-2.0, TradingView, Inc.): draws the Charts screen. -->
 <script>
