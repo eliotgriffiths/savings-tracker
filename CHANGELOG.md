@@ -10,9 +10,11 @@ Version numbers follow [Semantic Versioning](https://semver.org/) and were assig
 
 The first release is v1.0.0. A major bump resets minor and patch to 0, a minor bump resets patch to 0, and patch rolls over into the next minor after .99. Types marked \* are judgement calls, explained in [Notes](#notes) at the end.
 
-## v8.1.3 — 2 December 2026
+## v8.1.3 — 2026-12-02
 
-- **iPhone top edge:** the invisible strip from v8.1.2 is gone (Safari kept its solid band after scrolling). On a phone the top bar now sits a little lower, below the darkened blur iOS adds at the top, so the bar is clear at rest and the page still scrolls up under the blur. Transactions' search bar pins at the same spot.
+Patch · `eedab42`
+
+- iPhone: the top bar sits a little lower, below the darkened blur iOS adds at the top, so it's clear at rest and the page still scrolls under the blur (replaces v8.1.2's strip, which left a solid band)
 
 ## v8.1.2 — 2026-12-01
 
