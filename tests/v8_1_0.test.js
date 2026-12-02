@@ -288,14 +288,9 @@ setTimeout(async () => {
   reset();
 
   // ══ #13 the invisible strip at the top ══════════════════════════════════
-  // v8.1.2: the strip is added by script and only while the top bar is at rest; the at-rest,
-  // scrolled-past and back checks moved to tests/v8_1_2.test.js (moved, not weakened).
-  const css = html.match(/@media \(max-width: 640px\) \{\s*#ios-top-strip \{([^}]*)\}/);
-  ok(!!css && /position:fixed/.test(css[1]) && /top:0/.test(css[1]) && /left:0/.test(css[1]) && /right:0/.test(css[1]) && /height:11px/.test(css[1])
-     && /pointer-events:none/.test(css[1]) && /-webkit-background-clip:text/.test(css[1]) && /background-clip:text/.test(css[1]) && /background-color:var\(--bg1\)/.test(css[1]), "#13 fixed, full width, 11 px, paints nothing, takes no taps, the top bar's colour");
-  ok(/#ios-top-strip \{ display:none; \}/.test(html), "#13 phone layout only");
-  const z = +css[1].match(/z-index:(\d+)/)[1];
-  ok(z > 50 && z < 130, "#13 above the page and the pinned search bar (50), below the tab bar (130) and every tray: " + z);
+  // v8.1.3: the strip is gone (option B kept Safari's solid band after scrolling); the top bar rests
+  // below the blur instead. Checked in tests/v8_1_3.test.js.
+  ok(!/id="ios-top-strip"/.test(html) && !/iosStripSync/.test(html), "#13 the strip went in v8.1.3");
   ok(!/apple-mobile-web-app-status-bar-style" content="black-translucent/.test(html) && /apple-mobile-web-app-status-bar-style" content="black"/.test(html), "#13 the status bar style is unchanged (black)");
 
   // ══ Version ═══════════════════════════════════════════════════════════
