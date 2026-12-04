@@ -2123,14 +2123,17 @@
     #home-panel .vh-search-corner .vh-search-drop { width: min(340px, calc(100vw - 32px - 46px)); }
   }
 
-  /* v8.1.4: iOS 26 blurs the top of an installed web app's page under the status bar unless a fixed,
+  /* v8.1.5: iOS 26 blurs the top of an installed web app's page under the status bar unless a fixed,
      full-width box covers the top edge; WebKit then fills the status bar with that box's colour.
-     This one paints nothing (background-clip: text, no text) and takes no taps. It's only in the
-     installed app (html.vapp, a Home Screen icon opened as a web app): Safari's browser handles its
-     own top edge. Added once the start-up fade is over and kept while Vault is open (iosStripAdd). */
+     This one is a real bar: as high as the status bar, solid in the top bar's colour (so it can't be
+     seen at rest), no taps. v8.1.0–v8.1.4's strip painted nothing (background clipped to text) and
+     Safari ignored it: the solid band came from the Menu's overlay (#sheet-overlay) turning visible,
+     which is why it only showed after the Menu had opened (Eliot, 5 Dec 04:07). Only in the installed
+     app (html.vapp, a Home Screen icon opened as a web app): Safari's browser handles its own top
+     edge. Added once the start-up fade is over and kept while Vault is open (iosStripAdd). */
   #ios-top-strip { display:none; }
-  html.vapp #ios-top-strip { display:block; position:fixed; top:0; left:0; right:0; height:11px; z-index:120; pointer-events:none;
-    background-color:var(--bg1); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  html.vapp #ios-top-strip { display:block; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top, 0px); z-index:120; pointer-events:none;
+    background:var(--bg1); }
 
   /* ── Settings (v6.16.1): a panel; it sits under the popups it opens ── */
   #settings-popup { position: fixed; inset: 0; z-index: 180; }
@@ -18026,9 +18029,9 @@ function vhSearchHandoff(q) { txOpenFrom({ q }); }
 // ─── iPhone's top edge in the installed app (v8.1.4 #3) ─────────────────────────────────────
 // A Home Screen web app has navigator.standalone (Apple only) and matches display-mode standalone;
 // Safari's browser has neither, and nor does an icon added with "Open as Web App" off (it opens in
-// Safari, which handles the top edge itself). In the app, the invisible strip (#ios-top-strip)
-// covers the top edge so the status bar is filled solid in the top bar's colour and nothing is
-// blurred (Eliot, 2 Dec 11:39). It goes in once the start-up fade is over (at opacity 0 Safari
+// Safari, which handles the top edge itself). In the app, the bar (#ios-top-strip, v8.1.5: solid
+// and as high as the status bar) covers the top edge so the status bar is filled solid in the top
+// bar's colour and nothing is blurred (Eliot, 2 Dec 11:39). It goes in once the start-up fade is over (at opacity 0 Safari
 // ignores it: v8.1.0's strip only took after the Menu opened) and stays for as long as Vault is
 // open (v8.1.2 took it out on scroll, and Safari kept the solid band anyway).
 function vaultInstalled() {
@@ -24967,7 +24970,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.1.4</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.1.5</div>
         </div>
 
         <div class="pp-cards">
@@ -25080,7 +25083,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.1.4</div>
+  <div id="version-footer">v8.1.5</div>
 
 <!-- Lightweight Charts 4.2.3 (Apache-2.0, TradingView, Inc.): draws the Charts screen. -->
 <script>
