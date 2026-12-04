@@ -2162,5 +2162,20 @@
       "iPhone app: the gap above the top bar is gone, and the status bar is a solid bar in the app's colour, with no blur over the page. Vault in Safari's browser is unchanged"
     ],
     "versioned_at_release": true
+  },
+  {
+    "tag": "v8.1.5",
+    "sha": "69551a55018f62c521d6e92415e7cc9a47c8ec2f",
+    "commits": [
+      "69551a5"
+    ],
+    "date": "2026-12-05",
+    "type": "Patch",
+    "judgement_call": false,
+    "previous_version": null,
+    "notes": [
+      "iPhone app: the status bar is solid in the app's colour from the moment Vault opens, not only after opening the Menu"
+    ],
+    "versioned_at_release": true
   }
 ]
