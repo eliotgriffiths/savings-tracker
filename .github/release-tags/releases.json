@@ -2145,5 +2145,22 @@
       "iPhone: the top bar sits a little lower, below the darkened blur iOS adds at the top, so it's clear at rest and the page still scrolls under the blur (replaces v8.1.2's strip, which left a solid band)"
     ],
     "versioned_at_release": true
+  },
+  {
+    "tag": "v8.1.4",
+    "sha": "743e194bec21374ffc55c74b36667867fc0417e9",
+    "commits": [
+      "743e194"
+    ],
+    "date": "2026-12-05",
+    "type": "Patch",
+    "judgement_call": false,
+    "previous_version": null,
+    "notes": [
+      "Transactions: the search bar scrolls with the list instead of staying at the top",
+      "iPhone: trays move up above the keyboard, so the field you're typing in (like renaming an account) stays in view",
+      "iPhone app: the gap above the top bar is gone, and the status bar is a solid bar in the app's colour, with no blur over the page. Vault in Safari's browser is unchanged"
+    ],
+    "versioned_at_release": true
   }
 ]
