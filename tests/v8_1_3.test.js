@@ -1,6 +1,8 @@
 // v8.1.3: the top bar rests below iOS 26's top blur (queue-v8.1.2.md #3, option A). Run from the repo root:
 //   npm install jsdom && TZ=Australia/Brisbane node tests/v8_1_3.test.js
 // Safari's blur itself can't run here: Eliot checks the look on his iPhone.
+// v8.1.4 retired the gap (#3) and the pin (#1): those checks now say they're gone, and
+// tests/v8_1_4.test.js checks what replaced them.
 const { JSDOM, VirtualConsole } = require("jsdom");
 const fs = require("fs"), path = require("path");
 const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
@@ -26,40 +28,20 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const $ = id => d.getElementById(id);
 
 setTimeout(async () => {
-  // The strip is gone for good
-  ok(!/ios-top-strip/.test(html) && !/iosStripSync|iosStripQueue/.test(html), "no strip: nothing turns Safari's blur off");
-  // --top-clear: the status bar plus the larger of 44 px or 72 % of it, on a phone; just the status bar on a computer
-  ok(/:root \{ --top-clear: env\(safe-area-inset-top, 0px\); \}/.test(html), "a computer: the status bar only");
-  ok(/@media \(max-width: 640px\) \{\s*:root \{ --top-clear: calc\(env\(safe-area-inset-top, 0px\) \+ max\(44px, calc\(env\(safe-area-inset-top, 0px\) \* 0\.72\)\)\); \}/.test(html), "a phone: the status bar + max(44 px, 72 % of it)");
-  ok(/#header \{ padding: var\(--top-clear\) 16px 0; height: calc\(52px \+ var\(--top-clear\)\); \}/.test(html), "the top bar rests below it (52 px bar, same height as before)");
-  ok(/\.as-top\.pinned \{ position:fixed; top:var\(--top-clear\);/.test(html), "Transactions' search bar pins below it too");
-  // What it works out to (the CSS, done by hand for the status bars we know)
-  const clear = inset => inset + Math.max(44, inset * 0.72);
-  ok(Math.round(clear(62)) === 107 && clear(20) === 64 && Math.round(clear(68)) === 117, "62 pt → 107 (Eliot's phone, blur measured to ~96–105), 20 → 64 (SE), 68 → 117");
-  ok(clear(62) >= 105, "…covers the furthest blur measured (~105 pt on a 62 pt status bar)");
+  // v8.1.2's on-and-off strip is gone for good (v8.1.4 brings a strip back, but only in the
+  // installed app and kept in the page)
+  ok(!/iosStripSync|iosStripQueue/.test(html), "no strip that comes and goes with scrolling");
+  // v8.1.4 #3: the gap below the blur went ("remove the spacing because it look way to big now")
+  ok(!/--top-clear/.test(html), "the gap went in v8.1.4: no --top-clear");
+  ok(/#header \{ padding: env\(safe-area-inset-top, 0px\) 16px 0; height: calc\(52px \+ env\(safe-area-inset-top, 0px\)\); \}/.test(html), "the top bar is right under the status bar again (v8.1.4)");
+  ok(!/\.as-top\.pinned/.test(html), "Transactions' search bar doesn't pin (v8.1.4 #1)");
 
-  // The search bar pins when it reaches its pinned spot
+  // v8.1.4 #1: the search bar no longer pins, so the pin-spot checks are retired
   E(SEED);
   E(`document.getElementById("welcome-modal")?.classList.add("hidden"); switchTab("all"); asRender();`);
-  const sp = $("as-top-spacer"), hdr = $("header");
-  hdr.style.paddingTop = "107px";
-  let spTop = 200;
-  sp.getBoundingClientRect = () => ({ top: spTop, bottom: spTop + 60, left: 0, right: 390, width: 390, height: 60 });
-  E(`asPinTop()`);
-  ok(!$("as-top").classList.contains("pinned"), "below its pinned spot: not pinned");
-  spTop = 108; E(`asPinTop()`);
-  ok(!$("as-top").classList.contains("pinned"), "just short of it: not yet");
-  spTop = 106; E(`asPinTop()`);
-  ok($("as-top").classList.contains("pinned"), "reaching it: pinned (no jump down)");
-  spTop = 300; E(`asPinTop()`);
-  ok(!$("as-top").classList.contains("pinned"), "scrolled back: unpinned");
-  w.innerWidth = 1024; spTop = 50; E(`asPinTop()`);
-  ok(!$("as-top").classList.contains("pinned"), "a computer: pins at the very top, as before");
-  spTop = -1; E(`asPinTop()`);
-  ok($("as-top").classList.contains("pinned"), "…once it's past the top");
-  w.innerWidth = 390;
+  ok(!$("as-top-spacer") && typeof w.asPinTop === "undefined" && !$("as-top").classList.contains("pinned"), "the search bar has no pin and no spacer (v8.1.4)");
 
-  // Start-up still fades in once, and nothing about the strip runs
+  // Start-up still fades in once; in Safari's browser (as jsdom is) no strip is added
   E(`document.documentElement.classList.add("vboot"); vaultBootReveal();`);
   await sleep(400);
   ok(!d.documentElement.classList.contains("vboot") && !d.documentElement.classList.contains("vboot-in") && !$("ios-top-strip"), "start-up fade unchanged, no strip added");

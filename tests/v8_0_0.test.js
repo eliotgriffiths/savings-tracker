@@ -432,20 +432,12 @@ setTimeout(async () => {
   const P = E(`JSON.stringify(vsParse("  ING  ubank =250").words.map(w => [w.start, w.end]))`);
   ok(P === "[[2,5],[7,12],[13,17]]", "words keep their place in the text: " + P);
 
-  // ══ Pinned bar: the spacer re-measures as the chips wrap ═══════════════
-  const top = $("as-top"), sp = $("as-top-spacer");
-  let H = 120;
-  Object.defineProperty(top, "offsetHeight", { configurable: true, get: () => H });
-  sp.getBoundingClientRect = () => ({ top: -40, bottom: 0, left: 0, right: 0, width: 0, height: 0 });
-  E(`asPinTop()`);
-  ok(top.classList.contains("pinned") && sp.style.height === "120px", "pinned with the bar's height");
-  H = 160; E(`asPinTop()`);
-  ok(sp.style.height === "160px", "re-measured when the chips wrap to a new line");
-  H = 90; E(`asPinTop()`);
-  ok(sp.style.height === "90px", "…and when they go");
-  sp.getBoundingClientRect = () => ({ top: 10, bottom: 10, left: 0, right: 0, width: 0, height: 0 });
-  E(`asPinTop()`);
-  ok(!top.classList.contains("pinned") && sp.style.height === "", "unpinned again");
+  // ══ The bar scrolls with the page ═════════════════════════════════════
+  // v8.1.4 #1: the pinned bar went (Eliot, 2 Dec: "The top bar shouldn't be pinned it should
+  // scroll"), so the spacer checks are retired: the bar stays in the page and has no spacer.
+  const top = $("as-top");
+  w.dispatchEvent(new w.Event("scroll")); E(`asRender()`);
+  ok(!top.classList.contains("pinned") && !$("as-top-spacer") && top.style.position === "" && typeof w.asPinTop === "undefined", "the bar stays in the page: no pin, no spacer");
 
   // ══ Add and edit while filtered (Step 7) ═══════════════════════════════
   reset();

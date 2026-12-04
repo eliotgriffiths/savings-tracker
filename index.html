@@ -1098,11 +1098,9 @@
 
   /* ── Advanced Search (v6.11.0) ── */
   .as-title { font-family:'DM Serif Display',serif; font-size:22px; font-weight:400; color:var(--text-1); margin:0 0 10px; }
-  /* The search bar pins to the top once you scroll past it. Done in script
-     (asPinTop): the app scrolls the whole page and every ancestor clips its
-     overflow, so CSS position:sticky can't work here. */
+  /* v8.1.4: the search bar scrolls away with the page, like everything else (Eliot, 2 Dec 11:22:
+     "The top bar shouldn't be pinned it should scroll"). It pinned from v8.0.0 to v8.1.3. */
   .as-top { position:relative; z-index:20; background:var(--bg0); padding:10px 0 10px; margin-top:-10px; }
-  .as-top.pinned { position:fixed; top:var(--top-clear); z-index:50; margin:0; box-shadow:0 10px 18px -10px rgba(0,0,0,0.6); }
   .as-bar-wrap { position:relative; }
   .as-bar { display:flex; gap:8px; }
   .as-field { flex:1; min-width:0; display:flex; align-items:center; height:42px; background:var(--bg1); border:1px solid var(--border-hi); border-radius:var(--radius); }
@@ -1689,16 +1687,13 @@
     }
   }
 
-  /* v8.1.3: how far down iOS 26's top blur reaches in an installed web app (the status bar, then
-     about 40–43 pt more). The top bar rests below it, and Transactions' search bar pins there. */
-  :root { --top-clear: env(safe-area-inset-top, 0px); }
   @media (max-width: 640px) {
-    :root { --top-clear: calc(env(safe-area-inset-top, 0px) + max(44px, calc(env(safe-area-inset-top, 0px) * 0.72))); }
     #sidebar { display: none; }
     .header-btns .btn-ghost { display: none; }
     .header-btns .btn-gold { display: none; }
-    /* v8.1.3: below iOS 26's top blur (see --top-clear) */
-    #header { padding: var(--top-clear) 16px 0; height: calc(52px + var(--top-clear)); }
+    /* v8.1.4: right under the status bar again (v8.1.3's gap below the blur went; the app's strip
+       stops the blur instead, see #ios-top-strip) */
+    #header { padding: env(safe-area-inset-top, 0px) 16px 0; height: calc(52px + env(safe-area-inset-top, 0px)); }
     #header h1 { font-size: 18px; }
     #layout { flex-direction: column; }
     #main { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }   /* clear of the tab bar */
@@ -2128,6 +2123,14 @@
     #home-panel .vh-search-corner .vh-search-drop { width: min(340px, calc(100vw - 32px - 46px)); }
   }
 
+  /* v8.1.4: iOS 26 blurs the top of an installed web app's page under the status bar unless a fixed,
+     full-width box covers the top edge; WebKit then fills the status bar with that box's colour.
+     This one paints nothing (background-clip: text, no text) and takes no taps. It's only in the
+     installed app (html.vapp, a Home Screen icon opened as a web app): Safari's browser handles its
+     own top edge. Added once the start-up fade is over and kept while Vault is open (iosStripAdd). */
+  #ios-top-strip { display:none; }
+  html.vapp #ios-top-strip { display:block; position:fixed; top:0; left:0; right:0; height:11px; z-index:120; pointer-events:none;
+    background-color:var(--bg1); -webkit-background-clip:text; background-clip:text; color:transparent; }
 
   /* ── Settings (v6.16.1): a panel; it sits under the popups it opens ── */
   #settings-popup { position: fixed; inset: 0; z-index: 180; }
@@ -4643,7 +4646,6 @@
     <div id="report-panel" style="display:flex; flex:1; overflow-y:auto; padding:20px 24px 24px; flex-direction:column;">
       <!-- Transactions (v8.0.0): the Search screen became the one list -->
       <h2 class="as-title">Transactions</h2>
-      <div id="as-top-spacer"></div>
       <div class="as-top" id="as-top">
         <div class="as-bar-wrap">
           <div class="as-bar">
@@ -17896,7 +17898,6 @@ function asRender() {
   const fb = document.getElementById("as-fbtn");
   fb.classList.toggle("on", fc.length > 0);
   document.getElementById("as-badge").textContent = fc.length;
-  asQueuePin();   // the chips' height may have changed while pinned
 
   // Results and their total (converted to the global currency, like the rest of the app) — except
   // with one foreign-currency account in view, whose own currency the Total row uses (from the list).
@@ -18317,30 +18318,6 @@ function asDrawRecent() {
   document.getElementById("as-rc-clear").onmousedown = e => { e.preventDefault(); asRecent = []; asSaveRecent(); asDrawRecent(); };
 }
 
-// ── Pinned search bar ─────────────────────────────────────────────────────
-// Fixed to the top of the screen once its spot scrolls out of view; a spacer
-// keeps the page from jumping. Re-measured on scroll and resize.
-let _asPinRaf = 0;
-function asPinTop() {
-  _asPinRaf = 0;
-  const top = document.getElementById("as-top"), sp = document.getElementById("as-top-spacer"), panel = document.getElementById("report-panel");
-  if (!top || !sp || !panel) return;
-  // v8.1.3: it pins where it reaches its pinned spot (below the top blur on a phone), so it doesn't jump
-  const pinAt = (window.innerWidth || 0) <= 640 ? (parseFloat(getComputedStyle(document.getElementById("header") || document.body).paddingTop) || 0) : 0;
-  const on = activeTab === "all" && panel.style.display !== "none" && sp.getBoundingClientRect().top < pinAt;
-  if (on) {
-    const pr = panel.getBoundingClientRect(), cs = getComputedStyle(panel);
-    // Re-measured each time: the chips wrap, so the bar's height changes as filters come and go
-    if (top.classList.contains("pinned") || !sp.style.height) sp.style.height = top.offsetHeight + "px";
-    top.style.left = (pr.left + parseFloat(cs.paddingLeft)) + "px";
-    top.style.width = (panel.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) + "px";
-  } else {
-    sp.style.height = ""; top.style.left = ""; top.style.width = "";
-  }
-  top.classList.toggle("pinned", on);
-}
-function asQueuePin() { if (!_asPinRaf) _asPinRaf = requestAnimationFrame(asPinTop); }
-
 // ── Wiring (once) ─────────────────────────────────────────────────────────
 function asInit() {
   const inp = document.getElementById("as-q");
@@ -18399,9 +18376,6 @@ function asInit() {
     const ap = e.target.closest("button.acc-pill[data-as-acc]");
     if (ap) asPillAcc(ap.dataset.asAcc);
   });
-  window.addEventListener("scroll", asQueuePin, { passive: true });
-  document.getElementById("report-panel").addEventListener("scroll", asQueuePin, { passive: true });
-  window.addEventListener("resize", asQueuePin);
 }
 
 // Arriving on Transactions keeps the filters (v8.0.0: they last while Vault is open; Home's
@@ -18410,11 +18384,153 @@ let _asPrevTab = null;
 function asEnter(prevTab) {
   asInit();
   if (asSheetOpen()) asCloseSheet(false);
-  asQueuePin();
 }
 
 // Home's quick-find "Open in Transactions →" / "See all in Transactions →": the search as typed.
 function vhSearchHandoff(q) { txOpenFrom({ q }); }
+
+// ─── iPhone's top edge in the installed app (v8.1.4 #3) ─────────────────────────────────────
+// A Home Screen web app has navigator.standalone (Apple only) and matches display-mode standalone;
+// Safari's browser has neither, and nor does an icon added with "Open as Web App" off (it opens in
+// Safari, which handles the top edge itself). In the app, the invisible strip (#ios-top-strip)
+// covers the top edge so the status bar is filled solid in the top bar's colour and nothing is
+// blurred (Eliot, 2 Dec 11:39). It goes in once the start-up fade is over (at opacity 0 Safari
+// ignores it: v8.1.0's strip only took after the Menu opened) and stays for as long as Vault is
+// open (v8.1.2 took it out on scroll, and Safari kept the solid band anyway).
+function vaultInstalled() {
+  try {
+    return window.navigator.standalone === true
+      || (typeof window.matchMedia === "function" && !!window.matchMedia("(display-mode: standalone)").matches);
+  } catch { return false; }
+}
+document.documentElement.classList.toggle("vapp", vaultInstalled());
+let _iosStrip = null;
+function iosStripAdd() {
+  const root = document.documentElement;
+  if (!root.classList.contains("vapp") || !document.body) return;
+  if (root.classList.contains("vboot") || root.classList.contains("vboot-in")) return;   // still fading in
+  if (!_iosStrip) {
+    _iosStrip = document.createElement("div");
+    _iosStrip.id = "ios-top-strip"; _iosStrip.setAttribute("aria-hidden", "true");
+  }
+  if (!_iosStrip.isConnected) document.body.appendChild(_iosStrip);
+}
+window.addEventListener("pageshow", () => iosStripAdd());
+document.addEventListener("visibilitychange", () => { if (!document.hidden) iosStripAdd(); });
+
+// ─── The keyboard over trays (v8.1.4 #2) ────────────────────────────────────────────────────
+// iPhone's keyboard covers the bottom of the screen but moves nothing that's fixed there: a tray
+// stays at the bottom of the layout viewport, under the keyboard, and the page under it is locked
+// (html.vp-lock), so iOS can't scroll the field into view (Accounts' rename, recording 1 Dec 21:53).
+// While a text field in a tray, a sheet or the lock screen has focus and the visual viewport is
+// shorter than the screen, the box follows it:
+//  - an overlay (.vp, the lock screen) pads itself by the keyboard, so its tray sits on top of it
+//    (and an alert or card centres in what's left);
+//  - a sheet (Add, Menu, Transactions' Filters) sits on the keyboard (bottom);
+//  - the box is capped to the room above the keyboard, under the status bar;
+//  - the field is scrolled into view inside the box's own scroller, clear of its handle and foot.
+// All of it is set with vpSet (important) and taken off again when the field blurs or the keyboard
+// closes. No transition is added: the trays' own transitions are left alone (rules §8).
+const KB_SHEETS = "#add-sheet, #menu-sheet, #as-sheet";
+const KB_HOSTS = ".vp, #vault-lock-screen";
+let _kb = null, _kbRaf = 0, _kbSafe = null;
+function kbIsField(el) {
+  if (!el || el.nodeType !== 1) return false;
+  if (el.isContentEditable || el.tagName === "TEXTAREA") return true;
+  return el.tagName === "INPUT" && !/^(checkbox|radio|button|submit|reset|range|color|file|hidden|image)$/i.test(el.type || "");
+}
+function kbTarget(f) {
+  const sheet = f.closest(KB_SHEETS);
+  if (sheet) return { sheet, box: sheet, scroller: f.closest(".as-sh-body, .as-dpanel") || sheet, watch: sheet };
+  const host = f.closest(KB_HOSTS);
+  if (!host) return null;
+  const panel = host.querySelector(".vp-panel");
+  if (panel && panel.contains(f)) return { host, box: panel, scroller: panel, watch: host };
+  return { host, box: host.firstElementChild, scroller: host, watch: host, hostScrolls: true };   // the lock screen
+}
+function kbShown(t) {
+  if (t.sheet) return t.sheet.classList.contains("open");
+  return !t.host.classList.contains("hidden");
+}
+// The status bar's height (the top inset), read once from a probe
+function kbSafeTop() {
+  if (_kbSafe == null) {
+    try {
+      const p = document.createElement("div");
+      p.style.cssText = "position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:env(safe-area-inset-top, 0px)";
+      document.body.appendChild(p); _kbSafe = p.getBoundingClientRect().height || 0; p.remove();
+    } catch { _kbSafe = 0; }
+  }
+  return _kbSafe;
+}
+// How much of the layout viewport the keyboard covers (below the visual viewport), in px
+function kbMeasure() {
+  const vv = window.visualViewport;
+  if (!vv) return null;
+  const layoutH = document.documentElement.clientHeight || window.innerHeight || 0;
+  const top = Math.max(0, vv.offsetTop || 0), h = vv.height || 0;
+  return { top, h, bottom: Math.max(0, Math.round(layoutH - top - h)) };
+}
+function kbSet(el, props) {
+  const was = _kb.set.get(el) || new Set();
+  Object.keys(props).forEach(k => was.add(k));
+  _kb.set.set(el, was);
+  vpSet(el, props);
+}
+function kbReset() {
+  if (!_kb) return;
+  _kb.set.forEach((keys, el) => vpUnset(el, [...keys]));
+  if (_kb.mo) _kb.mo.disconnect();
+  _kb = null;
+}
+function kbQueue() { if (!_kbRaf) _kbRaf = requestAnimationFrame(kbApply); }
+function kbApply() {
+  _kbRaf = 0;
+  const f = document.activeElement;
+  const t = kbIsField(f) ? kbTarget(f) : null;
+  const m = t && kbShown(t) ? kbMeasure() : null;
+  if (!m || m.bottom < 60) { kbReset(); return; }       // no keyboard (or only a toolbar's worth)
+  if (_kb && _kb.box !== t.box) kbReset();
+  const first = !_kb;
+  if (first) {
+    _kb = { box: t.box, set: new Map(), field: null, bottom: -1 };
+    if (t.host) { const cs = getComputedStyle(t.host); _kb.padT = parseFloat(cs.paddingTop) || 0; _kb.padB = parseFloat(cs.paddingBottom) || 0; }
+    // A tray closed under the field (it keeps focus while it slides away): put everything back
+    _kb.mo = new MutationObserver(kbQueue);
+    _kb.mo.observe(t.watch, { attributes: true, attributeFilter: ["class"] });
+  }
+  const room = Math.max(160, Math.round(m.h - Math.max(12, kbSafeTop())));
+  if (t.host) {
+    kbSet(t.host, { "padding-top": (_kb.padT + m.top) + "px", "padding-bottom": (_kb.padB + m.bottom) + "px" });
+    if (t.hostScrolls) kbSet(t.host, { "overflow-y": "auto", "align-items": "flex-start" });
+    else kbSet(t.box, { "max-height": room + "px" });
+  } else {
+    kbSet(t.box, { "bottom": m.bottom + "px", "max-height": room + "px" });
+  }
+  // Reveal the field when it's a new one or the box has moved, not on every viewport scroll, so
+  // scrolling the tray by hand while typing isn't fought.
+  if (_kb.field !== f || _kb.bottom !== m.bottom) { _kb.field = f; _kb.bottom = m.bottom; kbReveal(f, t.scroller, m); }
+}
+function kbReveal(f, sc, m) {
+  const r = f.getBoundingClientRect(), s = sc.getBoundingClientRect();
+  let top = s.top + 8, bottom = Math.min(s.bottom, m.top + m.h) - 12;
+  for (const c of sc.children) {
+    if (c.contains(f)) continue;
+    if (c.matches(".vp-foot, .sheet-foot")) bottom = Math.min(bottom, c.getBoundingClientRect().top - 8);
+    if (c.matches(".vp-grab, .sheet-handle")) top = Math.max(top, c.getBoundingClientRect().bottom + 4);
+  }
+  if (r.bottom > bottom) sc.scrollTop += Math.ceil(r.bottom - bottom);
+  else if (r.top < top) sc.scrollTop -= Math.ceil(top - r.top);
+}
+document.addEventListener("focusin", kbQueue);
+// Blur is caught on its way down (capture): a field whose own blur handler takes it out of the page
+// (Accounts' rename redraws the list) would never bubble a focusout up to the document.
+// The short wait lets focus move on to the next field first.
+document.addEventListener("blur", () => setTimeout(kbQueue, 60), true);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", kbQueue);
+  window.visualViewport.addEventListener("scroll", kbQueue);
+}
 
 
 // ─── charts (v7.2.0) ──────────────────────────────────────────────────────────────────────────
@@ -23789,7 +23905,8 @@ function welcomeUseBrowser() {
 function vaultBootReveal() {
   const h = document.documentElement;
   if (!h.classList.contains("vboot")) return;
-  const go = () => { h.classList.add("vboot-in"); h.classList.remove("vboot"); setTimeout(() => h.classList.remove("vboot-in"), 260); };
+  // v8.1.4: the installed app's top strip goes in once the page is fully shown (iosStripAdd)
+  const go = () => { h.classList.add("vboot-in"); h.classList.remove("vboot"); setTimeout(() => { h.classList.remove("vboot-in"); try { iosStripAdd(); } catch {} }, 260); };
   if (typeof requestAnimationFrame === "function") requestAnimationFrame(go); else go();
 }
 
@@ -25216,7 +25333,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.1.3</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.1.4</div>
         </div>
 
         <div class="pp-cards">
@@ -25329,7 +25446,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.1.3</div>
+  <div id="version-footer">v8.1.4</div>
 
 <!-- Lightweight Charts 4.2.3 (Apache-2.0, TradingView, Inc.): draws the Charts screen. -->
 <script>
