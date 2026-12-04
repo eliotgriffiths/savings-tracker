@@ -81,8 +81,8 @@ const txt = el => (el ? el.textContent.replace(/\s+/g, " ").trim() : "");
   ok(/<meta name="viewport" content="[^"]*viewport-fit=cover/.test(html), "viewport-fit=cover, so safe-area insets are real");
   const tb = html.match(/#tabbar \{[^}]*\}/g).find(x => /position: fixed/.test(x));
   ok(/padding: 6px 4px max\((\d+)px, env\(safe-area-inset-bottom/.test(tb) && +tb.match(/max\((\d+)px/)[1] >= 12, "tab bar leaves at least 12px under the labels, or the home indicator's inset");
-  // v8.1.3: the phone header now rests below iOS 26's top blur (--top-clear starts from the status bar's inset)
-  ok(/#header \{ padding: var\(--top-clear\) 16px 0; height: calc\(52px \+ var\(--top-clear\)\); \}/.test(html) && /--top-clear: calc\(env\(safe-area-inset-top, 0px\) \+/.test(html), "phone header clears the status bar");
+  // v8.1.4: back at the inset (v8.1.3's gap below the blur went)
+  ok(/#header \{ padding: env\(safe-area-inset-top, 0px\) 16px 0; height: calc\(52px \+ env\(safe-area-inset-top, 0px\)\); \}/.test(html), "phone header clears the status bar");
   ok(/body \{ padding-left: env\(safe-area-inset-left, 0px\); padding-right: env\(safe-area-inset-right, 0px\); \}/.test(html), "landscape content clears the notch");
   ok(/#add-sheet  \{ padding: 0 20px calc\(\d+px \+ env\(safe-area-inset-bottom/.test(html), "the Add sheet clears the home indicator");
 
