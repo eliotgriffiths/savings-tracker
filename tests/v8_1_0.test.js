@@ -288,9 +288,10 @@ setTimeout(async () => {
   reset();
 
   // ══ #13 the invisible strip at the top ══════════════════════════════════
-  // v8.1.3: the strip is gone (option B kept Safari's solid band after scrolling); the top bar rests
-  // below the blur instead. Checked in tests/v8_1_3.test.js.
-  ok(!/id="ios-top-strip"/.test(html) && !/iosStripSync/.test(html), "#13 the strip went in v8.1.3");
+  // v8.1.3 took the strip out; v8.1.4 brings it back in the installed app only, added from script
+  // after the start-up fade and kept in the page (tests/v8_1_4.test.js).
+  ok(!/id="ios-top-strip"/.test(html) && !/iosStripSync/.test(html) && /html\.vapp #ios-top-strip \{ display:block; position:fixed; top:0;/.test(html) && /function iosStripAdd\(/.test(html),
+     "#13 the strip is back in v8.1.4, in the installed app only (added from script, never in the HTML)");
   ok(!/apple-mobile-web-app-status-bar-style" content="black-translucent/.test(html) && /apple-mobile-web-app-status-bar-style" content="black"/.test(html), "#13 the status bar style is unchanged (black)");
 
   // ══ Version ═══════════════════════════════════════════════════════════
