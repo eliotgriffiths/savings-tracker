@@ -10,6 +10,14 @@ Version numbers follow [Semantic Versioning](https://semver.org/) and were assig
 
 The first release is v1.0.0. A major bump resets minor and patch to 0, a minor bump resets patch to 0, and patch rolls over into the next minor after .99. Types marked \* are judgement calls, explained in [Notes](#notes) at the end.
 
+## v8.1.4 — 2026-12-05
+
+Patch · `743e194`
+
+- Transactions: the search bar scrolls with the list instead of staying at the top
+- iPhone: trays move up above the keyboard, so the field you're typing in (like renaming an account) stays in view
+- iPhone app: the gap above the top bar is gone, and the status bar is a solid bar in the app's colour, with no blur over the page. Vault in Safari's browser is unchanged
+
 ## v8.1.3 — 2026-12-02
 
 Patch · `eedab42`
