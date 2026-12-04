@@ -61,8 +61,10 @@ setTimeout(async () => {
   // ══ #3 the top: no gap, and no strip in Safari's browser ═══════════════
   ok(!/--top-clear/.test(html), "#3 the v8.1.3 gap is gone (no --top-clear)");
   ok(/#header \{ padding: env\(safe-area-inset-top, 0px\) 16px 0; height: calc\(52px \+ env\(safe-area-inset-top, 0px\)\); \}/.test(html), "#3 the phone's top bar sits right under the status bar (v8.1.2's padding)");
-  ok(/#ios-top-strip \{ display:none; \}/.test(html) && /html\.vapp #ios-top-strip \{ display:block; position:fixed; top:0; left:0; right:0; height:11px; z-index:120; pointer-events:none;\s*background-color:var\(--bg1\); -webkit-background-clip:text; background-clip:text; color:transparent; \}/.test(html),
-     "#3 the strip's look: fixed at the top, 11 px, the bar's colour clipped to text (invisible), no taps, only under html.vapp");
+  // v8.1.5: the invisible 11 px strip became a solid bar as high as the status bar (Safari ignored
+  // the invisible one). tests/v8_1_5.test.js checks the new look.
+  ok(/#ios-top-strip \{ display:none; \}/.test(html) && /html\.vapp #ios-top-strip \{ display:block; position:fixed; top:0; left:0; right:0;[^}]*z-index:120; pointer-events:none;/.test(html),
+     "#3 the strip: fixed at the top, no taps, only under html.vapp");
   ok(!/id="ios-top-strip"/.test(html), "#3 the strip isn't in the HTML: it's added from script");
   const headEnd = html.indexOf("</head>");
   ok(!/vapp/.test(html.slice(0, headEnd).replace(/<style[\s\S]*?<\/style>/g, "")), "#3 nothing added to <head> outside the styles (rules §8)");
