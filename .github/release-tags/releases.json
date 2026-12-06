@@ -2251,5 +2251,21 @@
       "Google Drive sign-in now goes through signin.vaultsavings.app, Vault's own address. Nothing changes for you"
     ],
     "versioned_at_release": true
+  },
+  {
+    "tag": "v8.2.4",
+    "sha": "5d98b87126b6c26029758e475edd265128ace9c1",
+    "commits": [
+      "5d98b87"
+    ],
+    "date": "2026-12-06",
+    "type": "Patch",
+    "judgement_call": false,
+    "previous_version": null,
+    "notes": [
+      "iPhone app: the status bar is solid in Vault's colour from launch, without opening the Menu first",
+      "The Menu's and Filters' dimmed backgrounds are fully hidden once closed, so they no longer cover the top bar"
+    ],
+    "versioned_at_release": true
   }
 ]
