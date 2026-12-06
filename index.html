@@ -10853,7 +10853,9 @@ function connectCloudService(service) {
 
 const GD_CLIENT_ID     = "923866716926-itggirqssdf84o6ijtqcud2u9ss833vl.apps.googleusercontent.com";
 const GD_REDIRECT_URI  = "https://vaultsavings.app";
-const GD_WORKER_URL    = "https://winter-sunset-b6d8.eliotgriffiths01.workers.dev";
+// v8.2.3: the sign-in relay is reached on Vault's own domain (a Cloudflare custom domain on the same
+// Worker), not the Worker's own Cloudflare address, so the Worker can be renamed without breaking sign-in.
+const GD_WORKER_URL    = "https://signin.vaultsavings.app";
 const GD_SCOPE         = "https://www.googleapis.com/auth/drive.file";
 const GD_KEY          = "vault_gd_v1"; // localStorage key for tokens + file id
 
@@ -26357,7 +26359,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.2.2</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.2.3</div>
         </div>
 
         <div class="pp-cards">
@@ -26469,7 +26471,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.2.2</div>
+  <div id="version-footer">v8.2.3</div>
 
 </body>
 </html>
