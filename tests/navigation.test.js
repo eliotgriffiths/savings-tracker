@@ -156,7 +156,7 @@ setTimeout(async () => {
   // v8.0.0: Transactions' filters say what Print and Export cover
   E(`asF = asBlank(); asF.date = "y:2026"; asF.accs = ["ub"]; asF.types = ["dep", "int"]; switchTab("all"); menuExportXLSX();`);
   ok(E("window.__x.n") === in2026ub, `Export on Transactions covers what it shows: ${E("window.__x.n")} vs ${in2026ub}`);
-  ok(/^1 Jan 2026 – 31 Dec 2026 · Deposits \+ Interest · UBank · Sorted by date, oldest first$/.test(E("window.__x.cov")), "Export describes it: " + E("window.__x.cov"));
+  ok(/^1 Jan 2026 – 31 Dec 2026 · Deposits \+ Interest · UBank · Sorted by date, newest first$/.test(E("window.__x.cov")), "Export describes it: " + E("window.__x.cov"));
   ok(/^vault-2026-2026-11-09\.xlsx$/.test(E("window.__x.fn")), "file name from the dates: " + E("window.__x.fn"));
   ok(d.getElementById("mob-export-sub").textContent === `${in2026ub} transactions · 2026 · Deposits + Interest · UBank`, "menu says what Export covers: " + d.getElementById("mob-export-sub").textContent);
   ok(d.getElementById("mob-print-sub").textContent === d.getElementById("mob-export-sub").textContent, "menu says what Print covers");

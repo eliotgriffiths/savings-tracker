@@ -67,7 +67,9 @@ setTimeout(async () => {
   // ── N6: Menu ─────────────────────────────────────────────────────────────
   const sections = $$("#menu-sheet .menu-section-label").map(txt);
   // v8.0.0: no View section (Charts is in the tab bar)
-  ok(JSON.stringify(sections) === '["Manage","Data","Settings"]', "Menu sections: " + JSON.stringify(sections));
+  // v8.2.6 (#14): Settings is the only item after Data, so a gap stands in for its heading
+  ok(JSON.stringify(sections) === '["Manage","Data"]', "Menu sections: " + JSON.stringify(sections));
+  ok(!!$("#menu-sheet .menu-section-gap"), "a gap sets Settings apart in the Menu (v8.2.6)");
   const items = $$("#menu-sheet .menu-item-label").map(txt);
   ok(JSON.stringify(items) === '["Recurring","Accounts","Goals","Save & backup","Import","Export spreadsheet","Print","Settings","Holdings Soon"]', "Menu items: " + JSON.stringify(items));
   ok(!$("#menu-tx-dropdown") && !$("#menu-settings-dropdown"), "no dropdowns inside the Menu");
@@ -116,7 +118,8 @@ setTimeout(async () => {
   $('.side-nav-btn[data-nav="charts"]').click();
   ok(E("activeTab") === "charts" && $('.side-nav-btn[data-nav="charts"]').classList.contains("nav-on"), "sidebar opens Charts and highlights it");
   const dsec = $$("#desktop-menu .dmenu-section-label").map(txt);
-  ok(JSON.stringify(dsec) === '["Manage","Data","Settings"]', "desktop Menu sections: " + JSON.stringify(dsec));
+  ok(JSON.stringify(dsec) === '["Manage","Data"]', "desktop Menu sections: " + JSON.stringify(dsec));   // v8.2.6 (#14)
+  ok(!!$("#desktop-menu .dmenu-section-gap"), "a gap sets Settings apart in the desktop Menu (v8.2.6)");
   ok(!$("#desktop-menu [data-nav]"), "the desktop Menu has no screens (they're in the sidebar)");
   E(`toggleDesktopMenu()`);
   [...d.querySelectorAll("#desktop-menu .dmenu-btn")].find(b => /Settings/.test(txt(b))).click();
