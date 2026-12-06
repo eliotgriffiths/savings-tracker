@@ -44,7 +44,7 @@ setTimeout(async () => {
   // Start-up still fades in once; in Safari's browser (as jsdom is) no strip is added
   E(`document.documentElement.classList.add("vboot"); vaultBootReveal();`);
   await sleep(400);
-  ok(!d.documentElement.classList.contains("vboot") && !d.documentElement.classList.contains("vboot-in") && !$("ios-top-strip").classList.contains("on"), "start-up fade unchanged, no strip shown (v8.2.0: the bar is in the HTML; Safari's browser never shows it)");
+  ok(!d.documentElement.classList.contains("vboot") && !d.documentElement.classList.contains("vboot-in") && !$("ios-top-strip"), "start-up fade unchanged, no strip in the page (v8.2.2: appended only in the installed app; Safari's browser never has it)");
 
   ok($("about-version-meta").textContent.trim() === "Version " + $("version-footer").textContent.trim() && /^v8\.(1\.([3-9]|\d\d)|[2-9])|^v9/.test($("version-footer").textContent.trim()), "version v8.1.3 or later, About matches the footer");
   ok(!errors.filter(e => !/Not implemented|offline \(test\)/.test(e)).length, "no page errors: " + errors.join(" | "));
