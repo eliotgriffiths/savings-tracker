@@ -2282,5 +2282,29 @@
       "iPhone app: the status bar takes Vault's colour instead of a blur. Add Vault to the Home Screen again to pick this up"
     ],
     "versioned_at_release": true
+  },
+  {
+    "tag": "v8.2.6",
+    "sha": "50d109c051879c652af9c8540e5682af2bf73408",
+    "commits": [
+      "50d109c"
+    ],
+    "date": "2026-12-07",
+    "type": "Patch",
+    "judgement_call": false,
+    "previous_version": null,
+    "notes": [
+      "The header shows the Vault logo before the name, and your balance (in white, red below zero) on every screen but Home",
+      "Home is calmer: gold only for the big balance, interest figures in blue, flatter sections, sentence-case labels and a drawn collapse arrow",
+      "This Month says \"Nothing yet\" until your first transaction of the month, instead of comparing an empty month",
+      "Transactions opens newest first until you pick another order",
+      "Transactions rows are calmer: grey account pills with their colour dot and outlined type pills, still tappable to filter. On a phone each row is two lines",
+      "Currency codes show only for amounts not in your own currency",
+      "Chart axes say \"Dec\", with the year where it changes",
+      "Accounts using the brass colour move to teal, so they no longer look like the gold accent",
+      "Printed transactions use the same calmer look",
+      "Smaller tidy-ups to the Menu, Add, Upcoming, Currency Exposure, Drawdown and chart legends"
+    ],
+    "versioned_at_release": true
   }
 ]
