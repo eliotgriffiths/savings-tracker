@@ -2204,5 +2204,21 @@
       "Tap the version in the Menu five times to open a log that helps track down display problems"
     ],
     "versioned_at_release": true
+  },
+  {
+    "tag": "v8.2.1",
+    "sha": "7b165b82bfaf64f16ba5284b10aef01eec607304",
+    "commits": [
+      "7b165b8"
+    ],
+    "date": "2026-12-06",
+    "type": "Patch",
+    "judgement_call": false,
+    "previous_version": null,
+    "notes": [
+      "iPhone app: the status bar is solid in Vault's colour from launch. Vault's page now runs under it, so the top bar can fill it",
+      "The debug log also shows the status bar setting and the page's size, to help if the top still isn't right"
+    ],
+    "versioned_at_release": true
   }
 ]
