@@ -37,8 +37,9 @@ setTimeout(async () => {
     ok(!/<div id="ios-top-strip"/.test(html), "the bar isn't in the HTML: it's added once the page has faded in");
     const rule = (css.match(/html\.vapp #ios-top-strip \{[^}]*\}/) || [""])[0];
     ok(!!rule && !/opacity/.test(rule) && !/transition/.test(rule) && !/#ios-top-strip\.on/.test(css), "…solid from the moment it's there: no opacity, no transition");
-    ok(/height:env\(safe-area-inset-top, 0px\)/.test(rule) && /background:var\(--bg1\)/.test(rule) && /z-index:120/.test(rule), "…still as high as the status bar, in the top bar's colour (v8.2.1)");
-    ok(/content="black-translucent"/.test(html), "the status bar style stays black-translucent (no reinstall needed)");
+    ok(/height:max\(12px, env\(safe-area-inset-top, 0px\)\)/.test(rule) && /background:var\(--bg1\)/.test(rule) && /z-index:120/.test(rule), "…still as high as the status bar, in the top bar's colour (v8.2.1)");
+    // v8.2.5 took the status bar style tag out (tests/v8_2_5.test.js)
+    ok(!/<meta name="apple-mobile-web-app-status-bar-style"/.test(html), "no status bar style tag (v8.2.5)");
     // ── the installed app ───────────────────────────────────────────────────────────────
     const a = load(true), w = a.window, d = w.document;
     await sleep(60);
@@ -74,7 +75,7 @@ setTimeout(async () => {
     w.eval(`iosStripAdd()`);
     const rep = w.eval(`vaultEnvReport()`);
     ok(/top bar: in the page · shown true · [^\n]* · added \d+× · last in the page (yes|no)/.test(rep), "the debug log says how many times it was added and whether it's last in the page");
-    ok(/status bar style: black-translucent/.test(rep), "…and the status bar style");
+    ok(/status bar style: not set/.test(rep), "…and the status bar style (v8.2.5: none)");
     ok(d.getElementById("about-version-meta").textContent.trim() === "Version " + d.getElementById("version-footer").textContent.trim(), "About matches the footer");
     const v = (d.getElementById("version-footer").textContent.trim().match(/^v(\d+)\.(\d+)\.(\d+)$/) || []).slice(1).map(Number);
     ok(v.length === 3 && (v[0] > 8 || (v[0] === 8 && (v[1] > 2 || (v[1] === 2 && v[2] >= 2)))), "version v8.2.2 or later");

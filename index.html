@@ -11,9 +11,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vault">
-<!-- v8.2.1: the installed app's page runs under the status bar, so #ios-top-strip can paint it (with "black"
-     the page started below it and iOS 26 drew that strip itself: blurred until the Menu had opened) -->
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- v8.2.5: no apple-mobile-web-app-status-bar-style. With "black-translucent" (v8.2.1–v8.2.4) iOS blurs the
+     status bar whatever the page does; with no tag the status bar takes the colour of the fixed bar at the
+     top of the page (#ios-top-strip). Apple, WebKit bug 317153: "Please remove this key, and the status bar
+     should automatically appear in the same color as the webpage." An icon keeps the style it was added
+     with, so it has to be added to the Home Screen again. -->
 <title>Vault</title>
 <!-- Fonts and the spreadsheet library are embedded so Vault works offline and paints
      without waiting on Google Fonts or a CDN. DM Sans and DM Serif Display (Colophon
@@ -2158,7 +2160,9 @@
      appears, not of one that turns visible. So the bar is no longer in the HTML or faded in by opacity:
      iosStripAdd() appends it, solid, once the fade is over and again each time Vault comes back. */
   #ios-top-strip { display:none; }
-  html.vapp #ios-top-strip { display:block; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top, 0px); z-index:120; pointer-events:none;
+  /* v8.2.5: at least 12 px. With no status bar style tag the page starts below the status bar and the
+     inset is 0; iOS reads the bar's colour only from a box over 10 px high, 4 px down from the top. */
+  html.vapp #ios-top-strip { display:block; position:fixed; top:0; left:0; right:0; height:max(12px, env(safe-area-inset-top, 0px)); z-index:120; pointer-events:none;
     background:var(--bg1); }
 
   /* ── Settings (v6.16.1): a panel; it sits under the popups it opens ── */
@@ -26730,7 +26734,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.2.4</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.2.5</div>
         </div>
 
         <div class="pp-cards">
@@ -26842,7 +26846,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.2.4</div>
+  <div id="version-footer">v8.2.5</div>
 
 </body>
 </html>

@@ -27,7 +27,7 @@ const stripShown = doc => doc.documentElement.classList.contains("vapp") && !!do
 
 setTimeout(async () => {
   const rule = (html.match(/html\.vapp #ios-top-strip \{[^}]*\}/) || [""])[0];
-  ok(/height:env\(safe-area-inset-top, 0px\)/.test(rule), "the bar is as high as the status bar");
+  ok(/height:max\(12px, env\(safe-area-inset-top, 0px\)\)/.test(rule), "the bar is as high as the status bar (v8.2.5: at least 12 px)");
   ok(/background:var\(--bg1\)/.test(rule) && !/background-clip|color:transparent/.test(rule), "…solid, in the top bar's colour (nothing clipped away)");
   ok(/position:fixed; top:0; left:0; right:0;/.test(rule) && /z-index:120/.test(rule) && /pointer-events:none/.test(rule), "…fixed across the top, under the tab bar and trays, taking no taps");
   ok(/#ios-top-strip \{ display:none; \}/.test(html), "…and shown only in the installed app (html.vapp)");
