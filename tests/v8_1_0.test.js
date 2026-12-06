@@ -291,7 +291,8 @@ setTimeout(async () => {
   // v8.1.3 took the strip out; v8.1.4 brings it back in the installed app only, added from script
   // after the start-up fade and kept in the page (tests/v8_1_4.test.js). v8.2.0 (top-bar #2) puts it
   // in the HTML from the start, shown by opacity after the fade (tests/v8_2_0.test.js).
-  ok(/<div id="ios-top-strip" aria-hidden="true"><\/div>/.test(html) && !/iosStripSync/.test(html) && /html\.vapp #ios-top-strip \{ display:block; position:fixed; top:0;/.test(html) && /function iosStripAdd\(/.test(html),
+  // v8.2.2 took it out of the HTML again: appended by iosStripAdd() after the fade (tests/v8_2_2.test.js).
+  ok(/function iosStripAdd\(/.test(html) && !/iosStripSync/.test(html) && /html\.vapp #ios-top-strip \{ display:block; position:fixed; top:0;/.test(html) && /function iosStripAdd\(/.test(html),
      "#13 the strip is back in v8.1.4, in the installed app only (v8.2.0: in the HTML, shown by script after the fade)");
   // v8.2.1 changed it to black-translucent, so the page runs under the status bar and the bar can paint it
   // (with "black" it was 0 px high: v8.2.0's debug log). Checked in tests/v8_2_1.test.js.
