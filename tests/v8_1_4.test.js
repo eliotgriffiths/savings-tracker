@@ -59,23 +59,25 @@ setTimeout(async () => {
   E(`asF = asBlank(); asRender();`);
 
   // ══ #3 the top: no gap, and no strip in Safari's browser ═══════════════
+  const stripShown = doc => doc.documentElement.classList.contains("vapp") && !!doc.getElementById("ios-top-strip")?.classList.contains("on");   // v8.2.0: in the HTML; shown by opacity in the app
   ok(!/--top-clear/.test(html), "#3 the v8.1.3 gap is gone (no --top-clear)");
   ok(/#header \{ padding: env\(safe-area-inset-top, 0px\) 16px 0; height: calc\(52px \+ env\(safe-area-inset-top, 0px\)\); \}/.test(html), "#3 the phone's top bar sits right under the status bar (v8.1.2's padding)");
   // v8.1.5: the invisible 11 px strip became a solid bar as high as the status bar (Safari ignored
   // the invisible one). tests/v8_1_5.test.js checks the new look.
   ok(/#ios-top-strip \{ display:none; \}/.test(html) && /html\.vapp #ios-top-strip \{ display:block; position:fixed; top:0; left:0; right:0;[^}]*z-index:120; pointer-events:none;/.test(html),
      "#3 the strip: fixed at the top, no taps, only under html.vapp");
-  ok(!/id="ios-top-strip"/.test(html), "#3 the strip isn't in the HTML: it's added from script");
+  // v8.2.0 (top-bar #2): the bar went into the HTML, so it's there from the first paint (hidden outside the app)
+  ok(/<div id="ios-top-strip" aria-hidden="true"><\/div>/.test(html) && /#ios-top-strip \{ display:none; \}/.test(html), "#3 v8.2.0: the bar is in the HTML from the start, hidden outside the installed app");
   const headEnd = html.indexOf("</head>");
   ok(!/vapp/.test(html.slice(0, headEnd).replace(/<style[\s\S]*?<\/style>/g, "")), "#3 nothing added to <head> outside the styles (rules §8)");
   ok(!d.documentElement.classList.contains("vapp") && !E(`vaultInstalled()`), "#3 Safari's browser (no standalone): not the app");
-  ok(!$("ios-top-strip"), "#3 …so no strip after start-up");
+  ok(!stripShown(d), "#3 …so no strip shown after start-up");
   E(`document.documentElement.classList.add("vboot"); vaultBootReveal();`);
   await sleep(400);
   w.dispatchEvent(new w.Event("pageshow")); d.dispatchEvent(new w.Event("visibilitychange"));
-  ok(!$("ios-top-strip"), "#3 …nor after a reveal, pageshow or coming back");
+  ok(!stripShown(d), "#3 …nor after a reveal, pageshow or coming back");
   w.innerWidth = 1024; E(`iosStripAdd()`); w.innerWidth = 390;
-  ok(!$("ios-top-strip"), "#3 …at any width");
+  ok(!stripShown(d), "#3 …at any width");
 
   // ══ #2 the keyboard ══════════════════════════════════════════════════
   const vv = w.visualViewport;
@@ -236,7 +238,7 @@ setTimeout(async () => {
   ok(m.window.document.documentElement.classList.contains("vapp") && !!m.window.document.getElementById("ios-top-strip"), "#3 display-mode: standalone also counts as the app");
   m.window.close();
   const b = load({ standalone: false, displayMode: false, width: 1024 }); await sleep(1200);
-  ok(!b.window.document.documentElement.classList.contains("vapp") && !b.window.document.getElementById("ios-top-strip"), "#3 standalone false and display-mode not standalone: no strip");
+  ok(!b.window.document.documentElement.classList.contains("vapp") && !stripShown(b.window.document), "#3 standalone false and display-mode not standalone: no strip shown");
   b.window.close();
 
   ok(!errors.filter(e => !/Not implemented|offline \(test\)/.test(e)).length, "no page errors: " + errors.join(" | "));

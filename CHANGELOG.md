@@ -10,6 +10,24 @@ Version numbers follow [Semantic Versioning](https://semver.org/) and were assig
 
 The first release is v1.0.0. A major bump resets minor and patch to 0, a minor bump resets patch to 0, and patch rolls over into the next minor after .99. Types marked \* are judgement calls, explained in [Notes](#notes) at the end.
 
+## v8.2.0 — 2026-12-06
+
+Minor\* · `73c0dd5`
+
+- Charts are drawn by Vault itself, so they're sharper, follow your colours and work the same everywhere
+- Eight kinds of chart: Over time, Compare, Split, Calendar, Flow, Spread, Goals and Accounts
+- Compare any two periods, like this month against the same days last year, and it says when they're different lengths
+- Customise has four parts (Chart, Dates, What's included, Lines and display), and the chart changes as you go
+- Dates work as in Transactions: any months, years or your own dates
+- Chips under the title show what's drawn: tap one to hide it for now, or ✕ to take it out
+- Tap a point to see its figures, then See these transactions to open them in Transactions
+- Three new built-in presets: This month vs last year, Where my money is and Year in days
+- An edited chart is called Custom with a gold dot until you save it as a preset; presets can be renamed
+- Pinch and drag on the chart are gone: it always shows the whole period you picked
+- Export from Charts puts the chart itself in the spreadsheet, for Numbers, Excel and Google Sheets, with every transaction as an option
+- iPhone app: the top bar is there from the first moment Vault opens
+- Tap the version in the Menu five times to open a log that helps track down display problems
+
 ## v8.1.5 — 2026-12-05
 
 Patch · `69551a5`
@@ -1079,5 +1097,6 @@ These classifications were judgement calls:
 - **v6.0.0, Major:** only affects data that was never opened by v5.0.0 or later, and choosing Replace (rather than Merge) when loading a file still loads it.
 - **v6.1.0, Minor:** the manual Drive Load and Save now buttons were removed, but automatic sync covers what they did.
 - **v6.6.0, Minor:** adds new import file types. It could be Patch if that's too small to count as a feature.
+- **v8.2.0, Minor:** pinch and drag on the chart were removed with the charts library. A strict "feature removed" reading would make it Major, but every period can still be picked in Dates, and the chart always shows it whole.
 
 If v3.0.0 and v6.0.0 were Minor instead, the current release would be v4.12.0 rather than v6.11.0.

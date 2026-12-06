@@ -73,7 +73,10 @@ setTimeout(() => {
   ok(/\.pbtn-danger \{ background: var\(--out\); color: var\(--fill-ink\);/.test(html), "danger buttons use dark ink");
   // Charts follow the look, and print maps the roles to paper colours
   // v7.2.0: the chart reads the roles (canvas can't take var()), and print draws it in the print palette
-  ok(/function chRoles\(\) \{[\s\S]*?getPropertyValue\("--" \+ k\)/.test(html) && /m\.mainColor = bal \? "hero"/.test(html), "charts use the roles");
+  // v8.2.0 (charts round 2): the charts are SVG, which takes var() as it is, so they draw with the
+  // roles themselves; the only typed colour is print's fallback for a role it doesn't map
+  const chJs = html.slice(html.indexOf("const ChartsV2 = (() => {"), html.indexOf("// ─── end charts"));
+  ok(chJs.length > 1000 && ["hero", "in", "out", "interest", "accent"].every(k => chJs.includes(`var(--${k})`)) && (chJs.match(/#[0-9a-fA-F]{6}\b/g) || []).every(c => c === "#555555"), "charts use the roles");
   ok(/const PRINT = \{[^}]*in: "#2a7a52"[^}]*\}/.test(html) && /const PRINT = \{[^}]*accent: "#8a7530"/.test(html), "printed charts map the roles to the print palette");
 
   const vf = d.getElementById("version-footer").textContent.trim();

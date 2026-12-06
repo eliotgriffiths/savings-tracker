@@ -1,8 +1,8 @@
 // v7.2.1 regression tests: sheets and trays stop at their ends (no bounce); the handle floats over
 // the rows (no strip behind it); the "changes since your last backup" reminder counts changes only,
-// stays quiet with a backup set up and resets on a backup; Charts: one gesture does one thing, the
-// edges hold, the crosshair goes on lift, the scale holds while dragging, the range button un-lights
-// after a pan, double tap snaps back; one Customise; Customise is a shorter tray in three tabs.
+// stays quiet with a backup set up and resets on a backup; Charts: one Customise; Customise is a
+// shorter tray. v8.2.0 (charts round 2) drew the charts as SVG without the library, so pan, pinch
+// and their gestures are gone, and the three tabs became four parts: those checks say so.
 // Run from the repo root: npm install jsdom && TZ=Australia/Brisbane node tests/v7_2_1.test.js
 const { JSDOM, VirtualConsole } = require("jsdom");
 const fs = require("fs"), path = require("path");
@@ -86,78 +86,43 @@ setTimeout(async () => {
     ok(d.documentElement.classList.contains("ch-page") && /html\.ch-page, html\.ch-page body \{ overscroll-behavior-y: none; \}/.test(css), "the page doesn't bounce on Charts");
     E(`switchTab("home")`); ok(!d.documentElement.classList.contains("ch-page"), "…only on Charts");
     E(`switchTab("charts")`);
-    ok(/\.ch-readout \{[^}]*min-height: 66px;/.test(css), "the figures above the chart keep room for a line of figures, so the chart doesn't shift");
+    // v8.2.0 (D7): the readout went from a minimum to one fixed height, so the chart never shifts
+    ok(/\.ch-readout \{[^}]*height: 92px;/.test(css), "the figures above the chart keep their room, so the chart doesn't shift");
 
-    // ── Customise: three tabs, a shorter tray, a light dim, the page doesn't move ──────────
+    // ── Customise: a shorter tray, a light dim, the page doesn't move ──────────────────────
+    // v8.2.0 (charts round 2): the three tabs became four parts, each a layer (checked in v8_2_0)
     const scrolls0 = E(`__scrolls`), y0 = E(`document.scrollingElement ? document.scrollingElement.scrollTop : 0`);
     E(`openChartCustomise()`); await sleep(30);
     ok(isOpen("chart-custom-popup") && txt("chc-title") === "Customise", "Customise opens");
-    ok(J(`[...document.querySelectorAll("#chc-tabs [data-chc-tab]")].map(t => t.textContent)`).join() === "Chart,Lines,Display", "three tabs, with how many lines are on: " + J(`[...document.querySelectorAll("#chc-tabs [data-chc-tab]")].map(t => t.textContent)`).join());
-    ok(J(`[...document.querySelectorAll(".chc-pane")].filter(p => !p.hidden).map(p => p.dataset.pane)`).join() === "chart", "the Chart tab shows first");
-    ok(J(`[...document.querySelectorAll('[data-pane="chart"] .chc-lab')].map(l => l.childNodes[0].textContent)`).join("|") === "Show|Accounts|Each point|Type", "Chart: Show, Accounts, Each point, Type");
-    ok(J(`[...document.querySelectorAll("#chc-types .chc-tile")].map(t => t.textContent)`).join() === "Area,Line,Steps,Candles" && d.querySelectorAll("#chc-types .chc-tile svg").length === 4, "chart types as drawn tiles");
-    ok(d.querySelectorAll(".chc-acc [data-chc-acct] i").length === 4, "accounts with their colour dots");
+    ok(!$("chc-tabs") && !d.querySelector(".chc-pane") && d.querySelectorAll("#chc-body .ch-frow").length === 4, "v8.2.0: no tabs; four parts, each opening its own layer");
     const panel = d.querySelector("#chart-custom-popup .vp-panel");
     ok(/^\d+px$/.test(panel.style.getPropertyValue("height")) && panel.style.getPropertyPriority("height") === "important", "the tray's height is set when it opens: " + panel.style.getPropertyValue("height"));
     const hpx = parseInt(panel.style.getPropertyValue("height"), 10);
     ok(hpx >= 844 * 0.5 - 1 && hpx <= 844 * 0.56 + 1, "between half and 56 % of the screen: " + hpx);
     ok(E(`__scrolls`) === scrolls0 && E(`document.scrollingElement ? document.scrollingElement.scrollTop : 0`) === y0, "opening it doesn't scroll the page");
     ok(/#chart-custom-popup\.vp \{ background: color-mix\(in srgb, var\(--bg0\) 18%, transparent\) !important; \}/.test(css), "a light dim, so the chart shows above it");
-    E(`document.querySelector('#chc-tabs [data-chc-tab="lines"]').click()`);
-    ok(J(`[...document.querySelectorAll(".chc-pane")].filter(p => !p.hidden).map(p => p.dataset.pane)`).join() === "lines", "Lines tab");
-    ok(d.querySelectorAll('[data-pane="lines"] .chc-lk').length >= 5, "each line shows how it's drawn");
-    E(`document.querySelector('#chc-body [data-ch-sw="ma"]').click()`);
-    ok(!$("chc-f-ma").classList.contains("folded") && J(`[...document.querySelectorAll("#chc-ma-n button")].map(b => b.textContent)`).join() === "3 months,6 months,12 months", "Average opens its lengths");
-    ok(J(`[...document.querySelectorAll('[data-chc-ma-kind]')].map(b => b.textContent)`).join() === "Every point the same,Recent ones count more", "…and how it weighs them");
-    ok(txt("ch-preset-name") === "Balance" && !$("ch-preset-dot").hidden && /Lines \(1\)/.test(txt("chc-tabs")), "the chart changes as you go, and the count follows");
-    E(`document.querySelector('#chc-tabs [data-chc-tab="display"]').click()`);
-    ok(J(`[...document.querySelectorAll('[data-pane="display"] .ch-row b')].map(b => b.textContent)`).join() === "Log scale,Start at zero,Gridlines", "Display: Log scale, Start at zero, Gridlines");
-    E(`document.querySelector('#chc-tabs [data-chc-tab="chart"]').click(); closeChartCustomise(); chUndo();`);
+    E(`document.querySelector('#chc-body [data-go="chart"]').click()`); await sleep(20);
+    ok(J(`[...document.querySelectorAll("#chc-body [data-st]")].map(b => b.textContent)`).join() === "Area,Line,Steps,Candles", "Balance's styles: Area, Line, Steps, Candles (v8.2.0: pills under Style, with the eight kinds above)");
+    E(`ChartsV2.innerBack("chart-custom-popup")`);
+    E(`document.querySelector('#chc-body [data-go="incl"]').click()`); await sleep(20);
+    ok(d.querySelectorAll("#chc-body [data-acc] i").length === 4, "accounts with their colour dots");
+    E(`ChartsV2.innerBack("chart-custom-popup")`);
+    E(`document.querySelector('#chc-body [data-go="lines"]').click()`); await sleep(20);
+    ok(d.querySelectorAll("#chc-body .ch-sw-row small").length >= 5, "each line says what it draws");
+    E(`document.querySelector('#chc-body [data-sw="avg"]').click()`);
+    ok(J(`ChartsV2.cfg.lines.avg`) === true && !d.querySelector("#chc-ma-n") && !d.querySelector("[data-chc-ma-kind]"), "v8.2.0: Average is one switch (three points); its lengths and weighting are gone");
+    ok(txt("ch-preset-name") === "Custom" && !$("ch-preset-dot").hidden, "the chart changes as you go (v8.2.0: named Custom, with the gold dot)");
+    ok(/Log scale/.test(txt("chc-body")) && /Grid/.test(txt("chc-body")) && /Zero line/.test(txt("chc-body")), "display settings sit with the lines: Log scale, Grid, Zero line");
+    E(`closeChartCustomise(); ChartsV2.pickPreset("b-balance");`);
 
-    // ── Charts: touch (a stand-in for the library: jsdom has no canvas) ────────────────────
-    ok(/fixLeftEdge: true, fixRightEdge: true, rightOffset: 0/.test(html), "both edges hold");
-    ok(/trackingMode: \{ exitMode: LW\.TrackingModeExitMode\.OnTouchEnd \}/.test(html), "the crosshair goes when the finger lifts");
-    E(`window.__opts = []; window.__auto = []; window.__ranges = [];
-       window.__fake = { applyOptions: o => __opts.push(JSON.stringify(o)), priceScale: () => ({ applyOptions: o => __auto.push(o.autoScale) }) };
-       window.__el = document.createElement("div"); document.body.appendChild(__el); chBindGestures(__el, __fake);
-       chSetRange = k => __ranges.push(k);`);
-    const el = E(`__el`);
-    ok(el.style.touchAction === "pan-y", "the browser may scroll the page up and down over the chart, never sideways");
-    // mostly sideways (a little down): the chart moves, the page holds, the scale holds
-    touch(el, "touchstart", [[100, 300]]);
-    const m1 = touch(el, "touchmove", [[104, 301]]);
-    ok(!m1.defaultPrevented, "under 6 px nothing's decided yet");
-    const m2 = touch(el, "touchmove", [[140, 312]]), m3 = touch(el, "touchmove", [[180, 322]]);
-    ok(m2.defaultPrevented && m3.defaultPrevented, "a mostly-sideways drag: the page holds still");
-    ok(J(`__auto`).join() === "false", "…and the scale holds while dragging");
-    touch(el, "touchend", [], [[180, 322]]);
-    ok(J(`__auto`).join() === "false,true", "…and refits once on release");
-    // mostly up: the page scrolls, the chart doesn't pan
-    touch(el, "touchstart", [[100, 300]]);
-    const u1 = touch(el, "touchmove", [[103, 270]]), u2 = touch(el, "touchmove", [[106, 220]]);
-    ok(!u1.defaultPrevented && !u2.defaultPrevented, "a mostly-up drag scrolls the page");
-    ok(J(`__opts`).some(o => /"horzTouchDrag":false/.test(o) && /"pinch":false/.test(o)), "…and the chart doesn't pan or pinch meanwhile");
-    touch(el, "touchend", [], [[106, 220]]);
-    ok(/"horzTouchDrag":true/.test(J(`__opts`).slice(-1)[0]), "…until the finger lifts");
-    // pinch: page held
-    touch(el, "touchstart", [[100, 300], [200, 300]]);
-    ok(touch(el, "touchmove", [[90, 300], [220, 300]]).defaultPrevented, "a pinch holds the page");
-    touch(el, "touchend", [], [[90, 300]]);
-    // double tap: back to the chosen range
-    E(`__ranges = []`);
-    touch(el, "touchstart", [[150, 300]]); touch(el, "touchend", [], [[150, 300]]);
-    touch(el, "touchstart", [[150, 300]]); touch(el, "touchend", [], [[150, 300]]);
-    ok(J(`__ranges`).length === 1 && J(`__ranges`)[0] === E(`chCfg.range`), "a double tap snaps back to the chosen range");
-    // the range button un-lights after a pan, and lights again once it snaps back
-    E(`window.__lr = { from: 10, to: 20 }; chChart = { timeScale: () => ({ getVisibleLogicalRange: () => __lr }) }; chArmRange();`);
-    await sleep(150);
-    E(`renderChartsChrome()`);
-    ok(d.querySelectorAll("#ch-ranges .on").length === 1, "lit while the view is where the range put it");
-    E(`__lr = { from: 7.2, to: 17.2 }; chOnViewMoved();`);
-    ok(d.querySelectorAll("#ch-ranges .on").length === 0, "panned away: no range button lit");
-    E(`__lr = { from: 10, to: 20 }; chOnViewMoved();`);
-    ok(d.querySelectorAll("#ch-ranges .on").length === 1, "back: lit again");
-    E(`chChart = null;`);
+    // ── Charts: touch ──────────────────────────────────────────────────────────────────────
+    // v8.2.0 (charts round 2): the chart is SVG drawn by Vault; pinch, pan and the library's
+    // gestures went with the library. A tap or a drag reads the point under the finger.
+    ok(/\.ch-chart svg \{[^}]*touch-action: pan-y;/.test(css), "the browser may scroll the page up and down over the chart, never sideways");
+    ok(E(`typeof chBindGestures`) === "undefined" && E(`typeof chOnViewMoved`) === "undefined" && !/fixLeftEdge|horzTouchDrag|TrackingModeExitMode/.test(html), "v8.2.0: no pan, pinch or double-tap snap-back: the chart always shows the whole range");
+    ok(d.querySelectorAll("#ch-row .ch-ranges .on").length === 1, "the chosen range is lit");
+    E(`ChartsV2.hit(0, 50, "move")`);
+    ok(/^January 2025/.test(txt("ch-readout")), "a drag reads the point under the finger: " + txt("ch-readout"));
 
     // ── version ────────────────────────────────────────────────────────────────────────────
     const vf = txt("version-footer");

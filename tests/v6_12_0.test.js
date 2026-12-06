@@ -112,13 +112,15 @@ setTimeout(async () => {
   E(`asSetQuery(""); asRender(); printSearchResults();`);
   ok(E(`window.__pdf.oneAccount`) === false, "Search across accounts keeps it");
   // v7.2.0: one chart; the account is chosen in Customise, interest stays apart, the axis is rounded
-  E(`switchTab("charts"); renderCharts(); openChartCustomise();`);
-  ok(E(`document.querySelectorAll("#chc-body [data-chc-acct]").length`) === 3, "Charts can be set to each account (Customise)");
-  ok(E(`chModelNow.buckets.every(b => "int" in b && "dep" in b)`), "Charts keep interest apart from deposits");
-  ok(/^\$/.test(E(`chAxisLabel(12345.67)`)) && !/\.\d\d/.test(E(`chAxisLabel(1234.56)`)), "Charts axes are rounded and in dollars: " + E(`chAxisLabel(12345.67)`) + " " + E(`chAxisLabel(1234.56)`));
-  E(`document.querySelector('#chc-body [data-chc-acct="ub"]').click()`);
-  ok(E(`chCfg.account`) === "ub", "Charts account filters");
-  E(`chCfg.account = "all"; closeChartCustomise();`);
+  // v8.2.0 (charts round 2): Customise › What's included picks the accounts; the chart is SVG
+  E(`switchTab("charts"); ChartsV2.pickPreset("b-balance"); openChartCustomise(); document.querySelector('#chc-body [data-go="incl"]').click();`);
+  ok(E(`document.querySelectorAll("#chc-body [data-acc]").length`) === E(`accounts.length`), "Charts can be set to each account (Customise)");
+  ok(E(`(() => { const D = ChartsV2.data(), h = ChartsV2.helpers(); return h.series(D.XF, h.bucketList(D.FIRST, D.TODAY, "month")).every(b => "int" in b && "dep" in b); })()`), "Charts keep interest apart from deposits");
+  const axis = JSON.parse(E(`JSON.stringify([...document.querySelectorAll("#ch-chart svg text")].map(t => t.textContent).filter(t => /^−?\\$/.test(t)))`));
+  ok(axis.length >= 2 && axis.every(t => !/\.\d\d/.test(t)), "Charts axes are rounded and in dollars: " + axis.join(" "));
+  E(`document.querySelector('#chc-body [data-acc="ub"]').click()`);
+  ok(E(`ChartsV2.cfg.accs.length === accounts.length - 1 && !ChartsV2.cfg.accs.includes("ub")`), "Charts account filters");
+  E(`closeChartCustomise(); ChartsV2.pickPreset("b-balance");`);
 
   // ── Home ────────────────────────────────────────────────────────────────
   E(`switchTab("home"); renderHome();`);
