@@ -1181,8 +1181,8 @@
   .as-recent-row .go small { margin-left:auto; padding-right:10px; color:var(--text-3); font-size:12px; }
   .as-recent-row .rm { background:none; border:none; color:var(--text-3); font-size:17px; padding:8px 10px; cursor:pointer; }
   /* Filters sheet — above the tab bar and the other sheets */
-  .as-scrim { position:fixed; inset:0; z-index:399; background:rgba(0,0,0,0.55); opacity:0; pointer-events:none; transition:opacity 0.22s ease; }
-  .as-scrim.open { opacity:1; pointer-events:auto; }
+  .as-scrim { position:fixed; inset:0; z-index:399; background:rgba(0,0,0,0.55); opacity:0; visibility:hidden; pointer-events:none; transition:opacity 0.22s ease, visibility 0s linear 0.22s; }
+  .as-scrim.open { opacity:1; visibility:visible; pointer-events:auto; transition:opacity 0.22s ease, visibility 0s; }   /* v8.2.4: hidden while closed, as #sheet-overlay */
   .as-sheet { position:fixed; left:0; right:0; bottom:0; z-index:400; max-width:560px; margin:0 auto; max-height:90vh; display:flex; flex-direction:column; background:var(--bg2); border:1px solid var(--border-hi); border-bottom:none; border-radius:18px 18px 0 0; transform:translateY(100%); transition:transform 0.28s cubic-bezier(.2,.8,.2,1); visibility:hidden; }
   .as-sheet.open { transform:translateY(0); visibility:visible; }
   .as-sheet.dragging { transition:none; }
@@ -1949,12 +1949,17 @@
 
     #mob-add-btn { flex: 1; }
 
+    /* v8.2.4: hidden (visibility), not only transparent, while closed. iOS picks the status bar's
+       colour from the element at the top centre of the screen, found by a hit test that ignores
+       pointer-events. A closed overlay at opacity 0 sat over the top bar (z-index 140 over 120), so
+       iOS found nothing it could use and blurred the status bar; once the Menu had opened, it kept
+       the overlay's dim. Visibility waits for the fade-out, so the close still fades. */
     #sheet-overlay {
       display: block; position: fixed; inset: 0;
       background: rgba(0,0,0,0.55); z-index: 140;
-      opacity: 0; pointer-events: none; transition: opacity 0.26s ease;
+      opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.26s ease, visibility 0s linear 0.26s;
     }
-    #sheet-overlay.open { opacity: 1; pointer-events: auto; }
+    #sheet-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.26s ease, visibility 0s; }
   }
 
   @media (max-height: 500px) {
@@ -26359,7 +26364,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.2.3</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.2.4</div>
         </div>
 
         <div class="pp-cards">
@@ -26471,7 +26476,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.2.3</div>
+  <div id="version-footer">v8.2.4</div>
 
 </body>
 </html>
