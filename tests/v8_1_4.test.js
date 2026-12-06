@@ -66,8 +66,8 @@ setTimeout(async () => {
   // the invisible one). tests/v8_1_5.test.js checks the new look.
   ok(/#ios-top-strip \{ display:none; \}/.test(html) && /html\.vapp #ios-top-strip \{ display:block; position:fixed; top:0; left:0; right:0;[^}]*z-index:120; pointer-events:none;/.test(html),
      "#3 the strip: fixed at the top, no taps, only under html.vapp");
-  // v8.2.0 (top-bar #2): the bar went into the HTML, so it's there from the first paint (hidden outside the app)
-  ok(/<div id="ios-top-strip" aria-hidden="true"><\/div>/.test(html) && /#ios-top-strip \{ display:none; \}/.test(html), "#3 v8.2.0: the bar is in the HTML from the start, hidden outside the installed app");
+  // v8.2.0 put the bar in the HTML; v8.2.2 took it out again (appended after the fade, tests/v8_2_2.test.js).
+  ok(!/<div id="ios-top-strip"/.test(html) && /#ios-top-strip \{ display:none; \}/.test(html), "#3 v8.2.2: the bar isn't in the HTML, and is hidden outside the installed app");
   const headEnd = html.indexOf("</head>");
   ok(!/vapp/.test(html.slice(0, headEnd).replace(/<style[\s\S]*?<\/style>/g, "")), "#3 nothing added to <head> outside the styles (rules §8)");
   ok(!d.documentElement.classList.contains("vapp") && !E(`vaultInstalled()`), "#3 Safari's browser (no standalone): not the app");

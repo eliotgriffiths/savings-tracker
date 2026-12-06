@@ -223,10 +223,9 @@ setTimeout(async () => {
 
     // ══ the installed app's top bar (queue-v8.2.0-top-bar.md #2) ══════════════
     const a = load(true), aw = a.window, ad = aw.document;
-    ok(/<body>\n<div id="ios-top-strip" aria-hidden="true"><\/div>/.test(html), "the bar is in the HTML from the start, first in the page");
-    const rule = (html.match(/html\.vapp #ios-top-strip \{[^}]*\}/) || [""])[0];
-    ok(/opacity:0; transition:opacity 0\.26s ease;/.test(rule) && /html\.vapp #ios-top-strip\.on \{ opacity:1; \}/.test(html), "…at opacity 0, and turned visible by an opacity change (as the Menu's overlay is)");
-    ok(!ad.getElementById("ios-top-strip").classList.contains("on"), "during the start-up fade it isn't shown");
+    // v8.2.2 replaced "in the HTML, faded in by opacity" (iOS still blurred over it) with a bar appended
+    // solid after the fade: tests/v8_2_2.test.js. What still holds: not shown during the fade.
+    ok(!ad.getElementById("ios-top-strip"), "during the start-up fade it isn't shown");
     await sleep(1400);
     const bar = ad.getElementById("ios-top-strip");
     ok(ad.documentElement.classList.contains("vapp") && bar.classList.contains("on") && aw.getComputedStyle(bar).display === "block", "installed app: shown once the fade has finished");
@@ -252,8 +251,8 @@ setTimeout(async () => {
     ok(/@media \(max-width: 640px\) \{\n    #debug-panel \{ top: env\(safe-area-inset-top, 0px\); bottom: auto;/.test(html), "on a phone it sits at the top, so it doesn't cover the tab bar");
     aw.close();
     const b = load(false); await sleep(1400);
-    const bb = b.window.document.getElementById("ios-top-strip");
-    ok(!b.window.document.documentElement.classList.contains("vapp") && !bb.classList.contains("on") && b.window.getComputedStyle(bb).display === "none", "Safari's browser: the bar is never shown");
+    const bb = b.window.document.getElementById("ios-top-strip");   // v8.2.2: not in the page at all outside the app
+    ok(!b.window.document.documentElement.classList.contains("vapp") && !bb && /#ios-top-strip \{ display:none; \}/.test(html), "Safari's browser: the bar is never shown");
     b.window.close();
   } catch (e) { fail++; console.log("FAIL: threw", e && e.stack); }
   ok(!errors.filter(e => !/Not implemented|offline \(test\)/.test(e)).length, "no page errors: " + errors.join(" | "));
