@@ -2177,5 +2177,32 @@
       "iPhone app: the status bar is solid in the app's colour from the moment Vault opens, not only after opening the Menu"
     ],
     "versioned_at_release": true
+  },
+  {
+    "tag": "v8.2.0",
+    "sha": "73c0dd5e3ff4c7051fb53a9e539a653b30482455",
+    "commits": [
+      "73c0dd5"
+    ],
+    "date": "2026-12-06",
+    "type": "Minor",
+    "judgement_call": true,
+    "previous_version": null,
+    "notes": [
+      "Charts are drawn by Vault itself, so they're sharper, follow your colours and work the same everywhere",
+      "Eight kinds of chart: Over time, Compare, Split, Calendar, Flow, Spread, Goals and Accounts",
+      "Compare any two periods, like this month against the same days last year, and it says when they're different lengths",
+      "Customise has four parts (Chart, Dates, What's included, Lines and display), and the chart changes as you go",
+      "Dates work as in Transactions: any months, years or your own dates",
+      "Chips under the title show what's drawn: tap one to hide it for now, or ✕ to take it out",
+      "Tap a point to see its figures, then See these transactions to open them in Transactions",
+      "Three new built-in presets: This month vs last year, Where my money is and Year in days",
+      "An edited chart is called Custom with a gold dot until you save it as a preset; presets can be renamed",
+      "Pinch and drag on the chart are gone: it always shows the whole period you picked",
+      "Export from Charts puts the chart itself in the spreadsheet, for Numbers, Excel and Google Sheets, with every transaction as an option",
+      "iPhone app: the top bar is there from the first moment Vault opens",
+      "Tap the version in the Menu five times to open a log that helps track down display problems"
+    ],
+    "versioned_at_release": true
   }
 ]
