@@ -23,6 +23,7 @@ const load = standalone => new JSDOM(html, {
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log("FAIL:", m); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+const stripShown = doc => doc.documentElement.classList.contains("vapp") && !!doc.getElementById("ios-top-strip")?.classList.contains("on");   // v8.2.0: in the HTML; shown by opacity in the app
 
 setTimeout(async () => {
   const rule = (html.match(/html\.vapp #ios-top-strip \{[^}]*\}/) || [""])[0];
@@ -52,7 +53,7 @@ setTimeout(async () => {
 
   // Safari's browser: nothing
   const b = load(false); await sleep(1200);
-  ok(!b.window.document.documentElement.classList.contains("vapp") && !b.window.document.getElementById("ios-top-strip"), "Safari's browser: no bar");
+  ok(!b.window.document.documentElement.classList.contains("vapp") && !stripShown(b.window.document), "Safari's browser: no bar shown");
   b.window.close();
 
   ok(!errors.filter(e => !/Not implemented|offline \(test\)/.test(e)).length, "no page errors: " + errors.join(" | "));
