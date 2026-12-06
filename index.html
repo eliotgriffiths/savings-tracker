@@ -11,7 +11,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vault">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<!-- v8.2.1: the installed app's page runs under the status bar, so #ios-top-strip can paint it (with "black"
+     the page started below it and iOS 26 drew that strip itself: blurred until the Menu had opened) -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Vault</title>
 <!-- Fonts and the spreadsheet library are embedded so Vault works offline and paints
      without waiting on Google Fonts or a CDN. DM Sans and DM Serif Display (Colophon
@@ -2142,7 +2144,10 @@
      app (html.vapp, a Home Screen icon opened as a web app): Safari's browser handles its own top
      edge. v8.2.0: the bar is in the HTML from the start and turns visible by an opacity change once
      the start-up fade is over, exactly as the Menu's overlay does when the Menu opens (v8.1.5's,
-     added by script, still left the edge blurred at launch: Eliot, 5 Dec 04:21). */
+     added by script, still left the edge blurred at launch: Eliot, 5 Dec 04:21). v8.2.1: none of these
+     could work: with the status bar style "black" the page started below the status bar, so the bar was
+     0 px high (v8.2.0's debug log, 6 Dec 20:28). With "black-translucent" the page runs under the status
+     bar, env(safe-area-inset-top) is its height, and this bar paints it. */
   #ios-top-strip { display:none; }
   html.vapp #ios-top-strip { display:block; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top, 0px); z-index:120; pointer-events:none;
     background:var(--bg1); opacity:0; transition:opacity 0.26s ease; }
@@ -23983,7 +23988,8 @@ function vaultEnvReport() {
     `html.vapp: ${r.classList.contains("vapp")} · start-up fade: ${fade}`,
     s && sc ? `top bar: in the page · shown ${s.classList.contains("on")} · height ${sc.height} · opacity ${sc.opacity} · colour ${sc.backgroundColor} · display ${sc.display} · z-index ${sc.zIndex}` : "top bar: not in the page",
     `status bar inset (the top bar's padding-top): ${hc ? hc.paddingTop : "no top bar"}`,
-    `screen ${window.innerWidth}×${window.innerHeight} · ${navigator.userAgent}`,
+    `status bar style: ${((document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]') || {}).content) || "not set"}`,
+    `page ${window.innerWidth}×${window.innerHeight} · screen ${screen.width}×${screen.height} · ${navigator.userAgent}`,
   ].join("\n");
 }
 function vaultEnvLog(label) { try { dbg(`── ${label} ──\n${vaultEnvReport()}`); } catch {} }
@@ -26712,7 +26718,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.2.0</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.2.1</div>
         </div>
 
         <div class="pp-cards">
@@ -26824,7 +26830,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.2.0</div>
+  <div id="version-footer">v8.2.1</div>
 
 </body>
 </html>
