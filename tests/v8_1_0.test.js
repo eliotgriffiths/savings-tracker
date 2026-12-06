@@ -293,7 +293,9 @@ setTimeout(async () => {
   // in the HTML from the start, shown by opacity after the fade (tests/v8_2_0.test.js).
   ok(/<div id="ios-top-strip" aria-hidden="true"><\/div>/.test(html) && !/iosStripSync/.test(html) && /html\.vapp #ios-top-strip \{ display:block; position:fixed; top:0;/.test(html) && /function iosStripAdd\(/.test(html),
      "#13 the strip is back in v8.1.4, in the installed app only (v8.2.0: in the HTML, shown by script after the fade)");
-  ok(!/apple-mobile-web-app-status-bar-style" content="black-translucent/.test(html) && /apple-mobile-web-app-status-bar-style" content="black"/.test(html), "#13 the status bar style is unchanged (black)");
+  // v8.2.1 changed it to black-translucent, so the page runs under the status bar and the bar can paint it
+  // (with "black" it was 0 px high: v8.2.0's debug log). Checked in tests/v8_2_1.test.js.
+  ok((html.match(/<meta name="apple-mobile-web-app-status-bar-style"/g) || []).length === 1 && /apple-mobile-web-app-status-bar-style" content="black-translucent"/.test(html), "#13 one status bar style (v8.2.1: black-translucent)");
 
   // ══ Version ═══════════════════════════════════════════════════════════
   const vv = E(`document.getElementById("version-footer").textContent.trim()`).replace("v", "").split(".").map(Number);
