@@ -289,9 +289,10 @@ setTimeout(async () => {
 
   // ══ #13 the invisible strip at the top ══════════════════════════════════
   // v8.1.3 took the strip out; v8.1.4 brings it back in the installed app only, added from script
-  // after the start-up fade and kept in the page (tests/v8_1_4.test.js).
-  ok(!/id="ios-top-strip"/.test(html) && !/iosStripSync/.test(html) && /html\.vapp #ios-top-strip \{ display:block; position:fixed; top:0;/.test(html) && /function iosStripAdd\(/.test(html),
-     "#13 the strip is back in v8.1.4, in the installed app only (added from script, never in the HTML)");
+  // after the start-up fade and kept in the page (tests/v8_1_4.test.js). v8.2.0 (top-bar #2) puts it
+  // in the HTML from the start, shown by opacity after the fade (tests/v8_2_0.test.js).
+  ok(/<div id="ios-top-strip" aria-hidden="true"><\/div>/.test(html) && !/iosStripSync/.test(html) && /html\.vapp #ios-top-strip \{ display:block; position:fixed; top:0;/.test(html) && /function iosStripAdd\(/.test(html),
+     "#13 the strip is back in v8.1.4, in the installed app only (v8.2.0: in the HTML, shown by script after the fade)");
   ok(!/apple-mobile-web-app-status-bar-style" content="black-translucent/.test(html) && /apple-mobile-web-app-status-bar-style" content="black"/.test(html), "#13 the status bar style is unchanged (black)");
 
   // ══ Version ═══════════════════════════════════════════════════════════
