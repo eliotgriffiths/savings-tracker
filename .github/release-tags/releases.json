@@ -2220,5 +2220,36 @@
       "The debug log also shows the status bar setting and the page's size, to help if the top still isn't right"
     ],
     "versioned_at_release": true
+  },
+  {
+    "tag": "v8.2.2",
+    "sha": "bc3ffeb8bf2967e12e83ff433d63dabd6801c2e1",
+    "commits": [
+      "bc3ffeb"
+    ],
+    "date": "2026-12-06",
+    "type": "Patch",
+    "judgement_call": false,
+    "previous_version": null,
+    "notes": [
+      "iPhone app: the top bar is added fresh once Vault has opened, and again each time you come back, the way it was when the status bar last went solid",
+      "The debug log also shows how many times the top bar was added"
+    ],
+    "versioned_at_release": true
+  },
+  {
+    "tag": "v8.2.3",
+    "sha": "9611d16151f48e45b244cab4558819635d34eaec",
+    "commits": [
+      "9611d16"
+    ],
+    "date": "2026-12-06",
+    "type": "Patch",
+    "judgement_call": false,
+    "previous_version": null,
+    "notes": [
+      "Google Drive sign-in now goes through signin.vaultsavings.app, Vault's own address. Nothing changes for you"
+    ],
+    "versioned_at_release": true
   }
 ]

@@ -2147,11 +2147,14 @@
      added by script, still left the edge blurred at launch: Eliot, 5 Dec 04:21). v8.2.1: none of these
      could work: with the status bar style "black" the page started below the status bar, so the bar was
      0 px high (v8.2.0's debug log, 6 Dec 20:28). With "black-translucent" the page runs under the status
-     bar, env(safe-area-inset-top) is its height, and this bar paints it. */
+     bar, env(safe-area-inset-top) is its height, and this bar paints it. v8.2.2: v8.2.1's bar was painted
+     and iOS still blurred over it (Eliot, 6 Dec 21:28). The one bar that ever filled the status bar was
+     v8.1.2's, appended to the page after the fade at full opacity: iOS takes the colour of an element that
+     appears, not of one that turns visible. So the bar is no longer in the HTML or faded in by opacity:
+     iosStripAdd() appends it, solid, once the fade is over and again each time Vault comes back. */
   #ios-top-strip { display:none; }
   html.vapp #ios-top-strip { display:block; position:fixed; top:0; left:0; right:0; height:env(safe-area-inset-top, 0px); z-index:120; pointer-events:none;
-    background:var(--bg1); opacity:0; transition:opacity 0.26s ease; }
-  html.vapp #ios-top-strip.on { opacity:1; }
+    background:var(--bg1); }
 
   /* ── Settings (v6.16.1): a panel; it sits under the popups it opens ── */
   #settings-popup { position: fixed; inset: 0; z-index: 180; }
@@ -3782,7 +3785,6 @@
 </style>
 </head>
 <body>
-<div id="ios-top-strip" aria-hidden="true"></div>
 
 <!-- Setup modal. Ships hidden, like every other modal: the class is only removed by
      openSetup(). Without it the modal is painted from parse time until the main
@@ -11217,7 +11219,9 @@ function connectCloudService(service) {
 
 const GD_CLIENT_ID     = "923866716926-itggirqssdf84o6ijtqcud2u9ss833vl.apps.googleusercontent.com";
 const GD_REDIRECT_URI  = "https://vaultsavings.app";
-const GD_WORKER_URL    = "https://winter-sunset-b6d8.eliotgriffiths01.workers.dev";
+// v8.2.3: the sign-in relay is reached on Vault's own domain (a Cloudflare custom domain on the same
+// Worker), not the Worker's own Cloudflare address, so the Worker can be renamed without breaking sign-in.
+const GD_WORKER_URL    = "https://signin.vaultsavings.app";
 const GD_SCOPE         = "https://www.googleapis.com/auth/drive.file";
 const GD_KEY          = "vault_gd_v1"; // localStorage key for tokens + file id
 
@@ -18504,23 +18508,26 @@ function vaultInstalled() {
   } catch { return false; }
 }
 document.documentElement.classList.toggle("vapp", vaultInstalled());
-// v8.2.0: the bar is in the HTML from the start (as #sheet-overlay is) and only turns visible here,
-// by an opacity change, once the start-up fade is over: the way the Menu's overlay appears, which is
-// the one thing Safari has filled the status bar from (queue-v8.2.0-top-bar.md).
-function iosStripAdd() {
+// v8.2.2: the bar is appended to <body>, solid and at full opacity, once the start-up fade is over,
+// as v8.1.2's strip was: the only bar that ever filled the status bar. iOS seems to take the colour of
+// an element that appears at the top, not of one already in the page that turns visible (v8.2.0 and
+// v8.2.1 had it in the HTML and faded it in, and the edge stayed blurred). Coming back to Vault
+// (pageshow, visibilitychange) appends a fresh one in place of the old, so it appears again then too.
+// The new one goes in before the old one comes out, so there's never a moment without it.
+function iosStripAdd(fresh) {
   const root = document.documentElement;
   if (!root.classList.contains("vapp") || !document.body) return;
   if (root.classList.contains("vboot") || root.classList.contains("vboot-in")) return;   // still fading in
-  let bar = document.getElementById("ios-top-strip");
-  if (!bar) {                                  // put back if anything took it out
-    bar = document.createElement("div");
-    bar.id = "ios-top-strip"; bar.setAttribute("aria-hidden", "true");
-    document.body.insertBefore(bar, document.body.firstChild);
-  }
-  if (!bar.classList.contains("on")) { void bar.offsetWidth; bar.classList.add("on"); }
+  const old = document.getElementById("ios-top-strip");
+  if (old && !fresh) return;
+  const bar = document.createElement("div");
+  bar.id = "ios-top-strip"; bar.className = "on"; bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  if (old) old.remove();
+  bar.dataset.n = String((old && +old.dataset.n || 0) + 1);
 }
-window.addEventListener("pageshow", () => iosStripAdd());
-document.addEventListener("visibilitychange", () => { if (!document.hidden) iosStripAdd(); });
+window.addEventListener("pageshow", () => iosStripAdd(true));
+document.addEventListener("visibilitychange", () => { if (!document.hidden) iosStripAdd(true); });
 
 // ─── The keyboard over trays (v8.1.4 #2) ────────────────────────────────────────────────────
 // iPhone's keyboard covers the bottom of the screen but moves nothing that's fixed there: a tray
@@ -23986,7 +23993,7 @@ function vaultEnvReport() {
     `navigator.standalone: ${String(navigator.standalone)}`,
     `display-mode: ${dm}`,
     `html.vapp: ${r.classList.contains("vapp")} · start-up fade: ${fade}`,
-    s && sc ? `top bar: in the page · shown ${s.classList.contains("on")} · height ${sc.height} · opacity ${sc.opacity} · colour ${sc.backgroundColor} · display ${sc.display} · z-index ${sc.zIndex}` : "top bar: not in the page",
+    s && sc ? `top bar: in the page · shown ${s.classList.contains("on")} · height ${sc.height} · opacity ${sc.opacity} · colour ${sc.backgroundColor} · display ${sc.display} · z-index ${sc.zIndex} · added ${s.dataset.n || 0}× · last in the page ${s.nextElementSibling ? "no" : "yes"}` : "top bar: not in the page",
     `status bar inset (the top bar's padding-top): ${hc ? hc.paddingTop : "no top bar"}`,
     `status bar style: ${((document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]') || {}).content) || "not set"}`,
     `page ${window.innerWidth}×${window.innerHeight} · screen ${screen.width}×${screen.height} · ${navigator.userAgent}`,
@@ -26718,7 +26725,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.2.1</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.2.3</div>
         </div>
 
         <div class="pp-cards">
@@ -26830,7 +26837,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.2.1</div>
+  <div id="version-footer">v8.2.3</div>
 
 </body>
 </html>

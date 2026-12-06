@@ -10,6 +10,19 @@ Version numbers follow [Semantic Versioning](https://semver.org/) and were assig
 
 The first release is v1.0.0. A major bump resets minor and patch to 0, a minor bump resets patch to 0, and patch rolls over into the next minor after .99. Types marked \* are judgement calls, explained in [Notes](#notes) at the end.
 
+## v8.2.3 — 2026-12-06
+
+Patch · `9611d16`
+
+- Google Drive sign-in now goes through signin.vaultsavings.app, Vault's own address. Nothing changes for you
+
+## v8.2.2 — 2026-12-06
+
+Patch · `bc3ffeb`
+
+- iPhone app: the top bar is added fresh once Vault has opened, and again each time you come back, the way it was when the status bar last went solid
+- The debug log also shows how many times the top bar was added
+
 ## v8.2.1 — 2026-12-06
 
 Patch · `7b165b8`
