@@ -296,7 +296,8 @@ setTimeout(async () => {
      "#13 the strip is back in v8.1.4, in the installed app only (v8.2.0: in the HTML, shown by script after the fade)");
   // v8.2.1 changed it to black-translucent, so the page runs under the status bar and the bar can paint it
   // (with "black" it was 0 px high: v8.2.0's debug log). Checked in tests/v8_2_1.test.js.
-  ok((html.match(/<meta name="apple-mobile-web-app-status-bar-style"/g) || []).length === 1 && /apple-mobile-web-app-status-bar-style" content="black-translucent"/.test(html), "#13 one status bar style (v8.2.1: black-translucent)");
+  // v8.2.5 took the tag out: with black-translucent iOS blurred the status bar whatever the page did (tests/v8_2_5.test.js)
+  ok(!/<meta name="apple-mobile-web-app-status-bar-style"/.test(html), "#13 no status bar style tag (v8.2.5)");
 
   // ══ Version ═══════════════════════════════════════════════════════════
   const vv = E(`document.getElementById("version-footer").textContent.trim()`).replace("v", "").split(".").map(Number);
