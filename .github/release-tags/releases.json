@@ -2267,5 +2267,20 @@
       "The Menu's and Filters' dimmed backgrounds are fully hidden once closed, so they no longer cover the top bar"
     ],
     "versioned_at_release": true
+  },
+  {
+    "tag": "v8.2.5",
+    "sha": "6ea87e17254e0bf42baf9d6eb2aadbae27360178",
+    "commits": [
+      "6ea87e1"
+    ],
+    "date": "2026-12-06",
+    "type": "Patch",
+    "judgement_call": false,
+    "previous_version": null,
+    "notes": [
+      "iPhone app: the status bar takes Vault's colour instead of a blur. Add Vault to the Home Screen again to pick this up"
+    ],
+    "versioned_at_release": true
   }
 ]

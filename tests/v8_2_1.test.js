@@ -30,11 +30,12 @@ setTimeout(async () => {
   try {
     // ── the page goes under the status bar ──────────────────────────────────────────────
     const metas = html.match(/<meta name="apple-mobile-web-app-status-bar-style"[^>]*>/g) || [];
-    ok(metas.length === 1 && /content="black-translucent"/.test(metas[0]), "one status bar style, black-translucent: " + metas.join(" "));
+    // v8.2.5: the tag is gone (black-translucent kept iOS's blur whatever the page did): tests/v8_2_5.test.js
+    ok(metas.length === 0, "no status bar style tag (v8.2.5): " + metas.join(" "));
     ok(/<meta name="viewport" content="[^"]*viewport-fit=cover/.test(html), "viewport-fit=cover, so the insets are real");
     // ── and everything at the top clears it ─────────────────────────────────────────────
     const rule = (css.match(/html\.vapp #ios-top-strip \{[^}]*\}/) || [""])[0];
-    ok(/top:0;/.test(rule) && /height:env\(safe-area-inset-top, 0px\)/.test(rule) && /background:var\(--bg1\)/.test(rule), "the bar is as high as the status bar, solid in the top bar's colour");
+    ok(/top:0;/.test(rule) && /height:max\(12px, env\(safe-area-inset-top, 0px\)\)/.test(rule) && /background:var\(--bg1\)/.test(rule), "the bar is as high as the status bar (v8.2.5: and at least 12 px), solid in the top bar's colour");
     ok(/#header \{ padding: env\(safe-area-inset-top, 0px\) 16px 0; height: calc\(52px \+ env\(safe-area-inset-top, 0px\)\); \}/.test(css), "the top bar starts under the status bar");
     ok(/top: max\(18px, calc\(env\(safe-area-inset-top\) \+ 8px\)\);/.test(css), "toasts start under it");
     ok(/#debug-panel \{ top: env\(safe-area-inset-top, 0px\);/.test(css), "the debug log starts under it");
@@ -44,7 +45,7 @@ setTimeout(async () => {
     ok(d.documentElement.classList.contains("vapp"), "installed: html.vapp");
     ok(d.getElementById("ios-top-strip").classList.contains("on"), "the bar is shown after the start-up fade");
     const log = d.getElementById("debug-log").textContent;
-    ok(/── Start-up ──/.test(log) && /status bar style: black-translucent/.test(log), "the start-up log says the status bar style");
+    ok(/── Start-up ──/.test(log) && /status bar style: not set/.test(log), "the start-up log says the status bar style (v8.2.5: none)");
     ok(/page \d+×\d+ · screen \d+×\d+/.test(log), "and the page's size beside the screen's, so a page that stops below the status bar shows");
     a.window.close();
     // ── Safari's browser: unchanged ─────────────────────────────────────────────────────
