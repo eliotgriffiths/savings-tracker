@@ -71,7 +71,8 @@ setTimeout(async () => {
 
   // ── Trays slide and lock the page ─────────────────────────────────────────
   ok(/#menu-sheet, #add-sheet \{\s*display: block;[^}]*transform: translateY\(100%\); visibility: hidden;/.test(css), "trays slide instead of appearing");
-  ok(/#sheet-overlay \{[^}]*opacity: 0; pointer-events: none; transition: opacity/.test(css), "the tray backdrop fades");
+  // v8.2.4 hides the closed overlay (visibility) as well, once its fade is over (tests/v8_2_4.test.js)
+  ok(/#sheet-overlay \{[^}]*opacity: 0;[^}]*pointer-events: none; transition: opacity/.test(css), "the tray backdrop fades");
   E(`openMenuSheet()`); await sleep(20);
   ok(d.documentElement.classList.contains("vp-lock"), "an open tray locks the page with a class on <html>");
   E(`closeSheets()`); await sleep(20);
