@@ -10,6 +10,12 @@ Version numbers follow [Semantic Versioning](https://semver.org/) and were assig
 
 The first release is v1.0.0. A major bump resets minor and patch to 0, a minor bump resets patch to 0, and patch rolls over into the next minor after .99. Types marked \* are judgement calls, explained in [Notes](#notes) at the end.
 
+## v8.2.5 — 2026-12-06
+
+Patch · `6ea87e1`
+
+- iPhone app: the status bar takes Vault's colour instead of a blur. Add Vault to the Home Screen again to pick this up
+
 ## v8.2.4 — 2026-12-06
 
 Patch · `5d98b87`
