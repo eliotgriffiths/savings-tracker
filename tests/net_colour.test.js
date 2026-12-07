@@ -44,7 +44,9 @@ setTimeout(() => {
   for (const [name, dep, wit, want, word] of cases) {
     load(dep, wit);
     const hdr = d.getElementById("grand-net");
-    ok(color(hdr) === want, `${name}: header Net ${color(hdr)}`);
+    // v8.2.6 (#5): the header's figure is the Balance: white, red only below zero
+    const hdrWant = want === RED ? RED : roleColor("--text-1");
+    ok(color(hdr) === hdrWant, `${name}: header Balance ${color(hdr)}`);
     // v8.1.0 (#23): Transactions' Net card is gone; its Total row (below) carries the net
     ok(!d.getElementById("as-net"), `${name}: no Net card on Transactions`);
     const ft = d.getElementById("as-foot-total");

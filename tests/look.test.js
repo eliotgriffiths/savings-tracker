@@ -42,7 +42,8 @@ let app = html.replace(/:root \{[\s\S]*?\n  \}/, "")
   .replace(/<!-- Lightweight Charts[\s\S]*?<\/script>/, "");   // v7.2.0: the charts library
 const cut = (start) => { const a = app.indexOf(start); const b = app.indexOf("\n}\n", a); app = app.slice(0, a) + app.slice(b); };
 cut("function openPdfWindow("); cut("function printCharts(");
-app = app.replace(/const ACCOUNT_COLORS[^\n]*/, "").replace(/const VH_CX_PALETTE[^\]]*\]/, "").replace(/const colors = \[[^\]]*\]/, "")
+app = app.replace(/const ACCOUNT_COLORS[^\n]*/, "").replace(/const ACC_OLD_BRASS[^\n]*/, "")   // v8.2.6 (#18): the old brass, kept only to move accounts off it
+  .replace(/const VH_CX_PALETTE[^\]]*\]/, "").replace(/const colors = \[[^\]]*\]/, "")
   .replace(/\{ id: "acc_[^}]*\}/g, "");
 const OLD = ["#c9a84c", "#8a6f2e", "#3d9e6e", "#5ec497", "#cf5f57", "#c0504a", "#e07a75", "#c0392b", "#5ba6d3", "#4a95c2", "#c8923a", "#0f0f11", "#2c6b4a"];
 OLD.forEach(h => { const n = app.toLowerCase().split(h).length - 1; ok(n === 0, `old palette colour ${h} is gone (${n} left)`); });

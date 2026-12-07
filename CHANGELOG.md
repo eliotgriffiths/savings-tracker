@@ -10,6 +10,21 @@ Version numbers follow [Semantic Versioning](https://semver.org/) and were assig
 
 The first release is v1.0.0. A major bump resets minor and patch to 0, a minor bump resets patch to 0, and patch rolls over into the next minor after .99. Types marked \* are judgement calls, explained in [Notes](#notes) at the end.
 
+## v8.2.6 — 2026-12-07
+
+Patch · `50d109c`
+
+- The header shows the Vault logo before the name, and your balance (in white, red below zero) on every screen but Home
+- Home is calmer: gold only for the big balance, interest figures in blue, flatter sections, sentence-case labels and a drawn collapse arrow
+- This Month says "Nothing yet" until your first transaction of the month, instead of comparing an empty month
+- Transactions opens newest first until you pick another order
+- Transactions rows are calmer: grey account pills with their colour dot and outlined type pills, still tappable to filter. On a phone each row is two lines
+- Currency codes show only for amounts not in your own currency
+- Chart axes say "Dec", with the year where it changes
+- Accounts using the brass colour move to teal, so they no longer look like the gold accent
+- Printed transactions use the same calmer look
+- Smaller tidy-ups to the Menu, Add, Upcoming, Currency Exposure, Drawdown and chart legends
+
 ## v8.2.5 — 2026-12-06
 
 Patch · `6ea87e1`
