@@ -1,6 +1,7 @@
 # Creates a tag (and optionally a GitHub Release) for every version in
 # CHANGELOG.md, using .github/release-tags/releases.json. Run it by hand from
-# the Actions tab. Re-running it is safe: existing tags and releases are kept.
+# the Actions tab. Re-running it is safe: existing tags and releases are kept,
+# unless "Move tags" is ticked, which re-points tags left on old commits.
 name: Create release tags
 
 on:
@@ -10,6 +11,10 @@ on:
         description: "Also create a GitHub Release for each version"
         type: boolean
         default: true
+      move_existing:
+        description: "Move tags that point at old commits (only after a history rewrite)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,4 +34,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CREATE_RELEASES: ${{ inputs.create_releases }}
+          MOVE_EXISTING: ${{ inputs.move_existing }}
         run: python3 .github/release-tags/create_release_tags.py
