@@ -6328,381 +6328,93 @@ body[data-tab="home"] #header .sub { display: none; }
 <script>
 // ─── seed data ────────────────────────────────────────────────────────────────
 // SEED: empty starting state for new users in production.
-// PREVIEW_SEED: real transaction data shown only in the Claude preview sandbox.
+// PREVIEW_SEED: made-up transactions shown only in the Claude preview sandbox (v8.2.7).
 // SANDBOX_SEED_VERSION: bump this whenever PREVIEW_SEED data changes, so the
 // sandbox re-seeds from PREVIEW_SEED instead of stale localStorage data.
-const SANDBOX_SEED_VERSION = "8";
+const SANDBOX_SEED_VERSION = "9";
 const SANDBOX_SEED_KEY     = "vault_sandbox_seed_v";
 const SEED = {};
 
-// Preview-only data — loaded instead of SEED when running inside a sandboxed iframe
-const PREVIEW_SEED = {
-  "24-25": {
-    saved: [
-      ["2024-09-30",100,null,null,null,null,"acc_general"],
-      ["2024-10-01",128.66,null,null,null,null,"acc_general"],
-      ["2024-10-09",125.81,null,null,null,null,"acc_general"],
-      ["2024-10-09",248.65,null,null,null,null,"acc_general"],
-      ["2024-10-23",267.53,null,null,null,null,"acc_general"],
-      ["2024-10-30",200,null,null,null,null,"acc_general"],
-      ["2024-10-31",130,null,null,null,null,"acc_general"],
-      ["2024-11-06",167.36,null,null,null,null,"acc_general"],
-      ["2024-11-06",80,null,null,null,null,"acc_general"],
-      ["2024-11-08",30,null,null,null,null,"acc_general"],
-      ["2024-11-18",221,null,null,null,null,"acc_general"],
-      ["2024-11-21",200,null,null,null,null,"acc_general"],
-      ["2024-11-21",90,null,null,null,null,"acc_general"],
-      ["2024-11-22",77.54,null,null,null,null,"acc_general"],
-      ["2024-11-23",58.06,null,null,null,null,"acc_general"],
-      ["2024-12-05",200,null,null,null,null,"acc_general"],
-      ["2024-12-16",30,null,null,null,null,"acc_general"],
-      ["2024-12-19",200,null,null,null,null,"acc_general"],
-      ["2024-12-27",200,null,null,null,null,"acc_general"],
-      ["2025-01-02",200,null,null,null,null,"acc_general"],
-      ["2025-01-16",200,null,null,null,null,"acc_general"],
-      ["2025-01-20",200,null,null,null,null,"acc_general"],
-      ["2025-01-30",200,null,null,null,null,"acc_general"],
-      ["2025-02-06",200,null,null,null,null,"acc_general"],
-      ["2025-02-13",200,null,null,null,null,"acc_general"],
-      ["2025-02-27",200,null,null,null,null,"acc_general"],
-      ["2025-03-13",200,null,null,null,null,"acc_general"],
-      ["2025-03-27",200,null,null,null,null,"acc_general"],
-      ["2025-04-11",200,null,null,null,null,"acc_general"],
-      ["2025-04-24",200,null,null,null,null,"acc_general"],
-      ["2025-05-08",200,null,null,null,null,"acc_general"],
-      ["2025-05-22",200,null,null,null,null,"acc_general"],
-      ["2025-06-05",200,null,null,null,null,"acc_general"],
-      ["2025-06-19",200,null,null,null,null,"acc_general"],
-      ["2024-10-09",120.74,null,null,null,null,"acc_holiday"],
-      ["2024-10-23",600,null,null,null,null,"acc_holiday"],
-      ["2024-11-06",1007.23,null,null,null,null,"acc_holiday"],
-      ["2024-11-21",431.89,null,null,null,null,"acc_holiday"],
-      ["2024-12-04",113.89,null,null,null,null,"acc_holiday"],
-      ["2024-12-19",130.18,null,null,null,null,"acc_holiday"],
-      ["2024-12-25",550,null,null,null,null,"acc_holiday"],
-      ["2024-12-31",633.29,null,null,null,null,"acc_holiday"],
-      ["2024-12-31",111.20,null,null,null,null,"acc_holiday"],
-      ["2024-12-31",188.80,null,null,null,null,"acc_holiday"],
-      ["2025-01-09",208.22,null,null,null,null,"acc_holiday"],
-      ["2025-01-16",257.48,null,null,null,null,"acc_holiday"],
-      ["2025-01-16",1062.90,null,null,null,null,"acc_holiday"],
-      ["2025-01-31",1020,null,null,null,null,"acc_holiday"],
-      ["2025-02-28",428.20,null,null,null,null,"acc_holiday"],
-      ["2025-03-06",848.77,null,null,null,null,"acc_holiday"],
-      ["2025-03-26",999.96,null,null,null,null,"acc_holiday"],
-      ["2025-04-11",142.79,null,null,null,null,"acc_holiday"],
-      ["2025-05-21",263.88,null,null,null,null,"acc_holiday"],
-      ["2025-06-04",363.64,null,null,null,null,"acc_holiday"],
-      ["2025-06-11",802.04,null,null,null,null,"acc_holiday"],
-      ["2025-06-11",817.35,null,null,null,null,"acc_holiday"],
-      ["2025-06-18",380.95,null,null,null,null,"acc_holiday"],
-      ["2024-09-30",25.23,null,null,null,null,"acc_emergency"],
-      ["2024-10-07",6.53,null,null,null,null,"acc_emergency"],
-      ["2024-10-31",26.15,null,null,null,null,"acc_emergency"],
-      ["2024-10-31",4.68,null,null,null,null,"acc_emergency"],
-      ["2024-11-20",33.17,null,null,null,null,"acc_emergency"],
-      ["2024-11-20",5.04,null,null,null,null,"acc_emergency"],
-      ["2024-11-29",22.76,null,null,null,null,"acc_emergency"],
-      ["2024-11-30",1.78,null,null,null,null,"acc_emergency"],
-      ["2024-12-08",3.01,null,null,null,null,"acc_emergency"],
-      ["2024-12-27",0.10,null,null,null,null,"acc_emergency"],
-      ["2024-12-30",36.74,null,null,null,null,"acc_emergency"],
-      ["2024-12-31",2.07,null,null,null,null,"acc_emergency"],
-      ["2025-01-16",26.68,null,null,null,null,"acc_emergency"],
-      ["2025-01-31",1.26,null,null,null,null,"acc_emergency"],
-      ["2025-01-30",90.66,null,null,null,null,"acc_emergency"],
-      ["2025-02-27",124.11,null,null,null,null,"acc_emergency"],
-      ["2025-02-28",0.01,null,null,null,null,"acc_emergency"],
-      ["2025-03-12",110.20,null,null,null,null,"acc_emergency"],
-      ["2025-03-30",131.06,null,null,null,null,"acc_emergency"],
-      ["2025-03-31",1.59,null,null,null,null,"acc_emergency"],
-      ["2025-04-30",115.31,null,null,null,null,"acc_emergency"],
-      ["2025-04-30",0.99,null,null,null,null,"acc_emergency"],
-      ["2025-05-21",130,null,null,null,null,"acc_emergency"],
-      ["2025-05-26",173.25,null,null,null,null,"acc_emergency"],
-      ["2025-05-31",0.08,null,null,null,null,"acc_emergency"],
-      ["2025-05-31",112.69,null,null,null,null,"acc_emergency"],
-      ["2025-06-04",130,null,null,null,null,"acc_emergency"],
-      ["2025-06-05",96.45,null,null,null,null,"acc_emergency"],
-      ["2025-06-12",100,null,null,null,null,"acc_emergency"],
-      ["2025-06-18",130,null,null,null,null,"acc_emergency"],
-      ["2025-06-30",1.61,null,null,null,null,"acc_emergency"],
-      ["2025-06-30",103.59,null,null,null,null,"acc_emergency"],
-      ["2024-10-31",8.14,"sx-int-001",1730332800,"interest",null,"acc_general"],
-      ["2024-11-30",9.37,"sx-int-002",1732982400,"interest",null,"acc_general"],
-      ["2024-12-31",11.82,"sx-int-003",1735603200,"interest",null,"acc_general"],
-      ["2025-01-31",14.26,"sx-int-004",1738281600,"interest",null,"acc_general"],
-      ["2025-02-28",13.09,"sx-int-005",1740700800,"interest",null,"acc_general"],
-      ["2025-03-31",15.44,"sx-int-006",1743379200,"interest",null,"acc_general"],
-      ["2025-04-30",14.91,"sx-int-007",1746057600,"interest",null,"acc_general"],
-      ["2025-05-31",16.03,"sx-int-008",1748649600,"interest",null,"acc_general"],
-      ["2025-06-30",17.28,"sx-int-009",1751241600,"interest",null,"acc_general"],
-    ],
-    removed: [
-      ["2024-10-06",139.28,null,null,null,null,"acc_general"],
-      ["2024-10-06",40,null,null,null,null,"acc_general"],
-      ["2024-10-07",15,null,null,null,null,"acc_general"],
-      ["2024-10-07",139,null,null,null,null,"acc_general"],
-      ["2024-10-11",200,null,null,null,null,"acc_general"],
-      ["2024-10-18",20,null,null,null,null,"acc_general"],
-      ["2024-10-21",20,null,null,null,null,"acc_general"],
-      ["2024-10-22",100,null,null,null,null,"acc_general"],
-      ["2024-11-03",129.82,null,null,null,null,"acc_general"],
-      ["2024-11-16",100,null,null,null,null,"acc_general"],
-      ["2024-11-21",165,null,null,null,null,"acc_general"],
-      ["2024-12-15",67,null,null,null,null,"acc_general"],
-      ["2024-12-16",15,null,null,null,null,"acc_general"],
-      ["2024-12-28",100,null,null,null,null,"acc_general"],
-      ["2024-12-28",50,null,null,null,null,"acc_general"],
-      ["2024-12-29",100,null,null,null,null,"acc_general"],
-      ["2024-12-30",300,null,null,null,null,"acc_general"],
-      ["2025-01-03",260,null,null,null,null,"acc_general"],
-      ["2025-01-05",150,null,null,null,null,"acc_general"],
-      ["2025-01-06",150,null,null,null,null,"acc_general"],
-      ["2025-01-08",50,null,null,null,null,"acc_general"],
-      ["2025-01-21",150,null,null,null,null,"acc_general"],
-      ["2025-01-24",200,null,null,null,null,"acc_general"],
-      ["2025-01-28",80,null,null,null,null,"acc_general"],
-      ["2025-01-28",40,null,null,null,null,"acc_general"],
-      ["2025-01-28",50,null,null,null,null,"acc_general"],
-      ["2025-01-28",50,null,null,null,null,"acc_general"],
-      ["2025-01-27",100,null,null,null,null,"acc_general"],
-      ["2025-02-25",20,null,null,null,null,"acc_general"],
-      ["2025-02-25",50,null,null,null,null,"acc_general"],
-      ["2025-02-25",4.03,null,null,null,null,"acc_general"],
-      ["2025-03-11",20,null,null,null,null,"acc_general"],
-      ["2025-03-23",200,null,null,null,null,"acc_general"],
-      ["2025-03-23",200,null,null,null,null,"acc_general"],
-      ["2025-04-05",100,null,null,null,null,"acc_general"],
-      ["2025-04-05",100,null,null,null,null,"acc_general"],
-      ["2025-04-08",100,null,null,null,null,"acc_general"],
-      ["2025-04-08",100,null,null,null,null,"acc_general"],
-      ["2025-05-06",100,null,null,null,null,"acc_general"],
-      ["2025-05-17",100,null,null,null,null,"acc_general"],
-      ["2025-05-21",100,null,null,null,null,"acc_general"],
-      ["2025-05-31",150,null,null,null,null,"acc_general"],
-      ["2025-06-01",20,null,null,null,null,"acc_general"],
-      ["2025-06-10",200,null,null,null,null,"acc_general"],
-      ["2025-06-10",100,null,null,null,null,"acc_general"],
-      ["2024-10-18",600,null,null,null,null,"acc_holiday"],
-      ["2024-10-21",250,null,null,null,null,"acc_holiday"],
-      ["2024-11-07",2000,null,null,null,null,"acc_holiday"],
-      ["2025-01-07",575,null,null,null,null,"acc_holiday"],
-      ["2025-03-13",659.96,null,null,null,null,"acc_holiday"],
-      ["2025-03-17",614,null,null,null,null,"acc_holiday"],
-      ["2025-03-22",200,null,null,null,null,"acc_holiday"],
-      ["2025-03-23",140,null,null,null,null,"acc_holiday"],
-      ["2025-04-07",1000,null,null,null,null,"acc_holiday"],
-      ["2025-04-07",100,null,null,null,null,"acc_holiday"],
-      ["2025-04-07",200,null,null,null,null,"acc_holiday"],
-      ["2025-04-07",100,null,null,null,null,"acc_holiday"],
-      ["2025-04-08",1000,null,null,null,null,"acc_holiday"],
-      ["2025-04-19",1000,null,null,null,null,"acc_holiday"],
-      ["2025-04-22",300,null,null,null,null,"acc_holiday"],
-      ["2025-04-27",150,null,null,null,null,"acc_holiday"],
-      ["2025-04-29",300,null,null,null,null,"acc_holiday"],
-      ["2025-05-20",400,null,null,null,null,"acc_holiday"],
-      ["2025-05-24",391.15,null,null,null,null,"acc_holiday"],
-      ["2025-06-03",340,null,null,null,null,"acc_holiday"],
-      ["2025-06-17",500,null,null,null,null,"acc_holiday"],
-      ["2025-06-17",65,null,null,null,null,"acc_holiday"],
-      ["2025-06-16",1497,null,null,null,null,"acc_holiday"],
-      ["2025-03-09",176,null,null,null,null,"acc_car"],
-      ["2025-03-10",100.98,null,null,null,null,"acc_car"],
-      ["2025-04-26",40,null,null,null,null,"acc_car"],
-      ["2025-04-27",4.38,null,null,null,null,"acc_car"],
-      ["2025-04-29",93.46,null,null,null,null,"acc_car"],
-      ["2025-04-30",27.83,null,null,null,null,"acc_car"],
-    ]
-  },
-  "25-26": {
-    saved: [
-      ["2025-07-03",200,null,null,null,null,"acc_general"],
-      ["2025-07-17",200,null,null,null,null,"acc_general"],
-      ["2025-07-31",200,null,null,null,null,"acc_general"],
-      ["2025-08-14",200,null,null,null,null,"acc_general"],
-      ["2025-08-27",100,null,null,null,null,"acc_general"],
-      ["2025-08-28",100,null,null,null,null,"acc_general"],
-      ["2025-09-10",100,null,null,null,null,"acc_general"],
-      ["2025-09-11",100,null,null,null,null,"acc_general"],
-      ["2025-09-25",100,null,null,null,null,"acc_general"],
-      ["2025-09-24",100,null,null,null,null,"acc_general"],
-      ["2025-10-07",100,null,null,null,null,"acc_general"],
-      ["2025-10-09",100,null,null,null,null,"acc_general"],
-      ["2025-10-21",100,null,null,null,null,"acc_general"],
-      ["2025-10-23",100,null,null,null,null,"acc_general"],
-      ["2026-01-27",223.28,null,null,null,null,"acc_general"],
-      ["2026-02-02",321.14,null,null,null,null,"acc_general"],
-      ["2026-02-26",25,null,null,null,null,"acc_general"],
-      ["2026-02-27",201.79,null,null,null,null,"acc_general"],
-      ["2026-03-12",25,null,null,null,null,"acc_general"],
-      ["2025-10-31",1.03,null,null,null,null,"acc_general"],
-      ["2025-11-30",0.55,null,null,null,null,"acc_general"],
-      ["2026-01-31",0.21,null,null,null,null,"acc_general"],
-      ["2026-02-28",0.19,null,null,null,null,"acc_general"],
-      ["2025-07-02",52.44,null,null,null,null,"acc_holiday"],
-      ["2025-07-10",706.90,null,null,null,null,"acc_holiday"],
-      ["2025-07-11",183.52,null,null,null,null,"acc_holiday"],
-      ["2025-07-16",300,null,null,null,null,"acc_holiday"],
-      ["2025-07-21",160,null,null,null,null,"acc_holiday"],
-      ["2025-07-23",332.97,null,null,null,null,"acc_holiday"],
-      ["2025-07-29",100,null,null,null,null,"acc_holiday"],
-      ["2025-07-31",343.53,null,null,null,null,"acc_holiday"],
-      ["2025-08-30",500,null,null,null,null,"acc_holiday"],
-      ["2025-09-01",500,null,null,null,null,"acc_holiday"],
-      ["2025-09-19",2391.27,null,null,null,null,"acc_holiday"],
-      ["2025-09-24",415.89,null,null,null,null,"acc_holiday"],
-      ["2025-09-26",482.92,null,null,null,null,"acc_holiday"],
-      ["2025-11-19",366.18,null,null,null,null,"acc_holiday"],
-      ["2025-12-09",395.42,null,null,null,null,"acc_holiday"],
-      ["2025-12-19",403.37,null,null,null,null,"acc_holiday"],
-      ["2026-01-15",712.41,null,null,null,null,"acc_holiday"],
-      ["2026-02-19",407,null,null,null,null,"acc_holiday"],
-      ["2026-02-20",185.01,null,null,null,null,"acc_holiday"],
-      ["2026-03-11",405.72,null,null,null,null,"acc_holiday"],
-      ["2026-03-25",848.01,null,null,null,null,"acc_holiday"],
-      ["2025-07-02",16,null,null,null,null,"acc_emergency"],
-      ["2025-07-05",10,null,null,null,null,"acc_emergency"],
-      ["2025-07-13",109.58,null,null,null,null,"acc_emergency"],
-      ["2025-07-13",70.32,null,null,null,null,"acc_emergency"],
-      ["2025-07-16",45.01,null,null,null,null,"acc_emergency"],
-      ["2025-07-26",34.20,null,null,null,null,"acc_emergency"],
-      ["2025-07-31",0.71,null,null,null,null,"acc_emergency"],
-      ["2025-07-31",70.63,null,null,null,null,"acc_emergency"],
-      ["2025-08-01",30.88,null,null,null,null,"acc_emergency"],
-      ["2025-08-03",69.06,null,null,null,null,"acc_emergency"],
-      ["2025-08-25",103.97,null,null,null,null,"acc_emergency"],
-      ["2025-08-26",61.20,null,null,null,null,"acc_emergency"],
-      ["2025-08-31",101.77,null,null,null,null,"acc_emergency"],
-      ["2025-08-31",1.05,null,null,null,null,"acc_emergency"],
-      ["2025-09-19",76.04,null,null,null,null,"acc_emergency"],
-      ["2025-09-30",220.11,null,null,null,null,"acc_emergency"],
-      ["2025-09-30",0.99,null,null,null,null,"acc_emergency"],
-      ["2025-09-30",2.33,null,null,null,null,"acc_emergency"],
-      ["2025-10-16",162.16,null,null,null,null,"acc_emergency"],
-      ["2025-10-24",66.30,null,null,null,null,"acc_emergency"],
-      ["2025-10-31",98.21,null,null,null,null,"acc_emergency"],
-      ["2025-11-29",8.35,null,null,null,null,"acc_emergency"],
-      ["2025-11-30",95.69,null,null,null,null,"acc_emergency"],
-      ["2026-01-16",6.21,null,null,null,null,"acc_emergency"],
-      ["2026-02-28",92.82,null,null,null,null,"acc_emergency"],
-      ["2025-07-31",18.55,"sx-int-010",1753920000,"interest",null,"acc_general"],
-      ["2025-08-31",19.72,"sx-int-011",1756598400,"interest",null,"acc_general"],
-      ["2025-09-30",21.44,"sx-int-012",1759190400,"interest",null,"acc_general"],
-      ["2025-10-31",22.17,"sx-int-013",1761868800,"interest",null,"acc_general"],
-      ["2025-11-30",20.89,"sx-int-014",1764460800,"interest",null,"acc_general"],
-      ["2025-12-31",23.61,"sx-int-015",1767139200,"interest",null,"acc_general"],
-      ["2026-01-31",24.08,"sx-int-016",1769817600,"interest",null,"acc_general"],
-      ["2026-02-28",22.74,"sx-int-017",1772236800,"interest",null,"acc_general"],
-      ["2026-03-31",25.33,"sx-int-018",1774915200,"interest",null,"acc_general"],
-    ],
-    removed: [
-      ["2025-07-05",100,null,null,null,null,"acc_general"],
-      ["2025-07-05",100,null,null,null,null,"acc_general"],
-      ["2025-07-06",100,null,null,null,null,"acc_general"],
-      ["2025-07-06",100,null,null,null,null,"acc_general"],
-      ["2025-07-07",100,null,null,null,null,"acc_general"],
-      ["2025-07-09",100,null,null,null,null,"acc_general"],
-      ["2025-07-09",100,null,null,null,null,"acc_general"],
-      ["2025-07-11",100,null,null,null,null,"acc_general"],
-      ["2025-07-14",100,null,null,null,null,"acc_general"],
-      ["2025-07-18",200,null,null,null,null,"acc_general"],
-      ["2025-07-19",200,null,null,null,null,"acc_general"],
-      ["2025-07-23",100,null,null,null,null,"acc_general"],
-      ["2025-07-24",200,null,null,null,null,"acc_general"],
-      ["2025-07-25",100,null,null,null,null,"acc_general"],
-      ["2025-08-11",100,null,null,null,null,"acc_general"],
-      ["2025-08-19",100,null,null,null,null,"acc_general"],
-      ["2025-08-21",100,null,null,null,null,"acc_general"],
-      ["2025-08-21",100,null,null,null,null,"acc_general"],
-      ["2025-08-21",100,null,null,null,null,"acc_general"],
-      ["2025-11-02",5,null,null,null,null,"acc_general"],
-      ["2025-11-02",5,null,null,null,null,"acc_general"],
-      ["2025-11-28",300,null,null,null,null,"acc_general"],
-      ["2025-12-15",200,null,null,null,null,"acc_general"],
-      ["2026-01-10",200,null,null,null,null,"acc_general"],
-      ["2026-01-19",220,null,null,null,null,"acc_general"],
-      ["2026-01-20",186.45,null,null,null,null,"acc_general"],
-      ["2026-01-25",43.17,null,null,null,null,"acc_general"],
-      ["2026-01-25",28.05,null,null,null,null,"acc_general"],
-      ["2026-01-26",52.50,null,null,null,null,"acc_general"],
-      ["2026-01-26",69.95,null,null,null,null,"acc_general"],
-      ["2026-01-26",50.03,null,null,null,null,"acc_general"],
-      ["2026-01-27",46.85,null,null,null,null,"acc_general"],
-      ["2026-01-27",4.80,null,null,null,null,"acc_general"],
-      ["2025-07-08",1035,null,null,null,null,"acc_holiday"],
-      ["2025-07-09",200,null,null,null,null,"acc_holiday"],
-      ["2025-07-09",1000,null,null,null,null,"acc_holiday"],
-      ["2025-07-15",200,null,null,null,null,"acc_holiday"],
-      ["2025-07-23",665.93,null,null,null,null,"acc_holiday"],
-      ["2025-08-30",1000,null,null,null,null,"acc_holiday"],
-      ["2025-09-01",235.64,null,null,null,null,"acc_holiday"],
-      ["2025-09-26",336,null,null,null,null,"acc_holiday"],
-      ["2025-09-26",482.92,null,null,null,null,"acc_holiday"],
-      ["2025-12-13",115.12,null,null,null,null,"acc_holiday"],
-      ["2025-12-15",32,null,null,null,null,"acc_holiday"],
-      ["2025-12-15",94,null,null,null,null,"acc_holiday"],
-      ["2025-12-16",65,null,null,null,null,"acc_holiday"],
-      ["2026-02-18",280,null,null,null,null,"acc_holiday"],
-      ["2026-02-19",1742,null,null,null,null,"acc_holiday"],
-      ["2026-03-20",100,null,null,null,null,"acc_holiday"],
-      ["2026-03-21",152.32,null,null,null,null,"acc_holiday"],
-      ["2026-03-23",20.39,null,null,null,null,"acc_holiday"],
-      ["2026-03-26",637.24,null,null,null,null,"acc_holiday"],
-      ["2025-08-20",24.75,null,null,null,null,"acc_car"],
-      ["2025-08-20",37,null,null,null,null,"acc_car"],
-      ["2025-08-21",40,null,null,null,null,"acc_car"],
-      ["2025-08-26",39,null,null,null,null,"acc_car"],
-      ["2025-08-25",22.20,null,null,null,null,"acc_car"],
-      ["2025-08-30",113.23,null,null,null,null,"acc_car"],
-      ["2025-08-30",105.75,null,null,null,null,"acc_car"],
-      ["2025-08-31",40.15,null,null,null,null,"acc_car"],
-      ["2025-08-31",5.20,null,null,null,null,"acc_car"],
-      ["2025-08-30",106.93,null,null,null,null,"acc_car"],
-      ["2025-10-11",42.63,null,null,null,null,"acc_car"],
-      ["2025-10-12",37.80,null,null,null,null,"acc_car"],
-      ["2025-10-13",18.40,null,null,null,null,"acc_car"],
-      ["2025-10-13",8.50,null,null,null,null,"acc_car"],
-      ["2025-10-13",15.90,null,null,null,null,"acc_car"],
-      ["2025-10-13",58.26,null,null,null,null,"acc_car"],
-      ["2025-10-14",83,null,null,null,null,"acc_car"],
-      ["2025-10-18",52.20,null,null,null,null,"acc_car"],
-      ["2025-10-19",20,null,null,null,null,"acc_car"],
-      ["2025-10-19",19.65,null,null,null,null,"acc_car"],
-      ["2025-10-19",17.55,null,null,null,null,"acc_car"],
-      ["2025-10-20",396.46,null,null,null,null,"acc_car"],
-      ["2025-10-20",23.89,null,null,null,null,"acc_car"],
-      ["2025-10-20",135.55,null,null,null,null,"acc_car"],
-      ["2025-10-29",67.96,null,null,null,null,"acc_car"],
-      ["2025-10-30",58.05,null,null,null,null,"acc_car"],
-      ["2025-11-02",4.30,null,null,null,null,"acc_car"],
-      ["2025-11-02",4.30,null,null,null,null,"acc_car"],
-      ["2025-11-02",57.61,null,null,null,null,"acc_car"],
-      ["2025-11-02",32.64,null,null,null,null,"acc_car"],
-      ["2025-11-02",17.19,null,null,null,null,"acc_car"],
-      ["2026-01-09",119.46,null,null,null,null,"acc_car"],
-      ["2026-01-10",18.35,null,null,null,null,"acc_car"],
-      ["2026-01-11",25.24,null,null,null,null,"acc_car"],
-      ["2026-01-12",140.70,null,null,null,null,"acc_car"],
-      ["2026-01-24",28.40,null,null,null,null,"acc_car"],
-      ["2026-01-24",47.78,null,null,null,null,"acc_car"],
-      ["2026-01-24",13,null,null,null,null,"acc_car"],
-      ["2026-02-18",54.86,null,null,null,null,"acc_car"],
-      ["2026-02-18",26.20,null,null,null,null,"acc_car"],
-      ["2026-03-09",47.50,null,null,null,null,"acc_car"],
-      ["2026-03-09",10.83,null,null,null,null,"acc_car"],
-      ["2026-03-09",3.25,null,null,null,null,"acc_car"],
-      ["2026-03-09",15.95,null,null,null,null,"acc_car"],
-      ["2026-03-09",115.71,null,null,null,null,"acc_car"],
-      ["2026-03-10",38.51,null,null,null,null,"acc_car"],
-      ["2026-03-10",250,null,null,null,null,"acc_car"],
-      ["2026-03-10",203,null,null,null,null,"acc_car"],
-      ["2026-03-22",9.90,null,null,null,null,"acc_car"],
-      ["2026-03-23",14.38,null,null,null,null,"acc_car"],
-      ["2026-03-23",15.72,null,null,null,null,"acc_car"],
-    ]
+// Preview-only data, made up (v8.2.7). Shown only in the Claude preview sandbox, never in
+// production. Until v8.2.6 this held real transactions; they were replaced with this generator.
+// It builds about 26 months up to today, so every Home section, chart and filter has something
+// to show: six accounts in four currencies (one with a long name), monthly interest (one account
+// stops paying), one-off deposits and withdrawals, a six-figure deposit, a big recent withdrawal,
+// a month that breaks the streak, same-day rows, cents ending in 0 and a one-cent interest row.
+// The recurring rules (loadRecurring) post their own rows when the preview opens, and the goals
+// are seeded in loadGoals. The random numbers are seeded, so the same day gives the same data.
+const PREVIEW_ACCOUNTS = [
+  { id: "acc_general",   name: "Everyday Savings", color: "#3fb0a8", currency: "AUD" },
+  { id: "acc_emergency", name: "Emergency Fund",   color: "#5ba6d3", currency: "AUD" },
+  { id: "acc_bonus",     name: "High Interest Saver — Bonus Rate (joint)", color: "#7ab87a", currency: "AUD" },
+  { id: "acc_holiday",   name: "Holiday Fund",     color: "#e07a40", currency: "USD" },
+  { id: "acc_car",       name: "Car",              color: "#a06dc8", currency: "GBP" },
+  { id: "acc_euro",      name: "Euro Travel",      color: "#c87890", currency: "EUR" },
+];
+function buildPreviewSeed() {
+  let s = 20261207;
+  const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pad = n => String(n).padStart(2, "0");
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const todayIso = iso(today);
+  const out = {};
+  let n = 0;
+  const put = (d, amt, kind, acc) => {
+    const ds = typeof d === "string" ? d : iso(d);
+    if (ds > todayIso || !(amt > 0)) return;            // nothing after today
+    const y = ds.slice(0, 4);
+    out[y] = out[y] || { saved: [], removed: [] };
+    const row = [ds, Math.round(amt * 100) / 100, "pv_" + (++n), 1700000000000 + n, kind === "int" ? "interest" : null, null, acc];
+    (kind === "wit" ? out[y].removed : out[y].saved).push(row);
+  };
+  const day = (monthsAgo, dom) => { const d = new Date(today.getFullYear(), today.getMonth() - monthsAgo, 1); d.setDate(Math.min(dom, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return d; };
+  const monthEnd = monthsAgo => new Date(today.getFullYear(), today.getMonth() - monthsAgo + 1, 0);
+  const between = (lo, hi) => lo + rnd() * (hi - lo);
+  const bal = { acc_general: 0, acc_emergency: 0, acc_bonus: 0 };
+  for (let m = 26; m >= 0; m--) {
+    // Pay-day deposits to Everyday Savings on the 1st and 15th; the amount drifts up over time
+    put(day(m, 1), Math.round(between(180, 260) + (26 - m) * 4), "dep", "acc_general"); bal.acc_general += 220;
+    if (rnd() < 0.8) { put(day(m, 15), between(60, 140), "dep", "acc_general"); bal.acc_general += 100; }
+    // Small spends out of Everyday Savings, sometimes two on one day
+    const k = 1 + Math.floor(rnd() * 3);
+    for (let i = 0; i < k; i++) put(day(m, 3 + Math.floor(rnd() * 24)), between(12, 95), "wit", "acc_general");
+    if (rnd() < 0.3) { const d = day(m, 20); put(d, between(20, 60), "wit", "acc_general"); put(d, between(5, 25), "wit", "acc_general"); }
+    // Emergency Fund: a monthly top-up, skipped now and then
+    if (rnd() < 0.85) { put(day(m, 2), Math.round(between(100, 300) / 10) * 10, "dep", "acc_emergency"); bal.acc_emergency += 200; }
+    // High Interest Saver: deposits, and a bonus rate that needs a deposit each month
+    if (m < 22) { put(day(m, 5), between(150, 400), "dep", "acc_bonus"); bal.acc_bonus += 275; }
+    // Monthly interest on the last day. Emergency Fund stops paying 7 months ago (a footnote on Home)
+    if (m > 0) {
+      put(monthEnd(m), Math.max(0.01, bal.acc_general * 0.0004 + between(0, 0.6)), "int", "acc_general");
+      if (m >= 7) put(monthEnd(m), Math.max(0.01, bal.acc_emergency * 0.0035), "int", "acc_emergency");
+      if (m < 22) put(monthEnd(m), Math.max(0.01, bal.acc_bonus * (m % 5 === 0 ? 0.001 : 0.0045)), "int", "acc_bonus");
+    }
+    // Holiday Fund (USD): savings most months
+    if (rnd() < 0.7) put(day(m, 10), Math.round(between(50, 200)), "dep", "acc_holiday");
+    // Car (GBP): monthly, with a service now and then
+    put(day(m, 8), 75, "dep", "acc_car");
+    if (m % 6 === 2) put(day(m, 22), between(180, 420), "wit", "acc_car");
+    // Euro Travel (EUR): only some months
+    if (m % 4 === 1) put(day(m, 12), between(100, 300), "dep", "acc_euro");
   }
-};
+  // One-offs that Home and Charts call out
+  put(day(20, 18), 104250, "dep", "acc_emergency");      // six figures: an inheritance
+  put(day(19, 6), 60000, "wit", "acc_emergency");        // most of it moved out a month later
+  put(day(14, 28), 2480.6, "dep", "acc_general");        // tax refund, cents ending in 0
+  put(day(12, 23), 1500, "dep", "acc_bonus");            // a gift
+  put(day(11, 9), 3150, "wit", "acc_holiday");           // the holiday
+  put(day(11, 12), 640.5, "wit", "acc_euro");
+  put(day(4, 6), 2200, "wit", "acc_general");            // a month that breaks the streak
+  put(day(4, 19), 950, "wit", "acc_emergency");
+  put(day(1, 14), 1875.4, "wit", "acc_emergency");       // a big recent withdrawal (vet bill)
+  put(day(0, 1), 1200, "dep", "acc_bonus");              // something this month from the first
+  put(day(2, 27), 0.01, "int", "acc_euro");              // a one-cent interest row
+  put(day(9, 30), 7.5, "int", "acc_car");
+  Object.values(out).forEach(b => { b.saved.sort((a, c) => a[0].localeCompare(c[0])); b.removed.sort((a, c) => a[0].localeCompare(c[0])); });
+  return out;
+}
+const PREVIEW_SEED = buildPreviewSeed();
 
 // ─── sandbox detection ────────────────────────────────────────────────────────
 // True when running inside a sandboxed iframe (e.g. the Claude.ai preview panel).
@@ -8113,6 +7825,11 @@ function loadLocal() {
       try { vsRemove(ACCOUNTS_KEY); } catch {}
       try { localStorage.removeItem("vault_recurring_v1"); } catch {}
       try { localStorage.removeItem("vault_recurring_deleted_v1"); } catch {}
+      // v8.2.7: the goals and the tombstones go too, so the new seed's ids are never dropped
+      ["vault_goals", "vault_goals_deleted", "vault_tombstones", "vault_account_tombstones"].forEach(k => {
+        try { vsRemove(k); } catch {} try { localStorage.removeItem(k); } catch {}
+      });
+      loadTombstones(); loadAccountTombstones();   // read before the wipe, so read again
       try { localStorage.setItem(SANDBOX_SEED_KEY, SANDBOX_SEED_VERSION); } catch {}
     }
     const freshStored = vsGet(DATA_KEY);
@@ -8332,12 +8049,7 @@ function loadAccounts() {
   // In sandbox mode, seed with example accounts on first load
   const everSavedAccounts = vsGet(ACCOUNTS_KEY) !== null;
   if (inSandbox && !everSavedAccounts) {
-    accounts = [
-      { id: "acc_general",   name: "General",        color: "#3fb0a8", currency: "AUD" },
-      { id: "acc_holiday",   name: "Holiday Fund",   color: "#3d9e6e", currency: "USD" },
-      { id: "acc_emergency", name: "Emergency Fund", color: "#5ba6d3", currency: "AUD" },
-      { id: "acc_car",       name: "Car",            color: "#a06dc8", currency: "GBP" },
-    ];
+    accounts = JSON.parse(JSON.stringify(PREVIEW_ACCOUNTS));   // v8.2.7
     try { vsSet(ACCOUNTS_KEY, JSON.stringify(accounts)); } catch {}
     return;
   }
@@ -12951,6 +12663,20 @@ function loadGoals() {
     goalDeletedIds = new Set(raw ? JSON.parse(raw) : []);
   } catch { goalDeletedIds = new Set(); }
   goals = goals.filter(g => g && g.id && !goalDeletedIds.has(g.id));
+  // v8.2.7: the preview sandbox starts with goals of every kind
+  if (inSandbox && vsGet(GOALS_KEY) === null) {
+    const pad = n => String(n).padStart(2, "0");
+    const t0 = new Date();
+    const at = (months, dom) => { const d = new Date(t0.getFullYear(), t0.getMonth() + months, dom); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+    const today = at(0, t0.getDate());
+    goals = [
+      { id: "sandbox-goal-1", name: "House deposit",    target: 150000, accountId: null,            deadline: at(36, 1), since: null,     created: today, ts: 1700000000001 },
+      { id: "sandbox-goal-2", name: "Japan trip",       target: 5000,   accountId: "acc_holiday",   deadline: at(8, 15), since: null,     created: today, ts: 1700000000002 },
+      { id: "sandbox-goal-3", name: "Emergency buffer", target: 10000,  accountId: "acc_emergency", deadline: null,      since: null,     created: today, ts: 1700000000003 },
+      { id: "sandbox-goal-4", name: "New car",          target: 8000,   accountId: "acc_car",       deadline: at(18, 1), since: at(-6, 1), created: today, ts: 1700000000004 },
+    ];
+    try { vsSet(GOALS_KEY, JSON.stringify(goals)); } catch {}
+  }
 }
 function saveGoals() {
   try { vsSet(GOALS_KEY, JSON.stringify(goals)); } catch {}
@@ -25648,57 +25374,25 @@ function loadRecurring() {
   // (i.e. when nothing has ever been saved — not when rules were deliberately deleted)
   const everSaved = vsGet(RECUR_KEY) !== null;
   if (inSandbox && !everSaved) {
+    // v8.2.7: dated from today and pinned to accounts; nextDate is the start, so the
+    // start-up check posts every occurrence up to today (weekly, fortnightly, monthly,
+    // quarterly and yearly; one ended, one ending later).
+    const pad = n => String(n).padStart(2, "0");
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const ago = (months, dom) => { const d = new Date(t0.getFullYear(), t0.getMonth() - months, dom); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+    const dow = iso => new Date(iso + "T00:00:00").getDay();
+    const rule = (id, type, amount, freq, startDate, endDate, account) => ({
+      id, type, amount, freq, startDate, endDate, account, nextDate: startDate,
+      dow: (freq === "weekly" || freq === "fortnightly") ? dow(startDate) : null,
+    });
     recurRules = [
-      {
-        id:        "sandbox-recur-1",
-        type:      "deposit",
-        amount:    250.00,
-        freq:      "fortnightly",
-        dow:       3, // Wednesday
-        startDate: "2024-10-02",
-        nextDate:  "2026-04-16",
-        endDate:   null,
-      },
-      {
-        id:        "sandbox-recur-2",
-        type:      "deposit",
-        amount:    50.00,
-        freq:      "weekly",
-        dow:       1, // Monday
-        startDate: "2024-10-07",
-        nextDate:  "2026-04-06",
-        endDate:   null,
-      },
-      {
-        id:        "sandbox-recur-3",
-        type:      "withdrawal",
-        amount:    18.99,
-        freq:      "monthly",
-        dow:       null,
-        startDate: "2024-10-15",
-        nextDate:  "2026-04-15",
-        endDate:   null,
-      },
-      {
-        id:        "sandbox-recur-4",
-        type:      "withdrawal",
-        amount:    649.00,
-        freq:      "quarterly",
-        dow:       null,
-        startDate: "2024-10-01",
-        nextDate:  "2026-04-01",
-        endDate:   null,
-      },
-      {
-        id:        "sandbox-recur-5",
-        type:      "deposit",
-        amount:    100.00,
-        freq:      "weekly",
-        dow:       5, // Friday
-        startDate: "2025-01-03",
-        nextDate:  "2026-04-10",
-        endDate:   "2026-06-30",
-      },
+      rule("sandbox-recur-1", "deposit",    250,   "fortnightly", ago(24, 3),  null,          "acc_general"),
+      rule("sandbox-recur-2", "deposit",    50,    "weekly",      ago(18, 6),  null,          "acc_emergency"),
+      rule("sandbox-recur-3", "withdrawal", 18.99, "monthly",     ago(25, 31), null,          "acc_general"),
+      rule("sandbox-recur-4", "withdrawal", 120,   "quarterly",   ago(24, 1),  null,          "acc_car"),
+      rule("sandbox-recur-5", "deposit",    100,   "weekly",      ago(15, 4),  ago(3, 20),    "acc_bonus"),
+      rule("sandbox-recur-6", "deposit",    500,   "yearly",      ago(23, 9),  null,          "acc_holiday"),
+      rule("sandbox-recur-7", "deposit",    300,   "monthly",     ago(8, 25),  ago(-6, 25),   "acc_bonus"),
     ];
     // Persist immediately so deletions survive page reloads
     try { vsSet(RECUR_KEY, JSON.stringify(recurRules)); } catch {}
@@ -26883,7 +26577,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.2.6</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.2.7</div>
         </div>
 
         <div class="pp-cards">
@@ -26995,7 +26689,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.2.6</div>
+  <div id="version-footer">v8.2.7</div>
 
 </body>
 </html>
