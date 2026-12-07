@@ -2306,5 +2306,20 @@
       "Smaller tidy-ups to the Menu, Add, Upcoming, Currency Exposure, Drawdown and chart legends"
     ],
     "versioned_at_release": true
+  },
+  {
+    "tag": "v8.2.7",
+    "sha": "bd72538ec21d7eefd80d0046711b29eb53e273d2",
+    "commits": [
+      "bd72538"
+    ],
+    "date": "2026-12-07",
+    "type": "Patch",
+    "judgement_call": false,
+    "previous_version": null,
+    "notes": [
+      "The sample data in Claude's preview is now made up, with accounts in four currencies, recurring rules and goals, so every feature has something to show. Nothing changes in your own Vault"
+    ],
+    "versioned_at_release": true
   }
 ]
