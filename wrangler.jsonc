@@ -1,0 +1,16 @@
+// Hosting for vaultsavings.app: a Cloudflare Worker that serves static files only.
+// Workers Builds runs `wrangler deploy` on every push to main. The build step copies
+// just the app's three files into public/, so nothing else in the repo is served.
+{
+  "name": "vaultsavings",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "rm -rf public && mkdir public && cp index.html manifest.webmanifest icon-512.png public/"
+  },
+  "assets": {
+    "directory": "./public"
+  },
+  // The test address, used before vaultsavings.app moves here. Turned off after the move.
+  "workers_dev": true,
+  "preview_urls": false
+}
