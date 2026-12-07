@@ -10,6 +10,12 @@ Version numbers follow [Semantic Versioning](https://semver.org/) and were assig
 
 The first release is v1.0.0. A major bump resets minor and patch to 0, a minor bump resets patch to 0, and patch rolls over into the next minor after .99. Types marked \* are judgement calls, explained in [Notes](#notes) at the end.
 
+## v8.2.7 — 2026-12-07
+
+Patch · `bd72538`
+
+- The sample data in Claude's preview is now made up, with accounts in four currencies, recurring rules and goals, so every feature has something to show. Nothing changes in your own Vault
+
 ## v8.2.6 — 2026-12-07
 
 Patch · `50d109c`
