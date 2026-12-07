@@ -5,6 +5,10 @@ version in releases.json (oldest first), using the notes from CHANGELOG.md.
 Run by .github/workflows/create-release-tags.yml. Safe to re-run: tags and
 releases that already exist are left alone, and nothing is created unless
 every target commit is present.
+
+With MOVE_EXISTING=true (after a history rewrite), a tag that points at a
+different commit than releases.json says is moved: its release is deleted,
+the tag is re-pointed at the new commit, and the release is made again.
 """
 import json
 import os
@@ -16,6 +20,7 @@ import time
 HERE = pathlib.Path(__file__).resolve().parent
 RELEASES = json.loads((HERE / "releases.json").read_text(encoding="utf-8"))
 CREATE_RELEASES = os.environ.get("CREATE_RELEASES", "true").lower() == "true"
+MOVE_EXISTING = os.environ.get("MOVE_EXISTING", "false").lower() == "true"
 REPO_URL = "{}/{}".format(
     os.environ.get("GITHUB_SERVER_URL", "https://github.com"),
     os.environ.get("GITHUB_REPOSITORY", ""),
@@ -82,29 +87,42 @@ def remote_tags():
     return tags
 
 
+def release_tags():
+    return set(
+        run("gh", "release", "list", "--limit", "1000", "--json", "tagName", "--jq", ".[].tagName").split()
+    )
+
+
 def create_tags():
     existing = remote_tags()
+    releases = release_tags() if MOVE_EXISTING else set()
     to_push = []
+    moved = 0
     for r in RELEASES:
         tag, sha = r["tag"], r["sha"]
         if tag in existing:
-            if existing[tag] != sha:
+            if existing[tag] == sha:
+                continue
+            if not MOVE_EXISTING:
                 print(f"::warning::{tag} already exists on another commit; left unchanged")
-            continue
+                continue
+            if tag in releases:
+                run("gh", "release", "delete", tag, "--yes")
+                time.sleep(1)
+            moved += 1
         # Date the tag to its release so tags sort in release order.
         env = dict(os.environ, GIT_COMMITTER_DATE=run("git", "log", "-1", "--format=%cI", sha))
         run("git", "tag", "-f", "-a", tag, sha, "-F", "-", stdin=tag_message(r), env=env)
         to_push.append(f"refs/tags/{tag}")
     if to_push:
-        run("git", "push", "origin", *to_push)
-    print(f"Tags: {len(to_push)} created, {len(RELEASES) - len(to_push)} already existed")
+        run("git", "push", "--force", "origin", *to_push)
+    print(f"Tags: {len(to_push) - moved} created, {moved} moved, "
+          f"{len(RELEASES) - len(to_push)} already in place")
     return len(to_push)
 
 
 def create_releases():
-    existing = set(
-        run("gh", "release", "list", "--limit", "1000", "--json", "tagName", "--jq", ".[].tagName").split()
-    )
+    existing = release_tags()
     newest = RELEASES[-1]["tag"]
     created = 0
     for r in RELEASES:  # oldest first, so the newest ends up as "Latest"
