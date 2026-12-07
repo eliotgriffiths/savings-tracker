@@ -10,6 +10,15 @@ Version numbers follow [Semantic Versioning](https://semver.org/) and were assig
 
 The first release is v1.0.0. A major bump resets minor and patch to 0, a minor bump resets patch to 0, and patch rolls over into the next minor after .99. Types marked \* are judgement calls, explained in [Notes](#notes) at the end.
 
+## v8.2.8 — 2026-12-07
+
+Patch · `685a18a`
+
+- Changing your main currency with Convert amounts no longer strips your transactions of their account, interest type and recurring rule
+- Convert amounts now converts only what's in your old currency: accounts in another currency keep their amounts, and recurring rules and goal targets are converted too
+- The converted amounts reach your other devices instead of being overwritten by the old ones
+- With Reformat only, accounts in your old currency move to the new one, so your totals stay as they were
+
 ## v8.2.7 — 2026-12-07
 
 Patch · `bd72538`
