@@ -1,13 +1,13 @@
 [
   {
     "tag": "v1.0.0",
-    "sha": "170f0134d80a2cb0646ced1985afab1c73adcc93",
+    "sha": "faa9c6488195981e36abb00eb2a2eda6c917102e",
     "date": "2026-03-26",
     "type": "Initial release",
     "judgement_call": false,
     "previous_version": null,
     "commits": [
-      "170f013"
+      "faa9c64"
     ],
     "notes": [
       "First version: track deposits and withdrawals grouped by financial year",
@@ -17,13 +17,13 @@
   },
   {
     "tag": "v1.0.1",
-    "sha": "0147752977f3965ac9622ae4801847639e59df3b",
+    "sha": "a8cfbf352d003729c04a5a2fc2af219f109508f3",
     "date": "2026-03-26",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "commits": [
-      "0147752"
+      "a8cfbf3"
     ],
     "notes": [
       "Google Sheets sync uses JSONP to avoid CORS errors"
@@ -31,13 +31,13 @@
   },
   {
     "tag": "v1.0.2",
-    "sha": "58027d28f1fd076c101aa61f5ae51aa347d63f80",
+    "sha": "48e2b968a59200b35fa72423beced89f82ef794f",
     "date": "2026-03-26",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "commits": [
-      "58027d2"
+      "48e2b96"
     ],
     "notes": [
       "Changes are saved to the Sheet immediately"
@@ -45,13 +45,13 @@
   },
   {
     "tag": "v1.0.3",
-    "sha": "e84d99015bae88a6ad4a796f21204e231e4d0eb4",
+    "sha": "df3135d83d607f826ddb4dc3acfe62e28c8e9949",
     "date": "2026-03-26",
     "type": "Patch",
     "judgement_call": true,
     "previous_version": null,
     "commits": [
-      "e84d990"
+      "df3135d"
     ],
     "notes": [
       "Debug log panel for troubleshooting sync"
@@ -59,13 +59,13 @@
   },
   {
     "tag": "v1.0.4",
-    "sha": "b247affc4a82a17ff8f4d54dcfbc1baddbb94f7c",
+    "sha": "ec276792a9f64616299f05cfa8682ed4fe18d89f",
     "date": "2026-03-26",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "commits": [
-      "b247aff"
+      "ec27679"
     ],
     "notes": [
       "Saves are sent by POST with a JSONP fallback, fixing timeouts on large data"
@@ -73,13 +73,13 @@
   },
   {
     "tag": "v1.1.0",
-    "sha": "e1100e4a0cbd60bb7c6da70c32efbd51a943127c",
+    "sha": "008c1ee781626c8b90a1f8fb3904c1ed4a21e896",
     "date": "2026-03-26",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": null,
     "commits": [
-      "e1100e4"
+      "008c1ee"
     ],
     "notes": [
       "Renamed to Vault with a new design",
@@ -89,13 +89,13 @@
   },
   {
     "tag": "v1.2.0",
-    "sha": "bc4c267c25d975f9c3f1ce42449ce42c46d7b671",
+    "sha": "5c3916414872866e1d322c8325a4720ebe1917b2",
     "date": "2026-03-26",
     "type": "Minor",
     "judgement_call": true,
     "previous_version": null,
     "commits": [
-      "bc4c267"
+      "5c39164"
     ],
     "notes": [
       "Google sign-in screen (restricted to one account)",
@@ -107,13 +107,13 @@
   },
   {
     "tag": "v1.2.1",
-    "sha": "3563e9926a57bbd96da33c39dff3f8b485660417",
+    "sha": "b50ef4d663d87b7df039021888efa2dba1085592",
     "date": "2026-03-26",
     "type": "Patch",
     "judgement_call": true,
     "previous_version": null,
     "commits": [
-      "3563e99"
+      "b50ef4d"
     ],
     "notes": [
       "Saves to the Sheet include a write token that must match the Apps Script"
@@ -121,13 +121,13 @@
   },
   {
     "tag": "v1.3.0",
-    "sha": "e18bd6256fd935c7e03fa3570f5ef1680b51a8ac",
+    "sha": "05b39ed6def4d697eb2c46f52266490c2e449237",
     "date": "2026-03-26",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": null,
     "commits": [
-      "e18bd62"
+      "05b39ed"
     ],
     "notes": [
       "Report tab with totals for any date range and quick presets (all time, this FY, this year, this month)",
@@ -136,13 +136,13 @@
   },
   {
     "tag": "v1.4.0",
-    "sha": "ce6e50b40e216819bd55799d964dbc87e5944568",
+    "sha": "fe0445a2c5e8b17f1af8331a5495696a3a3847bf",
     "date": "2026-03-26",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": null,
     "commits": [
-      "ce6e50b"
+      "fe0445a"
     ],
     "notes": [
       "Export any report range to CSV (replaces the per-year Export CSV button)",
@@ -151,13 +151,13 @@
   },
   {
     "tag": "v1.4.1",
-    "sha": "9246f7a8f74ec541cc3a12c6d39e682baf1b298f",
+    "sha": "1c1a1e8915789e3e5cee32550f1ad8d1ab767088",
     "date": "2026-03-26",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "commits": [
-      "9246f7a"
+      "1c1a1e8"
     ],
     "notes": [
       "Sign-in is remembered for 30 days instead of per session",
@@ -166,13 +166,13 @@
   },
   {
     "tag": "v1.4.2",
-    "sha": "469497868507458c2690ed8c9ba5033a4dd00e04",
+    "sha": "ed5e3210e5dc5c99d18371964e826f0c0018fdb8",
     "date": "2026-03-26",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v1.0.0",
     "commits": [
-      "4694978"
+      "ed5e321"
     ],
     "notes": [
       "Version number shown in the footer"
@@ -180,13 +180,13 @@
   },
   {
     "tag": "v2.0.0",
-    "sha": "763c28482505af2058d66d8017eed34c383ced72",
+    "sha": "fe1ccaf638ea826cb07864244e3a6805235713d5",
     "date": "2026-03-26",
     "type": "Major",
     "judgement_call": false,
     "previous_version": "v1.3.1",
     "commits": [
-      "763c284"
+      "fe1ccaf"
     ],
     "notes": [
       "**Breaking:** Google Sheets sync removed and replaced by Google Drive sync (`vault-data.json`), and the Apps Script URL setting is gone",
@@ -197,13 +197,13 @@
   },
   {
     "tag": "v2.0.1",
-    "sha": "0d742f052dc38670e2becd7c03ab2121ba3f7a40",
+    "sha": "f1ff5de8498a3e90d38378c9323c81009722a67a",
     "date": "2026-03-26",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v1.3.2",
     "commits": [
-      "0d742f0"
+      "f1ff5de"
     ],
     "notes": [
       "Drive sync only uploads local data when the Drive file doesn't exist yet",
@@ -212,13 +212,13 @@
   },
   {
     "tag": "v2.0.2",
-    "sha": "4c82836fcfa18afea348b7d49f571fba4d6848e9",
+    "sha": "d3e1b0fc542f93e5fd39684d5738ec498a47f9e6",
     "date": "2026-03-26",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v1.3.3",
     "commits": [
-      "4c82836"
+      "d3e1b0f"
     ],
     "notes": [
       "Clearer error when creating the Drive file fails"
@@ -226,13 +226,13 @@
   },
   {
     "tag": "v2.1.0",
-    "sha": "33a7fb6e847ddf2262e17372c45cb8ef82caf669",
+    "sha": "f05e2049b1567349622cc9eea621ef78efd721cc",
     "date": "2026-03-28",
     "type": "Minor",
     "judgement_call": true,
     "previous_version": "v2.4.6",
     "commits": [
-      "33a7fb6"
+      "f05e204"
     ],
     "notes": [
       "Recurring transactions (weekly to yearly)",
@@ -244,13 +244,13 @@
   },
   {
     "tag": "v2.1.1",
-    "sha": "b5ad6916f1edae71bc1e2225d7d5b7c72acf9231",
+    "sha": "93479452207743417f855b558f9f74aab2488155",
     "date": "2026-03-28",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v2.4.8",
     "commits": [
-      "b5ad691"
+      "9347945"
     ],
     "notes": [
       "Code clean-up",
@@ -260,13 +260,13 @@
   },
   {
     "tag": "v2.2.0",
-    "sha": "26918f4ffd77f4ec42399a225505df539e65f772",
+    "sha": "05dd83d19b732f9a3cc396557f1a2054d8d637c6",
     "date": "2026-03-28",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v2.5.0",
     "commits": [
-      "26918f4"
+      "05dd83d"
     ],
     "notes": [
       "Log Out option that syncs to Drive first",
@@ -275,13 +275,13 @@
   },
   {
     "tag": "v2.3.0",
-    "sha": "9fec0648bef0970e266c1cad1433084b576cbc80",
+    "sha": "a8e988c003670fea70d08d6908c7af5f8beaf9c5",
     "date": "2026-03-28",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v2.5.3",
     "commits": [
-      "9fec064"
+      "a8e988c"
     ],
     "notes": [
       "When connecting Drive and a Vault file already exists, choose to load it or start fresh"
@@ -289,13 +289,13 @@
   },
   {
     "tag": "v2.4.0",
-    "sha": "704aab9ec6c6e7653e3405a90373ed3b709f060c",
+    "sha": "b2e48c28b6bb1a0ef94c07c5c9aede07ca019cf7",
     "date": "2026-03-28",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v2.5.5",
     "commits": [
-      "704aab9"
+      "b2e48c2"
     ],
     "notes": [
       "Disconnecting Drive asks whether to keep or clear local data"
@@ -303,13 +303,13 @@
   },
   {
     "tag": "v2.5.0",
-    "sha": "cf58a3116829d75a7241488c4e3e9e560f78f683",
+    "sha": "7876bba9b7748f92441822373f57cd4557699687",
     "date": "2026-03-28",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v2.6.3",
     "commits": [
-      "cf58a31"
+      "7876bba"
     ],
     "notes": [
       "Optional password encryption for the Drive backup, with a downloadable recovery key",
@@ -318,13 +318,13 @@
   },
   {
     "tag": "v3.0.0",
-    "sha": "53d36356b8113dd9319f06c619026b4816af26fa",
+    "sha": "f09c83abeb680a1c788c05548adbc129aa1187de",
     "date": "2026-03-28",
     "type": "Major",
     "judgement_call": true,
     "previous_version": "v2.6.6",
     "commits": [
-      "53d3635"
+      "f09c83a"
     ],
     "notes": [
       "**Breaking:** Google sign-in screen and Log Out removed",
@@ -333,13 +333,13 @@
   },
   {
     "tag": "v3.0.1",
-    "sha": "d75e157c9071f262508211abdac181baabd32039",
+    "sha": "ac6ef68024106930ddf0a7ae79c79c2c272be2dd",
     "date": "2026-03-28",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v2.6.7",
     "commits": [
-      "d75e157"
+      "ac6ef68"
     ],
     "notes": [
       "Restored the Google script needed to connect Drive"
@@ -347,13 +347,13 @@
   },
   {
     "tag": "v3.0.2",
-    "sha": "512ac5e1cb419632755068fc68e7fd44eb3e9784",
+    "sha": "620c47f3f836541774ce7d1ea842b098ed39d147",
     "date": "2026-03-28",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v2.6.8",
     "commits": [
-      "512ac5e"
+      "620c47f"
     ],
     "notes": [
       "Sync & Backup screen reorganised into cards"
@@ -361,13 +361,13 @@
   },
   {
     "tag": "v4.0.0",
-    "sha": "88541c994b8e9ffa045559844e58cc1ecfed5c9c",
+    "sha": "c0793f5922012bd64598d9847bba76731edcca17",
     "date": "2026-03-29",
     "type": "Major",
     "judgement_call": false,
     "previous_version": "v2.7.5",
     "commits": [
-      "88541c9"
+      "c0793f5"
     ],
     "notes": [
       "**Breaking:** Google Drive sync removed, replaced by automatic saving to a local file you choose",
@@ -377,13 +377,13 @@
   },
   {
     "tag": "v4.0.1",
-    "sha": "bcc9e29a7dcea4af63406d9a4c8c94f6bd3f1960",
+    "sha": "76c9565feaaee7391af9627b7c3701d9b30ec6ca",
     "date": "2026-03-29",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v2.7.8",
     "commits": [
-      "bcc9e29"
+      "76c9565"
     ],
     "notes": [
       "Save-status indicator in the header"
@@ -391,13 +391,13 @@
   },
   {
     "tag": "v4.0.2",
-    "sha": "13b92dba32255e9b6eca1bf518e9b3ff5ae11101",
+    "sha": "74f8ef6b8101481b06064884bd41e97ac55107e5",
     "date": "2026-03-29",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v2.8.1",
     "commits": [
-      "13b92db"
+      "74f8ef6"
     ],
     "notes": [
       "Sync & Backup renamed Storage & Backup",
@@ -406,13 +406,13 @@
   },
   {
     "tag": "v4.1.0",
-    "sha": "8feba2eec9835e67dbd33059cabf89bd7d9f0f30",
+    "sha": "49fffc36da8093bb222c48cfe952e26fc383ea31",
     "date": "2026-03-29",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v2.8.5",
     "commits": [
-      "8feba2e"
+      "49fffc3"
     ],
     "notes": [
       "First-run welcome screen: save to a file, load a file, or use browser storage",
@@ -422,13 +422,13 @@
   },
   {
     "tag": "v4.1.1",
-    "sha": "f2e1099f50cbf05d9bac2dc27707344a481f38d7",
+    "sha": "8805175d43c088e34930796cf0d4c23b1d45447f",
     "date": "2026-03-29",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v2.8.6",
     "commits": [
-      "f2e1099"
+      "8805175"
     ],
     "notes": [
       "Clearing browser data no longer overwrites the linked file with empty data"
@@ -436,13 +436,13 @@
   },
   {
     "tag": "v4.2.0",
-    "sha": "07533b1e53ae5703e5916b8e52dda28ca3231bbc",
+    "sha": "5b1a0c08792ffafffaa5a4e29a6ef9bee02c2a7f",
     "date": "2026-03-29",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v2.9.2",
     "commits": [
-      "07533b1"
+      "5b1a0c0"
     ],
     "notes": [
       "Export Spreadsheet and Print in the menu",
@@ -452,14 +452,14 @@
   },
   {
     "tag": "v4.2.1",
-    "sha": "49ec3f72edd26ba479668c6fc2d78cf13add07f3",
+    "sha": "1e85189008292e737690231960e27697b73bc353",
     "date": "2026-03-29",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v2.9.3",
     "commits": [
-      "040bed8",
-      "49ec3f7"
+      "539d385",
+      "1e85189"
     ],
     "notes": [
       "Linked-file panel wording and styling"
@@ -467,13 +467,13 @@
   },
   {
     "tag": "v5.0.0",
-    "sha": "9e42abee44be7daa12abe6476e647888ba6b88ed",
+    "sha": "ac6e1c10c2bd57e2f17186ec02914b7482299bbd",
     "date": "2026-03-31",
     "type": "Major",
     "judgement_call": false,
     "previous_version": "v3.3.9",
     "commits": [
-      "9e42abe"
+      "ac6e1c1"
     ],
     "notes": [
       "**Breaking:** transactions now carry an ID and timestamp, and existing data is migrated automatically",
@@ -487,13 +487,13 @@
   },
   {
     "tag": "v5.0.1",
-    "sha": "88cdec2d8c2e0910f74bc6409820a62020fb9eb0",
+    "sha": "116b1456e4fc9f375bee9d7779b52bff5b35525a",
     "date": "2026-03-31",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v3.4.0",
     "commits": [
-      "88cdec2"
+      "116b145"
     ],
     "notes": [
       "Drive sign-in redirect moved to vaultsavings.app"
@@ -501,13 +501,13 @@
   },
   {
     "tag": "v5.0.2",
-    "sha": "9cd4f27145b96454432a82b103124df463d65ec3",
+    "sha": "68247e48be1be42b6cdecf738470b4f9c9d71a82",
     "date": "2026-03-31",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v3.4.1",
     "commits": [
-      "9cd4f27"
+      "68247e4"
     ],
     "notes": [
       "Welcome screen no longer appears during the Drive sign-in redirect"
@@ -515,13 +515,13 @@
   },
   {
     "tag": "v5.0.3",
-    "sha": "c6e10262314599965f5d541f00808cf66f17ebf5",
+    "sha": "90812b70c50441892611ee3216fe0fc81cb73f5d",
     "date": "2026-03-31",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v3.4.2",
     "commits": [
-      "c6e1026"
+      "90812b7"
     ],
     "notes": [
       "Further fix for the welcome screen appearing during Drive sign-in"
@@ -529,13 +529,13 @@
   },
   {
     "tag": "v5.0.4",
-    "sha": "912e0a1f4a65ddab43bfef2b05fccea49fdd8b19",
+    "sha": "2142398fcd99a381e4ed179a4a470df500166afe",
     "date": "2026-03-31",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v3.4.3",
     "commits": [
-      "912e0a1"
+      "2142398"
     ],
     "notes": [
       "Further fix for the welcome screen appearing during Drive sign-in"
@@ -543,13 +543,13 @@
   },
   {
     "tag": "v5.0.5",
-    "sha": "008b246b154c8a6abf5d1967fa9ec3a70696e741",
+    "sha": "39b2783cd9655feaf28a8cc13352037146915780",
     "date": "2026-03-31",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v3.4.4",
     "commits": [
-      "008b246"
+      "39b2783"
     ],
     "notes": [
       "Further fix for the welcome screen appearing during Drive sign-in",
@@ -558,13 +558,13 @@
   },
   {
     "tag": "v5.0.6",
-    "sha": "5f4c55b4bca1dd8201e6c655c5f3b4f4e35014b7",
+    "sha": "e91bbbb8ed1f57a2e409918a93cddfcaf1bff02c",
     "date": "2026-03-31",
     "type": "Patch",
     "judgement_call": true,
     "previous_version": "v3.4.5",
     "commits": [
-      "5f4c55b"
+      "e91bbbb"
     ],
     "notes": [
       "First-run welcome screen turned off (storage options remain in the menu)"
@@ -572,13 +572,13 @@
   },
   {
     "tag": "v5.0.7",
-    "sha": "a80d406742ce4917c2e0cc1d198a9844e36a01a3",
+    "sha": "650bc4a6faf6dca5814ef8207f2276f18941e5ca",
     "date": "2026-03-31",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v3.4.6",
     "commits": [
-      "a80d406"
+      "650bc4a"
     ],
     "notes": [
       "Clearer Drive sign-in errors"
@@ -586,13 +586,13 @@
   },
   {
     "tag": "v5.0.8",
-    "sha": "a796f8b09663c824b7e72392e8f72e21c580100c",
+    "sha": "332d86416c16b6b7d880890eccdb7e27a81465ae",
     "date": "2026-03-31",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v3.4.7",
     "commits": [
-      "a796f8b"
+      "332d864"
     ],
     "notes": [
       "Fixed Drive sign-in token exchange"
@@ -600,13 +600,13 @@
   },
   {
     "tag": "v5.0.9",
-    "sha": "33a73753aaa31d08a5b076307d8188e8ea869012",
+    "sha": "61829700913d05d3ed4fe9d47b074c9290b5e450",
     "date": "2026-04-01",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v3.4.8",
     "commits": [
-      "33a7375"
+      "6182970"
     ],
     "notes": [
       "Removes duplicate transactions created when two devices migrated old data separately"
@@ -614,13 +614,13 @@
   },
   {
     "tag": "v5.0.10",
-    "sha": "415c3854111913a6db31858be35c63e8cb97d4f2",
+    "sha": "6909f4c7563b31c5786a25f47db8535a0e2326c3",
     "date": "2026-04-01",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v3.5.0",
     "commits": [
-      "415c385"
+      "6909f4c"
     ],
     "notes": [
       "Prevents migration duplicates when connecting Drive on a new device"
@@ -628,13 +628,13 @@
   },
   {
     "tag": "v6.0.0",
-    "sha": "d39936075251e36c04e4bf3d044d503ec950c75b",
+    "sha": "cb64dfc43128fbd6a996265fc2959f845df8930b",
     "date": "2026-04-03",
     "type": "Major",
     "judgement_call": true,
     "previous_version": "v3.7.7",
     "commits": [
-      "d399360"
+      "cb64dfc"
     ],
     "notes": [
       "**Breaking:** migration for pre-v5.0.0 data removed, so transactions without IDs are skipped when merging or syncing",
@@ -643,13 +643,13 @@
   },
   {
     "tag": "v6.0.1",
-    "sha": "89c80c7349d77ad75977db7cd314f50360c901e4",
+    "sha": "a05d54c6ffb93024ad6ea929d6ebe457f6386b7d",
     "date": "2026-04-03",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v3.8.2",
     "commits": [
-      "89c80c7"
+      "a05d54c"
     ],
     "notes": [
       "Desktop menu grouped into sections",
@@ -658,13 +658,13 @@
   },
   {
     "tag": "v6.1.0",
-    "sha": "3756b691382a87bc71894c2dc095aab0f6dbcb50",
+    "sha": "5c649dd207a84703daad3833e5f55489bd9a08ad",
     "date": "2026-04-04",
     "type": "Minor",
     "judgement_call": true,
     "previous_version": "v4.1.3",
     "commits": [
-      "3756b69"
+      "5c649dd"
     ],
     "notes": [
       "Add, edit and delete recurring rules in dialogs",
@@ -675,13 +675,13 @@
   },
   {
     "tag": "v6.1.1",
-    "sha": "36a6a41b33f333a34d1dbc38f3b61e53dd64e530",
+    "sha": "6730655b7e42632f45615d046abae83010293e1a",
     "date": "2026-04-04",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v4.1.5",
     "commits": [
-      "36a6a41"
+      "6730655"
     ],
     "notes": [
       "Merge choice is kept when switching to Drive (survives the sign-in redirect)"
@@ -689,13 +689,13 @@
   },
   {
     "tag": "v6.1.2",
-    "sha": "f1470b13c9d6b1ba4a5cbf530eb3d99dcb935c02",
+    "sha": "7e8ee9031daa98b60b0e917f931f729ca3736775",
     "date": "2026-04-04",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v4.1.7",
     "commits": [
-      "f1470b1"
+      "7e8ee90"
     ],
     "notes": [
       "Deleted recurring rules no longer come back after syncing",
@@ -704,13 +704,13 @@
   },
   {
     "tag": "v6.1.3",
-    "sha": "970f53ee2574e19ad7f9a0932a3093c68cbea493",
+    "sha": "bc25e0d454c5879333f61f95c6797f958eb1bfa3",
     "date": "2026-04-04",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v4.2.0",
     "commits": [
-      "970f53e"
+      "bc25e0d"
     ],
     "notes": [
       "Linking a local file offers the same merge/overwrite choice as Drive",
@@ -719,13 +719,13 @@
   },
   {
     "tag": "v6.1.4",
-    "sha": "a81bb128ba21667775cd003c5667e8da620aae06",
+    "sha": "e8c2c408e98b188db7eeeb97debbfd96a148b493",
     "date": "2026-04-04",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v4.2.1",
     "commits": [
-      "a81bb12"
+      "e8c2c40"
     ],
     "notes": [
       "New home-screen icon for iPhone and iPad"
@@ -733,13 +733,13 @@
   },
   {
     "tag": "v6.2.0",
-    "sha": "b5c8325889ae094707eea5cea5c46caf8e46d372",
+    "sha": "3975dd3fbc8be19fb0cd3d6a94d51087c73ee26a",
     "date": "2026-04-05",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v4.4.2",
     "commits": [
-      "b5c8325"
+      "3975dd3"
     ],
     "notes": [
       "Privacy Policy page",
@@ -748,13 +748,13 @@
   },
   {
     "tag": "v6.2.1",
-    "sha": "1b4033453ca36d4dad1b0e6338ed641bb27e879b",
+    "sha": "737718d300cdd5137a79b7419a94594cc12276a7",
     "date": "2026-04-05",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v4.4.5",
     "commits": [
-      "1b40334"
+      "737718d"
     ],
     "notes": [
       "Save-status guide made more compact"
@@ -762,13 +762,13 @@
   },
   {
     "tag": "v6.3.0",
-    "sha": "5fadbe42e57adead47a3a4cd862144d97b25bac5",
+    "sha": "f821de03e1b8a36516dbcb9cae54a1da1c2cdead",
     "date": "2026-04-07",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v4.7.7",
     "commits": [
-      "5fadbe4"
+      "f821de0"
     ],
     "notes": [
       "Choose your currency, with conversion at live exchange rates",
@@ -779,14 +779,14 @@
   },
   {
     "tag": "v6.4.0",
-    "sha": "6752b719c1d0a02926013741f318ba9f4b272f67",
+    "sha": "d1a2fe30fd4466a4481f18ff3a8c55385aee6699",
     "date": "2026-04-19 to 2026-04-20",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v5.4.18",
     "commits": [
-      "d4be840",
-      "6752b71"
+      "c9322b8",
+      "d1a2fe3"
     ],
     "notes": [
       "Multiple savings accounts, each with its own currency",
@@ -798,13 +798,13 @@
   },
   {
     "tag": "v6.4.1",
-    "sha": "b442641bd61ee02680b036a6b4393aaaff48d6b0",
+    "sha": "bf7ed210de3c39c0f8bc71e8867a3c5756511f6d",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.19",
     "commits": [
-      "b442641"
+      "bf7ed21"
     ],
     "notes": [
       "AI connection test no longer retries when rate-limited"
@@ -812,13 +812,13 @@
   },
   {
     "tag": "v6.4.2",
-    "sha": "1258dbb085b6b5453a35b34f4679ca9684cfe66f",
+    "sha": "280700829a75753ae3bb50840abcb003c919a2cb",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.21",
     "commits": [
-      "1258dbb"
+      "2807008"
     ],
     "notes": [
       "Saved AI keys are shown collapsed",
@@ -827,13 +827,13 @@
   },
   {
     "tag": "v6.4.3",
-    "sha": "7445e211bb1e2109608bd5635a7a2947e654f836",
+    "sha": "8f55b3599071b9ec775f7352d73b6d9776e7f3d5",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.22",
     "commits": [
-      "7445e21"
+      "8f55b35"
     ],
     "notes": [
       "Clearer AI quota error",
@@ -842,13 +842,13 @@
   },
   {
     "tag": "v6.4.4",
-    "sha": "4d6edce406fb43ac40748321cabef06429704549",
+    "sha": "48e8d40b1fc594fab2e0ce114491fec3e2b78186",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.24",
     "commits": [
-      "4d6edce"
+      "48e8d40"
     ],
     "notes": [
       "AI connection test falls back to the main model if the test model is retired"
@@ -856,13 +856,13 @@
   },
   {
     "tag": "v6.5.0",
-    "sha": "3e7f6c0d5fe9618338b3828323f5eb242738ab33",
+    "sha": "990dff33a9061f56bf3f515dd1d69e40849be1c4",
     "date": "2026-04-20",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v5.4.25",
     "commits": [
-      "3e7f6c0"
+      "990dff3"
     ],
     "notes": [
       "Import (AI) added to the menu"
@@ -870,13 +870,13 @@
   },
   {
     "tag": "v6.5.1",
-    "sha": "72194fa7fd2eca28d598096f886b36665d736e4f",
+    "sha": "8a59805702d89fa58a7e0b98ef3120143e1a9324",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.26",
     "commits": [
-      "72194fa"
+      "8a59805"
     ],
     "notes": [
       "Retries when the AI provider is overloaded"
@@ -884,13 +884,13 @@
   },
   {
     "tag": "v6.5.2",
-    "sha": "9e024efef7b8592769e0a778dbef0ee5a2f1aac7",
+    "sha": "d3d1585858d13506ff2b4bf99d5966e0c515c510",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.27",
     "commits": [
-      "9e024ef"
+      "d3d1585"
     ],
     "notes": [
       "Hidden shortcut to export AI import results as JSON"
@@ -898,13 +898,13 @@
   },
   {
     "tag": "v6.5.3",
-    "sha": "845d0d67ab6046f88ae3044eb6f0f96c190c5bbe",
+    "sha": "89a2e584f317adf66a042623e08f2e4b2be08d71",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.28",
     "commits": [
-      "845d0d6"
+      "89a2e58"
     ],
     "notes": [
       "Hidden export shortcut removed",
@@ -913,13 +913,13 @@
   },
   {
     "tag": "v6.5.4",
-    "sha": "7d0f43c59cbc8d7e0cf656442246bfb0e551a5be",
+    "sha": "49d812fcc9a3dcf650faa0c084b94e1e7a0bb8b7",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.29",
     "commits": [
-      "7d0f43c"
+      "49d812f"
     ],
     "notes": [
       "Hidden export shortcut restored as Ctrl+Shift+X"
@@ -927,13 +927,13 @@
   },
   {
     "tag": "v6.5.5",
-    "sha": "876e5e7a1d19a1106bfe0784b6ba86f4565e1423",
+    "sha": "8621d571b160cc6645f077fd114cd93b9e9ed499",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.31",
     "commits": [
-      "876e5e7"
+      "8621d57"
     ],
     "notes": [
       "AI retries back off gradually",
@@ -942,13 +942,13 @@
   },
   {
     "tag": "v6.5.6",
-    "sha": "0601f28d5728c3c36a683091556b05db011f17c2",
+    "sha": "461e800d12d09615d98f9dc48259ca09b738b610",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.32",
     "commits": [
-      "0601f28"
+      "461e800"
     ],
     "notes": [
       "Switched to Gemini 2.0 Flash",
@@ -957,13 +957,13 @@
   },
   {
     "tag": "v6.5.7",
-    "sha": "02a2d7344c9b891e2cf94545793f63bedcd746ea",
+    "sha": "72ea02a1cc8c6e92a63305a798b6fe5997abe350",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.33",
     "commits": [
-      "02a2d73"
+      "72ea02a"
     ],
     "notes": [
       "Switched to Gemini 2.5 Flash-Lite"
@@ -971,13 +971,13 @@
   },
   {
     "tag": "v6.5.8",
-    "sha": "dfe54d27f45df395c5a8e20978d9d922a4060e70",
+    "sha": "9862368992ba610f1ea2b57f3bbefa854635d509",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.34",
     "commits": [
-      "dfe54d2"
+      "9862368"
     ],
     "notes": [
       "AI import is stricter about what counts as interest"
@@ -985,13 +985,13 @@
   },
   {
     "tag": "v6.5.9",
-    "sha": "02ad9701c15ec8347f007ebc4b3b450ec3138462",
+    "sha": "e30d9204494b35b793a0bf131969d4c3973d467e",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.35",
     "commits": [
-      "02ad970"
+      "e30d920"
     ],
     "notes": [
       "AI import no longer skips rows just because they mention interest"
@@ -999,13 +999,13 @@
   },
   {
     "tag": "v6.5.10",
-    "sha": "a718b9f5f02c5c60a47cfd3ed832dc3e8fc5e9d7",
+    "sha": "00567fd8ea82defd1f42e4225fb645570db48697",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.36",
     "commits": [
-      "a718b9f"
+      "00567fd"
     ],
     "notes": [
       "Spreadsheet imports read every sheet, not just the first"
@@ -1013,13 +1013,13 @@
   },
   {
     "tag": "v6.5.11",
-    "sha": "e0c304d34b69a03c4657b56a076efb6142862bc1",
+    "sha": "6dfb3d6503fb4b78d4412968618cab371f9a4c71",
     "date": "2026-04-20",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.37",
     "commits": [
-      "e0c304d"
+      "6dfb3d6"
     ],
     "notes": [
       "AI import detects pending transactions"
@@ -1027,13 +1027,13 @@
   },
   {
     "tag": "v6.5.12",
-    "sha": "2b11c3065fa0ed89242c8f28e748411b6c7eb5df",
+    "sha": "5303eadc5ed6ddec6182e2acb6c2aa1e7527a439",
     "date": "2026-04-21",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.38",
     "commits": [
-      "2b11c30"
+      "5303ead"
     ],
     "notes": [
       "AI import prompt wording tweak"
@@ -1041,13 +1041,13 @@
   },
   {
     "tag": "v6.5.13",
-    "sha": "8bb308f1589b4b84e4b64b2adc43bdda63d0c007",
+    "sha": "e217793bc71cc5eedfc0905229b48671b8f73d5f",
     "date": "2026-04-21",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.39",
     "commits": [
-      "8bb308f"
+      "e217793"
     ],
     "notes": [
       "AI import handles statements with separate Debit and Credit columns"
@@ -1055,16 +1055,16 @@
   },
   {
     "tag": "v6.5.14",
-    "sha": "83dfd554705784bd68531b3e106adfb2299c2c4c",
+    "sha": "aedc831cd1af3a641c056a7bfec8edeb501c41ea",
     "date": "2026-04-22",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.42",
     "commits": [
-      "dafc875",
-      "1df2439",
-      "9ce5523",
-      "83dfd55"
+      "5970ec6",
+      "3f5b32b",
+      "8a4e0be",
+      "aedc831"
     ],
     "notes": [
       "Smoother per-file import progress",
@@ -1075,13 +1075,13 @@
   },
   {
     "tag": "v6.5.15",
-    "sha": "346f0b91534f1f0d0e042d4e35d9f0359f494fbe",
+    "sha": "6bc420342e32ae629cad2cd75aeec310fb129a71",
     "date": "2026-04-22",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.48",
     "commits": [
-      "346f0b9"
+      "6bc4203"
     ],
     "notes": [
       "Stray spaces trimmed from AI keys"
@@ -1089,13 +1089,13 @@
   },
   {
     "tag": "v6.5.16",
-    "sha": "f961a3971a00114fbecf14cb18843d260272008f",
+    "sha": "8272d8a63427ed04140e37742bac9ea0a1263e36",
     "date": "2026-04-22",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.49",
     "commits": [
-      "f961a39"
+      "8272d8a"
     ],
     "notes": [
       "Removed AI keys are no longer restored by sync"
@@ -1103,13 +1103,13 @@
   },
   {
     "tag": "v6.6.0",
-    "sha": "1c159853587a734603ea623a89e53ef4ff04dd28",
+    "sha": "b74f7df48809b0357873a5b7976232c8c490d6c5",
     "date": "2026-04-23",
     "type": "Minor",
     "judgement_call": true,
     "previous_version": "v5.4.51",
     "commits": [
-      "1c15985"
+      "b74f7df"
     ],
     "notes": [
       "AI import accepts TXT and SVG files",
@@ -1119,13 +1119,13 @@
   },
   {
     "tag": "v6.6.1",
-    "sha": "e69213c5ca10462fe54436b7edeb8f42032271d6",
+    "sha": "79dd3673b28e5c2c16b98b5901401791d5a85723",
     "date": "2026-04-23",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.52",
     "commits": [
-      "e69213c"
+      "79dd367"
     ],
     "notes": [
       "Progress bar code tidy-up"
@@ -1133,13 +1133,13 @@
   },
   {
     "tag": "v6.6.2",
-    "sha": "35bfeddc828f4da0b446b16137a8bce44a1f688a",
+    "sha": "83c67f6676f22b679110ba5a4bc8239a6b3c2cdb",
     "date": "2026-04-23",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.53",
     "commits": [
-      "35bfedd"
+      "83c67f6"
     ],
     "notes": [
       "Progress bar animation restyled"
@@ -1147,13 +1147,13 @@
   },
   {
     "tag": "v6.6.3",
-    "sha": "9ee771f2a0b4bf30b4cf53436d9417df5ef0bf9d",
+    "sha": "77777f08bed5bd08337d810b3800ab8a383be28f",
     "date": "2026-04-23",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.54",
     "commits": [
-      "9ee771f"
+      "77777f0"
     ],
     "notes": [
       "PDF import works with Grok"
@@ -1161,13 +1161,13 @@
   },
   {
     "tag": "v6.6.4",
-    "sha": "b463ee95e213539e4e3989a215925aa964cff18c",
+    "sha": "6dd27175e32a8cb3b4622537db47032e1cd1124c",
     "date": "2026-04-23",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.55",
     "commits": [
-      "b463ee9"
+      "6dd2717"
     ],
     "notes": [
       "Fixed Grok request format"
@@ -1175,13 +1175,13 @@
   },
   {
     "tag": "v6.6.5",
-    "sha": "e8dd2f3ff935a2445bf67b5e72d5ded9b45d175a",
+    "sha": "9fb1afad80c4a24d9eff1ce83916585ec3f98958",
     "date": "2026-04-23",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.56",
     "commits": [
-      "e8dd2f3"
+      "9fb1afa"
     ],
     "notes": [
       "AI import interest rule tweak"
@@ -1189,13 +1189,13 @@
   },
   {
     "tag": "v6.6.6",
-    "sha": "3caf97e37235de727075196f6ff07fcf12646f17",
+    "sha": "f8afe238db2916fdcf4571f9ce80e96bf1f088ff",
     "date": "2026-04-23",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.57",
     "commits": [
-      "3caf97e"
+      "f8afe23"
     ],
     "notes": [
       "SVG imports send only the text content"
@@ -1203,13 +1203,13 @@
   },
   {
     "tag": "v6.6.7",
-    "sha": "cf87bd40831f6bebf799d9318c42380acc816554",
+    "sha": "b26371063f0c095e15a2c959d7780f4011197a60",
     "date": "2026-04-23",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.58",
     "commits": [
-      "cf87bd4"
+      "b263710"
     ],
     "notes": [
       "Retries when the AI returns no transactions"
@@ -1217,13 +1217,13 @@
   },
   {
     "tag": "v6.6.8",
-    "sha": "5a65b73d69204cad0dc24e629ea6db18d7619a57",
+    "sha": "4e4af381c7a7700f717bb56c71ce21fcfb894c79",
     "date": "2026-04-23",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.59",
     "commits": [
-      "5a65b73"
+      "4e4af38"
     ],
     "notes": [
       "SVG files skip image conversion"
@@ -1231,13 +1231,13 @@
   },
   {
     "tag": "v6.7.0",
-    "sha": "2effa997a29acd0c92983029e0a806c4384e2eb9",
+    "sha": "2010aebfcf55d74a5ffc65b93c55fdfbfb6d8d6d",
     "date": "2026-05-07",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v5.4.92",
     "commits": [
-      "2effa99"
+      "2010aeb"
     ],
     "notes": [
       "Transaction list is paginated",
@@ -1248,13 +1248,13 @@
   },
   {
     "tag": "v6.7.1",
-    "sha": "076066c320ad7f8e94f672bfe9c349313fc6116d",
+    "sha": "3501d804ca5ed09434ffed80178bf395037a5e6e",
     "date": "2026-05-08",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": "v5.4.93",
     "commits": [
-      "076066c"
+      "3501d80"
     ],
     "notes": [
       "Fixed duplicate transaction IDs that made deleted or recurring transactions reappear"
@@ -1262,13 +1262,13 @@
   },
   {
     "tag": "v6.8.0",
-    "sha": "8eec5d93c2844162f02df72056ba2edb07da6d01",
+    "sha": "0c5642deb644d61553e7f1695f290b77768879c6",
     "date": "2026-07-14",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v5.5.61",
     "commits": [
-      "8eec5d9"
+      "0c5642d"
     ],
     "notes": [
       "Home dashboard: overview, this month, trend, projection, interest earned, savings streak, upcoming and comparisons",
@@ -1280,13 +1280,13 @@
   },
   {
     "tag": "v6.9.0",
-    "sha": "e5c291274b23fcfeab9db741966c1812d4c55402",
+    "sha": "68f6cfd0f8d464c2b0ff35af68b5339fe45e965b",
     "date": "2026-10-06",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v5.11.9",
     "commits": [
-      "e5c2912"
+      "68f6cfd"
     ],
     "notes": [
       "Savings goals",
@@ -1299,13 +1299,13 @@
   },
   {
     "tag": "v6.10.0",
-    "sha": "15a86d0ff28b880fdbdbd95c6a9b18befc8c11fb",
+    "sha": "91d1186e589a55f9f7e6d697eba8b1a2719b6d6a",
     "date": "2026-11-07",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": "v5.11.10",
     "commits": [
-      "15a86d0"
+      "91d1186"
     ],
     "notes": [
       "Fixed the transaction list jumping to another year or month after adding or editing a transaction",
@@ -1314,14 +1314,14 @@
   },
   {
     "tag": "v6.10.1",
-    "sha": "61c0986b18a6e23ce97ad0c83e788415211db68f",
+    "sha": "9c1bbe2e2ed9233010ab9a6e1176de891c54612f",
     "date": "2026-11-07",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "61c0986"
+      "9c1bbe2"
     ],
     "notes": [
       "Interest rate notes are marked ¹ ² ³ instead of † * ~"
@@ -1329,14 +1329,14 @@
   },
   {
     "tag": "v6.10.2",
-    "sha": "4bfebec68c3e282cb276ec5ff053fdf70ae2b903",
+    "sha": "0ac5bb19f88d38b5d277663d34bfe212203b2ad0",
     "date": "2026-11-07",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "4bfebec"
+      "0ac5bb1"
     ],
     "notes": [
       "Fixed the Advanced search link on Home overlapping the greeting beneath it",
@@ -1345,14 +1345,14 @@
   },
   {
     "tag": "v6.10.3",
-    "sha": "25858737bd14d2c3e92d3c16661d8a360034af8b",
+    "sha": "4d5fc0822984ce39d95d79d426fc7ada3a8f4269",
     "date": "2026-11-07",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "2585873"
+      "4d5fc08"
     ],
     "notes": [
       "Printing a transaction list keeps your sort order, and the printout says how it's sorted"
@@ -1360,14 +1360,14 @@
   },
   {
     "tag": "v6.10.4",
-    "sha": "6b0584eb733ede3c2d1a5de83e56df16c965644e",
+    "sha": "d0c9a92bbbf2ec054bce71119b553815a499183a",
     "date": "2026-11-07",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "6b0584e"
+      "d0c9a92"
     ],
     "notes": [
       "Fixed iPhone zooming in when you tap the financial-year start day or month"
@@ -1375,14 +1375,14 @@
   },
   {
     "tag": "v6.11.0",
-    "sha": "76b918af0a726242f869e43922b7b3bfe23ed6f9",
+    "sha": "c812630172274b97ce3e3fbf4c0c7c04aa012492",
     "date": "2026-11-07",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "76b918a"
+      "c812630"
     ],
     "notes": [
       "Search is now Advanced Search: one search bar that understands amounts, accounts, months, types and \"recurring\", plus a Filters panel for dates (including a custom range), types, accounts, amounts, recurring rules and currencies",
@@ -1397,14 +1397,14 @@
   },
   {
     "tag": "v6.12.0",
-    "sha": "a21613649027fa164c955281965e1b89da9e0678",
+    "sha": "4811769ebda5e02c1a5e706dac5ffc34f5d236ae",
     "date": "2026-11-08",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "a216136"
+      "4811769"
     ],
     "notes": [
       "Sync no longer duplicates transactions when another device uses a different year format or financial-year start, or when a date is moved into another year",
@@ -1431,14 +1431,14 @@
   },
   {
     "tag": "v6.12.1",
-    "sha": "bc47c569c0f16b74732e04875c5926e9e53bdeeb",
+    "sha": "70685c556cd596bbd5d8acf0886dfdfb28fdce7f",
     "date": "2026-11-09",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "bc47c56"
+      "70685c5"
     ],
     "notes": [
       "Net is green when you're ahead and red when you're behind, everywhere it's shown. The header, Advanced Search, Home's This Month card and Print showed it in gold"
@@ -1446,14 +1446,14 @@
   },
   {
     "tag": "v6.13.0",
-    "sha": "ba625ed8826fff825c0a91280e6ab729d1bba66c",
+    "sha": "9f51c43bda37f2660e57da19f30bdd4f84358a77",
     "date": "2026-11-09",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "ba625ed"
+      "9f51c43"
     ],
     "notes": [
       "Back and swipe-back now take you to the previous screen, and close an open menu, sheet or popup first, instead of leaving Vault. A form you've typed into stays open",
@@ -1465,14 +1465,14 @@
   },
   {
     "tag": "v6.14.0",
-    "sha": "1ed33b74746c69bc034220e194011c0a744c3fd9",
+    "sha": "48d6046e18a1a0bd069a95abe28a930cdeebc252",
     "date": "2026-11-09",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "1ed33b7"
+      "48d6046"
     ],
     "notes": [
       "On a phone, a tab bar at the bottom (Home, Transactions, Add, Search and Menu) replaces the floating Menu and Add New buttons, so they no longer cover your amounts. Tap the tab you're on to jump back to the top",
@@ -1484,14 +1484,14 @@
   },
   {
     "tag": "v6.15.0",
-    "sha": "765261d9e94f8a485a75710187a8fed07fd77f9d",
+    "sha": "04398adffb7ef771a77fe171af3870ea749c757a",
     "date": "2026-11-09",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "765261d"
+      "04398ad"
     ],
     "notes": [
       "A new look: a deeper black, a richer gold with a gradient on your balance, and brighter greens, reds and blues",
@@ -1502,14 +1502,14 @@
   },
   {
     "tag": "v6.15.1",
-    "sha": "58fbe7f852d4ca6cf5f5d1ea9481be95a584088b",
+    "sha": "389c46597c9230b1cad0e5ca6694ac5cfb9681cf",
     "date": "2026-11-09",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "58fbe7f"
+      "389c465"
     ],
     "notes": [
       "Numbers are easier to read: amounts and figures on Home, in Search and in chart pop-ups use a clearer, bolder font with evenly spaced digits",
@@ -1518,14 +1518,14 @@
   },
   {
     "tag": "v6.15.2",
-    "sha": "3105c24b28314f0f97ae19dd55561534ddde4269",
+    "sha": "837cee0cae694e94c3ebe32d123b7fa3a8991a0a",
     "date": "2026-11-09",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "3105c24"
+      "837cee0"
     ],
     "notes": [
       "The period picker opens with every year folded, and the button that opens a year is bigger",
@@ -1535,14 +1535,14 @@
   },
   {
     "tag": "v6.16.0",
-    "sha": "7b739d7796f648dbdcbe30e13ba46f8cb1061391",
+    "sha": "81474754b5eb88f320c517717b944be90329ce2f",
     "date": "2026-11-09",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "7b739d7"
+      "8147475"
     ],
     "notes": [
       "Popups share one look: on a phone they slide up from the bottom as trays, and on a computer they're the same centred card",
@@ -1557,14 +1557,14 @@
   },
   {
     "tag": "v6.16.1",
-    "sha": "90522451277dd927fc27f31675af843bb0339d29",
+    "sha": "7ce04f5f4b4e832266d14636b116b0f0527608e1",
     "date": "2026-11-09",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "9052245"
+      "7ce04f5"
     ],
     "notes": [
       "Settings, About and Privacy open as trays on a phone, and as the same card as other popups on a computer",
@@ -1577,14 +1577,14 @@
   },
   {
     "tag": "v6.16.2",
-    "sha": "20d5907c764bb39582516b6318bebb78d11bd174",
+    "sha": "fe19ff998ffd24ebd2fc9212e7198f1c7d8594d1",
     "date": "2026-11-09",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "20d5907"
+      "fe19ff9"
     ],
     "notes": [
       "A new app icon: a bolder vault door in rich gold that fills the Home Screen tile. The browser tab shows the same icon"
@@ -1592,14 +1592,14 @@
   },
   {
     "tag": "v6.16.3",
-    "sha": "269f24f0ef5e476824eca749a01de6f9eab89037",
+    "sha": "bc5d97943139199c1071dbb6fe8f26882fd5e5e6",
     "date": "2026-11-09",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "269f24f"
+      "bc5d979"
     ],
     "notes": [
       "Trays follow your finger when you drag them down, instead of lagging behind",
@@ -1608,14 +1608,14 @@
   },
   {
     "tag": "v6.16.4",
-    "sha": "f38165a013f5a7e57e1508eafc353da7765a9f7b",
+    "sha": "4d21976924834e1150ad4a0d8e870ecf7abfa3ab",
     "date": "2026-11-09",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "f38165a"
+      "4d21976"
     ],
     "notes": [
       "Switching Add transaction to or from Interest no longer makes the tray jump. The recurring option folds away smoothly",
@@ -1627,14 +1627,14 @@
   },
   {
     "tag": "v6.16.5",
-    "sha": "b8610170d04ccb4de1263fd71013fcf26431edd8",
+    "sha": "4f3ba1ecd44c374280fcaf7b1246fc5437e9b4a6",
     "date": "2026-11-09",
     "type": "Patch",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "b861017"
+      "4f3ba1e"
     ],
     "notes": [
       "Trays open in one smooth motion, without the stutter",
@@ -1646,14 +1646,14 @@
   },
   {
     "tag": "v6.17.0",
-    "sha": "4fa96821d0574d14e76789d7a1ced3fbfe8597f7",
+    "sha": "28d59eb812d665649a803b26eb8912dd347627fe",
     "date": "2026-11-09",
     "type": "Minor",
     "judgement_call": false,
     "previous_version": null,
     "versioned_at_release": true,
     "commits": [
-      "4fa9682"
+      "28d59eb"
     ],
     "notes": [
       "On a phone, moving from one tray to another slides sideways with a gentle fade, and the tray glides to its new height. Back and ‹ slide back the other way",
@@ -1665,9 +1665,9 @@
   },
   {
     "tag": "v6.17.1",
-    "sha": "c7a966c7269a1b4714cf1df5adbd430ab4e13b56",
+    "sha": "8a4e6ecfc7b39236d92d6a93f47c7654c2f21eb4",
     "commits": [
-      "c7a966c"
+      "8a4e6ec"
     ],
     "date": "2026-11-11",
     "type": "Patch",
@@ -1682,9 +1682,9 @@
   },
   {
     "tag": "v6.18.0",
-    "sha": "4beb8ace965c40c5eea3100a5658e242308da61e",
+    "sha": "abf5271fd31c437fa84221d56bf1238688f1a9fc",
     "commits": [
-      "4beb8ac"
+      "abf5271"
     ],
     "date": "2026-11-11",
     "type": "Minor",
@@ -1701,9 +1701,9 @@
   },
   {
     "tag": "v6.18.1",
-    "sha": "8e57fa4d011326dbc5198cf0cc12ff6e74f2edc0",
+    "sha": "9e1b17126c75d4ba2719eecb4c0acae8de0976bc",
     "commits": [
-      "8e57fa4"
+      "9e1b171"
     ],
     "date": "2026-11-11",
     "type": "Patch",
@@ -1718,9 +1718,9 @@
   },
   {
     "tag": "v6.18.2",
-    "sha": "5b26457b1ccb7ae2415783aadb807150b6a14292",
+    "sha": "c8f2c33bbe7f44483ccfb11ab146d7ad78c9ecfc",
     "commits": [
-      "5b26457"
+      "c8f2c33"
     ],
     "date": "2026-11-11",
     "type": "Patch",
@@ -1733,9 +1733,9 @@
   },
   {
     "tag": "v6.18.3",
-    "sha": "908f7a703deee8c1636b3502ea5e05cac1a1d374",
+    "sha": "85184e4890685a3f59763dac8ad4201caff23da7",
     "commits": [
-      "908f7a7"
+      "85184e4"
     ],
     "date": "2026-11-15",
     "type": "Patch",
@@ -1750,9 +1750,9 @@
   },
   {
     "tag": "v6.18.4",
-    "sha": "1305115603823d18878bb8ad21490b8095c7af20",
+    "sha": "e83ed90f76bc30f49861fbb9e42462c30b4fe4de",
     "commits": [
-      "1305115"
+      "e83ed90"
     ],
     "date": "2026-11-15",
     "type": "Patch",
@@ -1766,9 +1766,9 @@
   },
   {
     "tag": "v6.18.5",
-    "sha": "4088b60abf55942bcf7262565049ec3559e1db37",
+    "sha": "e09dc7f83ae4bcc1aa4840a23aa2a3c427b19f2f",
     "commits": [
-      "4088b60"
+      "e09dc7f"
     ],
     "date": "2026-11-15",
     "type": "Patch",
@@ -1781,9 +1781,9 @@
   },
   {
     "tag": "v6.18.6",
-    "sha": "6605220d50e8e5195d9d4720857721493de26ae0",
+    "sha": "02364fdfc1cc5999602c4edc52665f510477e1f4",
     "commits": [
-      "6605220"
+      "02364fd"
     ],
     "date": "2026-11-15",
     "type": "Patch",
@@ -1809,9 +1809,9 @@
   },
   {
     "tag": "v6.19.0",
-    "sha": "65380929f8458ca608ae7628001fc2a5882adbe5",
+    "sha": "3d743eb506134ace61f4d4ad488711b7641044bd",
     "commits": [
-      "6538092"
+      "3d743eb"
     ],
     "date": "2026-11-15",
     "type": "Minor",
@@ -1825,9 +1825,9 @@
   },
   {
     "tag": "v6.19.1",
-    "sha": "9c1501c9332f700b2df7bb4e72d3bd39193e6302",
+    "sha": "1cd43917a95b4f1e1248cdfe7881cffa74e087ff",
     "commits": [
-      "9c1501c"
+      "1cd4391"
     ],
     "date": "2026-11-15",
     "type": "Patch",
@@ -1845,9 +1845,9 @@
   },
   {
     "tag": "v6.20.0",
-    "sha": "78453fcabdfa4b9ce29e46b4ea34f8094e19c1f0",
+    "sha": "fc6b56840fd18f1351608fd234781df9757c79f8",
     "commits": [
-      "78453fc"
+      "fc6b568"
     ],
     "date": "2026-11-15",
     "type": "Minor",
@@ -1863,9 +1863,9 @@
   },
   {
     "tag": "v6.20.1",
-    "sha": "72cb4a9b070be51c6f71edfc2d51fed4e18a07ea",
+    "sha": "93c14e3b9007ec5480979edffbc63407c3a50396",
     "commits": [
-      "72cb4a9"
+      "93c14e3"
     ],
     "date": "2026-11-15",
     "type": "Patch",
@@ -1881,9 +1881,9 @@
   },
   {
     "tag": "v7.0.0",
-    "sha": "55f281e83b6ad7f1f89c4e9868993d9a0c234902",
+    "sha": "23ee541c4207926695daaf6cd2150d875fc6b487",
     "commits": [
-      "55f281e"
+      "23ee541"
     ],
     "date": "2026-11-15",
     "type": "Major",
@@ -1899,9 +1899,9 @@
   },
   {
     "tag": "v7.0.1",
-    "sha": "125e7ac0447b0e1b9905cabbe6b8d2afbdb93174",
+    "sha": "403da8badde347c96fcbcfdde2517d33ca19a4f1",
     "commits": [
-      "125e7ac"
+      "403da8b"
     ],
     "date": "2026-11-15",
     "type": "Patch",
@@ -1914,9 +1914,9 @@
   },
   {
     "tag": "v7.1.0",
-    "sha": "1b8386dae08fdd9251ccd3ed11636d889e879807",
+    "sha": "d8656130926d8208501fe1d31b7377fe1661fc8a",
     "commits": [
-      "1b8386d"
+      "d865613"
     ],
     "date": "2026-11-16",
     "type": "Minor",
@@ -1933,9 +1933,9 @@
   },
   {
     "tag": "v7.1.1",
-    "sha": "7d21c8a899479fe0bb62a742c467a03aa04adbc2",
+    "sha": "3b7400a55616bb6c65ef64d05d98274407ba65fb",
     "commits": [
-      "7d21c8a"
+      "3b7400a"
     ],
     "date": "2026-11-16",
     "type": "Patch",
@@ -1950,9 +1950,9 @@
   },
   {
     "tag": "v7.2.0",
-    "sha": "0c5395d06f7b48bdb910a5c0e5e0f9c7e17ebf9b",
+    "sha": "4b29a57e8d2c55f96f41bfbb115562aaa27c6b18",
     "commits": [
-      "0c5395d"
+      "4b29a57"
     ],
     "date": "2026-11-16",
     "type": "Minor",
@@ -1970,9 +1970,9 @@
   },
   {
     "tag": "v7.2.1",
-    "sha": "181259a70ef5e02576e1ae1f5237966e5c519457",
+    "sha": "8b6b94b121d48f2e302cd99f338580b255bc4be1",
     "commits": [
-      "181259a"
+      "8b6b94b"
     ],
     "date": "2026-11-16",
     "type": "Patch",
@@ -1990,9 +1990,9 @@
   },
   {
     "tag": "v7.3.0",
-    "sha": "c7caba5c2d7a0ef28cfafb76a7070e4388535c92",
+    "sha": "084504d19c224c04449107b3adb356a0063a7334",
     "commits": [
-      "c7caba5"
+      "084504d"
     ],
     "date": "2026-11-16",
     "type": "Minor",
@@ -2010,9 +2010,9 @@
   },
   {
     "tag": "v7.3.1",
-    "sha": "623980aa1e17d3d176b1e042cdf422545562b36a",
+    "sha": "c2aa943c0dc2281617e826420db8056af7a3a174",
     "commits": [
-      "623980a"
+      "c2aa943"
     ],
     "date": "2026-11-20",
     "type": "Patch",
@@ -2035,9 +2035,9 @@
   },
   {
     "tag": "v8.0.0",
-    "sha": "3806391afa3eb2f0c2c353e107020c894857b327",
+    "sha": "7e5c70c216c05bef2418f508af0194add4750dba",
     "commits": [
-      "3806391"
+      "7e5c70c"
     ],
     "date": "2026-11-20",
     "type": "Major",
@@ -2063,9 +2063,9 @@
   },
   {
     "tag": "v8.1.0",
-    "sha": "43e0f932b6709eab992f371f8d0c85b47d5e34a8",
+    "sha": "b09e2866e913bfedd8a905f17c587c1765923fb1",
     "commits": [
-      "43e0f93"
+      "b09e286"
     ],
     "date": "2026-12-01",
     "type": "Minor",
@@ -2100,9 +2100,9 @@
   },
   {
     "tag": "v8.1.1",
-    "sha": "a7eb0baaac0dce16ada85de119010021c0cbfccd",
+    "sha": "e99f6f0bd036a16435b707b401f46bf59d0a83f3",
     "commits": [
-      "a7eb0ba"
+      "e99f6f0"
     ],
     "date": "2026-12-01",
     "type": "Patch",
@@ -2116,9 +2116,9 @@
   },
   {
     "tag": "v8.1.2",
-    "sha": "99d00022c9bce5926da85abe266f03087ad738fa",
+    "sha": "004cc55832e168de0818ecae498ef4d4af6761ca",
     "commits": [
-      "99d0002"
+      "004cc55"
     ],
     "date": "2026-12-01",
     "type": "Patch",
@@ -2133,9 +2133,9 @@
   },
   {
     "tag": "v8.1.3",
-    "sha": "eedab428cbf38fc8281c6f8660a951e0fd02a66c",
+    "sha": "45760af0515e4286816320ba6ab798e4980b2381",
     "commits": [
-      "eedab42"
+      "45760af"
     ],
     "date": "2026-12-02",
     "type": "Patch",
@@ -2148,9 +2148,9 @@
   },
   {
     "tag": "v8.1.4",
-    "sha": "743e194bec21374ffc55c74b36667867fc0417e9",
+    "sha": "fa3c030bc6ec2ec26e99b61d6160eaae3322ec4b",
     "commits": [
-      "743e194"
+      "fa3c030"
     ],
     "date": "2026-12-05",
     "type": "Patch",
@@ -2165,9 +2165,9 @@
   },
   {
     "tag": "v8.1.5",
-    "sha": "69551a55018f62c521d6e92415e7cc9a47c8ec2f",
+    "sha": "0527c83737973226ecf83d4e8c8a68e2c0b2ec4f",
     "commits": [
-      "69551a5"
+      "0527c83"
     ],
     "date": "2026-12-05",
     "type": "Patch",
@@ -2180,9 +2180,9 @@
   },
   {
     "tag": "v8.2.0",
-    "sha": "73c0dd5e3ff4c7051fb53a9e539a653b30482455",
+    "sha": "770d2d6419311c8c2bd00923f8247f59aebaf258",
     "commits": [
-      "73c0dd5"
+      "770d2d6"
     ],
     "date": "2026-12-06",
     "type": "Minor",
@@ -2207,9 +2207,9 @@
   },
   {
     "tag": "v8.2.1",
-    "sha": "7b165b82bfaf64f16ba5284b10aef01eec607304",
+    "sha": "dccea3863da385b3dafd0d4d176be1ca26c51c7d",
     "commits": [
-      "7b165b8"
+      "dccea38"
     ],
     "date": "2026-12-06",
     "type": "Patch",
@@ -2223,9 +2223,9 @@
   },
   {
     "tag": "v8.2.2",
-    "sha": "bc3ffeb8bf2967e12e83ff433d63dabd6801c2e1",
+    "sha": "d7c5226452c7ed59a289b458c57441321319ba17",
     "commits": [
-      "bc3ffeb"
+      "d7c5226"
     ],
     "date": "2026-12-06",
     "type": "Patch",
@@ -2239,9 +2239,9 @@
   },
   {
     "tag": "v8.2.3",
-    "sha": "9611d16151f48e45b244cab4558819635d34eaec",
+    "sha": "13d0ee0efb6791c1b46a4d7b9ba8b87eabf989ba",
     "commits": [
-      "9611d16"
+      "13d0ee0"
     ],
     "date": "2026-12-06",
     "type": "Patch",
@@ -2254,9 +2254,9 @@
   },
   {
     "tag": "v8.2.4",
-    "sha": "5d98b87126b6c26029758e475edd265128ace9c1",
+    "sha": "9ee02a234dbb2833d81dedb49d523a5612f9a167",
     "commits": [
-      "5d98b87"
+      "9ee02a2"
     ],
     "date": "2026-12-06",
     "type": "Patch",
@@ -2270,9 +2270,9 @@
   },
   {
     "tag": "v8.2.5",
-    "sha": "6ea87e17254e0bf42baf9d6eb2aadbae27360178",
+    "sha": "033d8d3694b3177198550db9c43ff3a1e73e7ebc",
     "commits": [
-      "6ea87e1"
+      "033d8d3"
     ],
     "date": "2026-12-06",
     "type": "Patch",
@@ -2285,9 +2285,9 @@
   },
   {
     "tag": "v8.2.6",
-    "sha": "50d109c051879c652af9c8540e5682af2bf73408",
+    "sha": "90ce6963fa11471a601015df65bc84b13b0ea1bf",
     "commits": [
-      "50d109c"
+      "90ce696"
     ],
     "date": "2026-12-07",
     "type": "Patch",
@@ -2309,9 +2309,9 @@
   },
   {
     "tag": "v8.2.7",
-    "sha": "bd72538ec21d7eefd80d0046711b29eb53e273d2",
+    "sha": "eaf58f196e21587ad7e7f0fb94f8a913e54a46e3",
     "commits": [
-      "bd72538"
+      "eaf58f1"
     ],
     "date": "2026-12-07",
     "type": "Patch",
@@ -2324,9 +2324,9 @@
   },
   {
     "tag": "v8.2.8",
-    "sha": "685a18a0f4372f24ef11fff54363f5d8c02d98b6",
+    "sha": "e7fcdf34000fc93cb1ecd5ed1f57e682c61db3bb",
     "commits": [
-      "685a18a"
+      "e7fcdf3"
     ],
     "date": "2026-12-07",
     "type": "Patch",
