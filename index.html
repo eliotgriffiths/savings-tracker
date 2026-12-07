@@ -3792,6 +3792,117 @@
   #vh-heat-pop .vh-heat-step:disabled { opacity:0.3; cursor:default; }
   #vh-heat-pop .vh-heat-step:active:not(:disabled) { background:var(--bg4); }
 </style>
+<style id="v826-styles">
+/* ═══════════ v8.2.6: the design review (queue-v8.2.6) ═══════════ */
+
+/* #5 The header: the logo before "Vault"; the balance (not "Net") in plain white, red below zero;
+   none on Home, where the big balance is right under it. */
+#header .header-left { display: flex; align-items: center; gap: 0 12px; }
+#header .hdr-brand { display: flex; align-items: center; gap: 8px; }
+#header .hdr-logo { width: 22px; height: 22px; flex-shrink: 0; display: block; }
+#header .sub .hdr-bal-l { color: var(--text-3); }
+#grand-net { color: var(--text-1); font-weight: 500; font-variant-numeric: tabular-nums; }
+#grand-net.neg { color: var(--red); }
+body[data-tab="home"] #header .sub { display: none; }
+
+/* #1 Gold is for the hero, your actions and what's selected: figures are white, interest is blue. */
+#home-panel .vh-rcd-val.gold { color: var(--text-1); }
+#home-panel .vh-streak-n,
+#home-panel .vh-streak-card.record .vh-streak-n { color: var(--text-1); }
+#home-panel .vh-streak-card.none .vh-streak-n { color: var(--text-3); }
+#home-panel .vh-streak-card.record .vh-streak-cap { color: var(--text-1); }
+#home-panel .vh-streak-bar-fill,
+#home-panel .vh-streak-card.record .vh-streak-bar-fill { background: var(--text-2); }
+#home-panel .vh-month-pace-fill { background: var(--text-2); }
+#home-panel .vh-cx-pct { color: var(--text-1); }
+#home-panel .vh-int-fig-val, #home-panel .vh-int-proj-val { color: var(--interest); }
+#home-panel .vh-int-spark-fill { background: var(--interest); }
+#home-panel .vh-int-spark-col.cur .vh-int-spark-fill { background: color-mix(in srgb, var(--interest) 55%, transparent); }
+#home-panel .vh-yoy-bar { background: color-mix(in srgb, var(--text-3) 55%, transparent); }
+#home-panel .vh-yoy-bar.current { background: var(--text-1); }
+
+/* #4 The collapse control is a drawn chevron (like ‹), so ▲▼ only ever mean a change. */
+#home-panel .vh-chevron { font-size: 0; width: 8px; height: 8px; padding: 0; margin: 0 6px 5px 8px;
+  border-right: 1.7px solid var(--text-2); border-bottom: 1.7px solid var(--text-2); transform: rotate(45deg); box-sizing: border-box; }
+#home-panel .vh-section.collapsed .vh-chevron { transform: rotate(-45deg); margin-bottom: 1px; }
+
+/* #6 Flat sections: no boxed tiles inside a card, hairlines between them instead. */
+#home-panel .vh-month-cards { gap: 0; }
+#home-panel .vh-month-card { background: none; border: 0; border-radius: 0; padding: 2px 0 2px 14px; border-left: 1px solid var(--border); }
+#home-panel .vh-month-card:first-child { border-left: 0; padding-left: 0; }
+#home-panel .vh-rcd-grid { gap: 0; }
+#home-panel .vh-rcd-tile { background: none; border: 0; border-radius: 0; padding: 4px 0 14px 14px; border-left: 1px solid var(--border); }
+#home-panel .vh-rcd-tile:nth-child(odd) { border-left: 0; padding-left: 0; }
+#home-panel .vh-rcd-tile:nth-child(n+3) { border-top: 1px solid var(--border); padding-top: 14px; padding-bottom: 4px; }
+
+/* #7 Nothing went out, so nothing is red. */
+#home-panel .vh-month-card.zero .vh-month-card-val { color: var(--text-2); }
+
+/* #15 Labels inside Home's cards are sentence case; the section headers stay small capitals. */
+#home-panel .vh-rate-note strong, #home-panel .vh-recap-label, #home-panel .vh-recap-hlabel, #home-panel .vh-rcd-cap,
+#home-panel .vh-draw-hero-lbl, #home-panel .vh-fxs-label, #home-panel .vh-int-fig-label, #home-panel .vh-yield-label,
+#home-panel .vh-int-proj-label, #home-panel .vh-int-split-label, #home-panel .vh-next-label, #home-panel .vh-month-card-label,
+#home-panel .vh-month-pace-lead, #home-panel .vh-yoy-label, #home-panel .vh-streak-best-lbl, #home-panel .vh-streak-stat-label,
+#home-panel .vh-heat-mlabel {
+  text-transform: none; letter-spacing: 0.005em; font-size: 12px; font-weight: 500; }
+
+/* #16 The pager says where you are; it isn't selected, so it isn't gold. */
+.tx-pagination-info .pn-accent, .tx-page-compact .pn-accent { color: var(--text-1); }
+/* #17 The band left where the Saved / Withdrawn / Net cards were (v8.1.0). */
+#report-panel .as-results { margin-top: 4px; }
+#as-pagination-top { padding-top: 2px; }
+
+/* #11 Add: the recurring count is a plain link, and the title lines up with every other tray's. */
+#add-sheet .sheet-header { padding-left: 0; margin-right: -6px; }
+#mob-manage-recur-btn, #desk-manage-recur-btn { color: var(--text-2) !important; background: none !important; border: 0 !important;
+  padding: 4px 0 !important; text-decoration: underline; text-decoration-color: var(--border-hi); text-underline-offset: 3px; }
+
+/* #12 Charts' key draws the marks as the chart does. */
+.ch-key i.sym { width: 16px; height: 16px; border-radius: 50%; border: 1.4px solid currentColor; background: none !important;
+  display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 9.5px; font-weight: 700; line-height: 1; box-sizing: border-box; }
+
+/* #13 Upcoming: one account means no account column. */
+#home-panel #vh-upcoming-list.one-acc .vh-upcoming-row { grid-template-columns: auto 1fr auto; }
+
+/* #14 The Menu: Settings sits after a gap, without a heading of its own. */
+.menu-section-gap { height: 14px; }
+.dmenu-section-gap { height: 10px; }
+
+/* #10 Transactions: calm pills (colour only on the money and the account's dot), sentence-case headers. */
+#as-table th { text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 500; }
+#as-table th.active-asc, #as-table th.active-desc { color: var(--text-1); }
+#as-table tfoot .foot-label { text-transform: none; letter-spacing: 0; }
+#as-table .acc-pill, #as-table .acc-pill.lo { background: var(--bg3); color: var(--text-1); box-shadow: none; padding: 3px 10px 3px 21px; font-size: 13px; letter-spacing: 0; }
+#as-table .acc-pill::before { content: ""; position: absolute; left: 9px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--ac); }
+#as-table .type-pill.dep, #as-table .type-pill.wit { background: none; color: var(--text-3); box-shadow: inset 0 0 0 1px var(--border-hi); }
+#as-table .type-pill.int { background: none; color: var(--interest); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--interest) 45%, transparent); }
+#as-table .type-pill { padding: 1px 8px; font-size: 11.5px; letter-spacing: 0; }
+@media (max-width: 640px) {
+  /* Two lines on a phone: the account pill, then the date and the type pill; the amount on the right. */
+  #as-table { display: flex !important; flex-direction: column; width: 100% !important; min-width: 0 !important; }
+  #as-table thead, #as-table tbody, #as-table tfoot { display: block !important; width: 100% !important; }
+  #as-table thead { order: 1; border-bottom: 1px solid var(--border); }
+  #as-table tbody { order: 2; }
+  #as-table tfoot { order: 3; }
+  #as-table tr { width: 100% !important; box-sizing: border-box; }
+  #as-table thead tr { display: flex; gap: 16px; padding: 0 16px; border: 0; background: none; }
+  #as-table thead th { display: block !important; width: auto !important; padding: 10px 0 !important; border: 0 !important; text-align: left !important; }
+  #as-table thead th:last-child { margin-left: auto; }
+  #as-table tfoot tr { display: flex; justify-content: space-between; padding: 12px 16px; }
+  #as-table tfoot td { display: block !important; padding: 0 !important; border: 0 !important; }
+  #as-table tbody tr[data-date] { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "acc acc amt" "date type amt";
+    align-items: center; column-gap: 8px; row-gap: 4px; padding: 9px 16px; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent); }
+  #as-table tbody tr[data-date] > td { display: block !important; width: auto !important; max-width: none !important; padding: 0 !important; border: 0 !important; min-width: 0; background: none; }
+  #as-table tbody tr[data-date] > td:first-child { grid-area: date; font-size: 12.5px; line-height: 1.2; color: var(--text-3); white-space: nowrap;
+    padding-left: 10px !important; min-width: calc(10px + 6.4em); font-variant-numeric: tabular-nums; }
+  #as-table td.tx-account-cell { grid-area: acc; line-height: 1; text-align: left !important; }
+  #as-table td.tx-account-cell:empty { display: none !important; }
+  #as-table td.tx-type-cell { grid-area: type; line-height: 1; text-align: left !important; }
+  #as-table td.num { grid-area: amt; text-align: right; font-size: 15.5px; white-space: nowrap; }
+  #as-table .tx-currency-code { display: block; font-size: 11px; margin-top: 1px; }
+  #as-table .acc-pill { max-width: 100%; vertical-align: middle; }
+}
+</style>
 </head>
 <body>
 
@@ -4388,8 +4499,8 @@
 
 <div id="header">
   <div class="header-left">
-    <h1>Vault</h1>
-    <div class="sub">Net: <span id="grand-net"></span></div>
+    <div class="hdr-brand"><svg class="hdr-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="17" height="17" rx="3.4" stroke="var(--accent)" stroke-width="1.7"/><rect x="2.3" y="7" width="2" height="3.4" rx="0.8" fill="var(--accent)"/><rect x="2.3" y="13.6" width="2" height="3.4" rx="0.8" fill="var(--accent)"/><circle cx="12.5" cy="12" r="4.6" stroke="var(--accent)" stroke-width="1.5"/><circle cx="12.5" cy="12" r="1.2" fill="var(--accent)"/></svg><h1>Vault</h1></div>
+    <div class="sub"><span class="hdr-bal-l">Balance</span> <span id="grand-net"></span></div>
   </div>
   <div class="header-btns">
     <button id="save-status" class="ss-none" onclick="onSaveStatusClick()"></button>
@@ -4512,7 +4623,7 @@
       </span>
       <div><div class="dmenu-btn-label">Print</div><div class="dmenu-btn-sub" id="dmenu-print-sub">All transactions</div></div>
     </button>
-    <div class="dmenu-section-label">Settings</div>
+    <div class="dmenu-section-gap" aria-hidden="true"></div>
     <button class="dmenu-btn" onclick="closeDesktopMenu(); openSettingsPage();">
       <span class="dmenu-btn-icon">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -5001,7 +5112,7 @@
       <span class="menu-item-sub" id="mob-print-sub">All transactions</span>
     </span>
   </button>
-  <div class="menu-section-label">Settings</div>
+  <div class="menu-section-gap" aria-hidden="true"></div>
   <button class="menu-item-btn" onclick="closeSheets(); openSettingsPage();">
     <span class="menu-item-icon">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -6244,13 +6355,13 @@ if (inSandbox) document.documentElement.classList.add("sandbox-mode");
 // activeTab     — which screen is showing ("home" | "all" = Transactions | "charts")
 // sortKey/Dir   — current table sort column and direction
 let data = {}, activeYear = "all-years", activeTab = "all";
-let sortKey = "date", sortDir = "asc";
+let sortKey = "date", sortDir = "desc";   // v8.2.6 (#2): newest first until you pick
 let sortTs  = 0; // when the user last changed the sort — last-write-wins across devices (v6.10.0)
 
 // ─── accounts ─────────────────────────────────────────────────────────────────
 // accounts: [{ id, name, color }] — global, persisted to localStorage + payload
 const ACCOUNTS_KEY        = "vault_accounts_v1";
-const ACCOUNT_COLORS      = ["#c9a84c","#3d9e6e","#5ba6d3","#a06dc8","#c0504a","#e07a40","#4a8fc0","#7ab87a","#c87890","#7890c8"];
+const ACCOUNT_COLORS      = ["#3fb0a8","#3d9e6e","#5ba6d3","#a06dc8","#c0504a","#e07a40","#4a8fc0","#7ab87a","#c87890","#7890c8"];
 let accounts              = [];   // populated by loadAccounts()
 let _accountDeleteTarget  = null; // id of account pending deletion
 let _accountNewColor      = ACCOUNT_COLORS[0]; // selected colour in add form
@@ -7836,17 +7947,27 @@ function dbg(msg) {
 // _settingsTs is the timestamp of the last settings change — used for conflict resolution.
 // ─── accounts ──────────────────────────────────────────────────────────────────
 
+// v8.2.6 (#18): the old first preset was the app's own brass, so an account in it looked selected.
+// Accounts in it move to the teal that replaced it. The account's ts isn't touched, so the change
+// never outranks an edit; every device makes the same move, on load and on each merge.
+const ACC_OLD_BRASS = "#c9a84c", ACC_NEW_TEAL = "#3fb0a8";
+function migrateAccountColours(list) {
+  let n = 0;
+  (list || []).forEach(a => { if (a && typeof a.color === "string" && a.color.toLowerCase() === ACC_OLD_BRASS) { a.color = ACC_NEW_TEAL; n++; } });
+  return n;
+}
 function loadAccounts() {
   try {
     const raw = vsGet(ACCOUNTS_KEY);
     accounts = raw ? JSON.parse(raw) : [];
   } catch { accounts = []; }
+  if (migrateAccountColours(accounts)) saveAccounts();
 
   // In sandbox mode, seed with example accounts on first load
   const everSavedAccounts = vsGet(ACCOUNTS_KEY) !== null;
   if (inSandbox && !everSavedAccounts) {
     accounts = [
-      { id: "acc_general",   name: "General",        color: "#c9a84c", currency: "AUD" },
+      { id: "acc_general",   name: "General",        color: "#3fb0a8", currency: "AUD" },
       { id: "acc_holiday",   name: "Holiday Fund",   color: "#3d9e6e", currency: "USD" },
       { id: "acc_emergency", name: "Emergency Fund", color: "#5ba6d3", currency: "AUD" },
       { id: "acc_car",       name: "Car",            color: "#a06dc8", currency: "GBP" },
@@ -7864,7 +7985,7 @@ function saveAccounts() {
 
 function ensureDefaultAccount() {
   if (!accounts.length) {
-    accounts = [{ id: "acc_general", name: "General", color: "#c9a84c" }];
+    accounts = [{ id: "acc_general", name: "General", color: "#3fb0a8" }];
     saveAccounts();
   }
 }
@@ -9340,6 +9461,7 @@ function applyPayloadSettings({ recurring, recurDeleted: remoteRecurDeleted, acc
   // ── Accounts ──────────────────────────────────────────────────────────────
   if (remoteAccounts && Array.isArray(remoteAccounts) && remoteAccounts.length) {
     const localIds = new Set(accounts.map(a => a.id));
+    migrateAccountColours(remoteAccounts);   // v8.2.6 (#18)
     remoteAccounts.forEach(ra => {
       // Skip resurrecting a tombstoned account — this is the fix for the
       // ghost-back-from-sync bug where deletions round-tripped through Drive.
@@ -12306,8 +12428,7 @@ function vhRenderOverview() {
   let negNote = "";
   if (donut && negNames.length) {
     const list = negNames.map(escapeHTML).join(", ");
-    negNote = `<div class="vh-donut-note">${list} ${negNames.length === 1 ? "is" : "are"}`
-            + ` in the negative, so ${negNames.length === 1 ? "it isn't" : "they aren't"} shown in the ring above.</div>`;
+    negNote = `<div class="vh-donut-note">${list} ${negNames.length === 1 ? "is" : "are"} below zero, so not in the ring.</div>`;
   }
   body.innerHTML = `<div class="vh-overview-card">`
     + donut + negNote
@@ -12369,7 +12490,9 @@ function vhRenderMonth() {
   const pvTo = agg(prevKey, prevDay);
   const prevName = monShort(prev);
 
+  const anyThisMonth = txs.some(t => t.date.startsWith(curKey));   // v8.2.6 (#7)
   const deltaHtml = (c, p, favourableUp) => {
+    if (!anyThisMonth) return `<div class="vh-month-delta muted">Nothing yet</div>`;
     const d = vhDelta(c, p);
     if (d.flat) return `<div class="vh-month-delta muted">&mdash; vs ${prevName}</div>`;
     if (d.fresh) return `<div class="vh-month-delta muted">new vs ${prevName}</div>`;
@@ -12426,12 +12549,12 @@ function vhRenderMonth() {
   // Names the actual days, so it doesn't rely on you knowing today's date.
   const cmpRange = prevDay === 1 ? `1 ${prevName}` : `1&ndash;${prevDay} ${prevName}`;
   const cmpWhat = prevDay < today ? "all of last month" : prevDay === 1 ? "the same day last month" : "the same days last month";
-  const cmpNote = today < dim
+  const cmpNote = today < dim && anyThisMonth
     ? `<div class="vh-month-note">Compared with ${cmpRange}, ${cmpWhat}.</div>`
     : "";
   body.innerHTML = `<div class="vh-month-cards">`
-    + `<div class="vh-month-card saved"><div class="vh-month-card-label">Saved</div><div class="vh-month-card-val">${aud(cur.saved)}</div>${deltaHtml(curTo.saved, pvTo.saved, true)}</div>`
-    + `<div class="vh-month-card wit"><div class="vh-month-card-label">Withdrawn</div><div class="vh-month-card-val">${aud(cur.wit)}</div>${deltaHtml(curTo.wit, pvTo.wit, false)}</div>`
+    + `<div class="vh-month-card saved${cur.saved < 0.005 ? " zero" : ""}"><div class="vh-month-card-label">Saved</div><div class="vh-month-card-val">${aud(cur.saved)}</div>${deltaHtml(curTo.saved, pvTo.saved, true)}</div>`
+    + `<div class="vh-month-card wit${cur.wit < 0.005 ? " zero" : ""}"><div class="vh-month-card-label">Withdrawn</div><div class="vh-month-card-val">${aud(cur.wit)}</div>${deltaHtml(curTo.wit, pvTo.wit, false)}</div>`
     + `<div class="vh-month-card net${netNeg(cur.net) ? " neg" : ""}"><div class="vh-month-card-label">Net</div><div class="vh-month-card-val">${aud(cur.net)}</div>${deltaHtml(curTo.net, pvTo.net, true)}</div>`
     + `</div>` + cmpNote + paceHtml;
   const title = document.getElementById("vh-month-title");
@@ -14718,7 +14841,7 @@ function vhRenderStreak() {
   let cap;
   if (cur === 0) cap = "No active streak &mdash; a positive month starts one.";
   else if (bestPrev === 0) cap = cur === 1 ? "First month saved &mdash; a streak begins." : "Your first streak &mdash; keep it going.";
-  else if (beaten) { const o = cur - bestPrev; cap = `New personal record &mdash; ${o} ${o === 1 ? "month" : "months"} past your old best of ${bestPrev}.`; }
+  else if (beaten) { const o = cur - bestPrev; cap = `New personal record: ${o} ${o === 1 ? "month" : "months"} past your old best of ${bestPrev}.`; }
   else if (cur === bestPrev) cap = "Level with your best run.";
   // Matching the best already counts as a record above, so the target here is to
   // MATCH it, not to beat it — the old copy asked for one month more than it meant.
@@ -15253,6 +15376,8 @@ function vhRenderUpcoming() {
   section.style.display = "";
   let html = "";
   let net = 0;
+  const oneAcc = new Set(items.map(t => t.accId)).size === 1;   // v8.2.6 (#13)
+  list.classList.toggle("one-acc", oneAcc);
   items.forEach(t => {
     const foreign = t.cur !== currencyCode;
     const color = t.type === "wit" ? "var(--red)" : "var(--green)";
@@ -15268,9 +15393,9 @@ function vhRenderUpcoming() {
     // name needs.
     html += `<div class="vh-upcoming-row" data-vh-rule="${escapeHTML(String(t.ruleId ?? ""))}">`
           + `<span class="vh-recent-date">${vhRecentDate(t.date)}</span>`
-          + `<span class="vh-recent-acct-dot" style="background:${acc ? getAccountColor(t.accId) : "var(--text-3)"}"></span>`
-          + `<div class="vh-up-mid"><span class="vh-recent-acct">${escapeHTML(acc ? acc.name : "Deleted account")}</span>`
-          + `<span class="vh-up-when">${vhDaysUntil(t.date)}</span></div>`
+          + (oneAcc ? "" : `<span class="vh-recent-acct-dot" style="background:${acc ? getAccountColor(t.accId) : "var(--text-3)"}"></span>`)
+          + `<div class="vh-up-mid">${oneAcc ? "" : `<span class="vh-recent-acct">${escapeHTML(acc ? acc.name : "Deleted account")}</span>`}`
+          + `${/^(today|tomorrow)$/.test(vhDaysUntil(t.date)) ? `<span class="vh-up-when">${vhDaysUntil(t.date)}</span>` : ""}</div>`
           + `<div class="vh-recent-amt">${amt}</div></div>`;
   });
 
@@ -16126,7 +16251,7 @@ function vhRenderDrawdown() {
       + `<span class="vh-draw-name">${name}</span>`
       + `<span class="vh-draw-pct">${pctLbl}</span>`
       + `<span class="vh-draw-val">&minus;${aud(d.global)}</span>`;
-    if (foreign) rows += `<div class="vh-draw-conv">&minus;${fmtCurrency(d.native, d.cur)}</div>`;
+    if (foreign) rows += `<div class="vh-draw-conv">&minus;${fmtCurrency(d.native, d.cur)} <span class="vh-code">${escapeHTML(d.cur)}</span></div>`;
     rows += `<div class="vh-draw-bar"><div class="vh-draw-fill" style="width:${pct.toFixed(1)}%;background:${color}"></div></div></div>`;
   });
   const more = ids.length - CAP;
@@ -16168,7 +16293,7 @@ const VH_CX_SHOCK = 5; // sensitivity scenario, in percent
 function vhCxColors(codes) {
   const taken = new Set(), out = {};
   codes.slice().sort().forEach(c => {
-    if (c === currencyCode) { out[c] = "var(--accent)"; return; }   // your own currency wears the accent
+    if (c === currencyCode) { out[c] = "var(--text-3)"; return; }   // v8.2.6 (#1): your own currency is the quiet one; gold is for you
     let h = 0;
     for (let i = 0; i < c.length; i++) h = (h * 31 + c.charCodeAt(i)) >>> 0;
     const start = h % VH_CX_PALETTE.length;
@@ -16293,7 +16418,7 @@ async function vhRenderCurrency() {
     const topF = order.filter(c => c !== currencyCode)[0];
     const driver = topF && glob[topF] / foreignGlobal >= 0.6 ? `, mostly ${escapeHTML(topF)}` : "";
     sens = `<div class="vh-cx-sens">A ${VH_CX_SHOCK}% move in exchange rates would swing your vault by `
-         + `<b>&plusmn; ${aud(foreignGlobal * VH_CX_SHOCK / 100)}</b>${driver} &mdash; `
+         + `<b>&plusmn; ${aud(foreignGlobal * VH_CX_SHOCK / 100)}</b>${driver}. `
          + `${foreignPct < 10 ? foreignPct.toFixed(1) : Math.round(foreignPct)}% of it moves with the market.</div>`;
   }
 
@@ -16303,21 +16428,18 @@ async function vhRenderCurrency() {
   // hero at the top of Home says one total and these shares are of another. Stated
   // in the open rather than in the collapsed notes, because it's the discrepancy a
   // reader hits first.
-  let basis = "";
+  let basis = "", basisNote = "";
   if (excluded.length) {
     const vaultNet = Object.keys(netByCur).reduce((sm, c) => sm + convertToGlobal(netByCur[c], c), 0);
     const names = escapeHTML(excluded.join(", "));
-    basis = `<div class="vh-cx-basis">Shares are of the <b>${aud(total)}</b> held in currencies with a`
-          + ` positive balance. ${names} net${excluded.length === 1 ? "s" : ""} below zero and sits`
-          + ` outside the split, so that base is higher than your vault total of <b>${aud(vaultNet)}</b>.</div>`;
+    // v8.2.6 (#8): one line here; the why sits in Rates & notes (design-rules §10).
+    basis = `<div class="vh-cx-basis">Shares of the <b>${aud(total)}</b> in positive balances.</div>`;
+    basisNote = ` ${names} net${excluded.length === 1 ? "s" : ""} below zero, so the shares are of more than your vault total of ${aud(vaultNet)}.`;
   }
 
   const parts = foreign.map(c => rateDescription(c)).filter(Boolean);
   let note = parts.length ? `Converted at today&rsquo;s rates from ExchangeRate-API &mdash; ${parts.join(" &middot; ")}.` : "";
-  if (excluded.length) {
-    note += ` ${escapeHTML(excluded.join(", "))} nets below zero and `
-          + `${excluded.length === 1 ? "is" : "are"} excluded from the split.`;
-  }
+  if (excluded.length) note += basisNote;
   note += `<span id="vh-cx-note-fx"></span>`;
 
   body.innerHTML = `<div class="vh-cx-card">`
@@ -16382,7 +16504,7 @@ async function vhCxFillDrift(seq, nowPct) {
   const move = now > was ? `up from ${was}% on ${when}`
              : now < was ? `down from ${was}% on ${when}`
              : `unchanged since ${when}`;
-  el.innerHTML = `<b>${now}%</b> of the vault sits outside ${escapeHTML(currencyCode)} &mdash; ${move}.`;
+  el.innerHTML = `<b>${now}%</b> of the vault sits outside ${escapeHTML(currencyCode)}, ${move}.`;
   el.style.display = "";
   const ns = document.getElementById("vh-cx-note-fx");
   if (ns) ns.innerHTML = ` The ${when} comparison uses month-end rates from frankfurter.dev.`;
@@ -17160,6 +17282,7 @@ function switchTab(t) {
   if (_navLeaveY == null) _navLeaveY = window.scrollY || 0;   // where you were, for Back
   const _prevTab = _asPrevTab; _asPrevTab = t;
   activeTab = t;
+  document.body.dataset.tab = t;   // v8.2.6 (#5): the header's balance hides on Home
   const isList   = t === "all";
   const isCharts = t === "charts";
   const isHome   = t === "home";
@@ -17719,7 +17842,7 @@ function asRender() {
   body.innerHTML = pageRows.map(t => {
     const sAmt = t.kind === "wit" ? -t.amt : t.amt;   // withdrawals carry a minus (design-rules §5)
     let nativeFmt; try { nativeFmt = fmtCurrency(sAmt, t.cur); } catch { nativeFmt = aud(sAmt); }
-    const amt = showCodes ? `${nativeFmt} <span class="tx-currency-code">${t.cur}</span>` : nativeFmt;
+    const amt = showCodes && t.cur !== currencyCode ? `${nativeFmt} <span class="tx-currency-code">${t.cur}</span>` : nativeFmt;   // v8.2.6 (#10)
     const label = t.kind === "wit" ? "Withdrawal" : t.kind === "int" ? "Interest" : "Deposit";
     return `<tr data-date="${t.date}" data-amt="${t.amt}" data-type="${t.kind === "wit" ? "removed" : "saved"}" data-year="${escapeHTML(t.year || "")}" data-tx-id="${escapeHTML(t.id || "")}">`
       + `<td>${fmtDate(t.date)}</td>`
@@ -18571,6 +18694,17 @@ function bucketLabel(s, unit, long) {
   }
   return long ? "Week of " + dayLabel(s) : dayShort(s);
 }
+// v8.2.6 (#3): an axis label is the month (or quarter) alone, with the year on the first label
+// shown and wherever the year changes: "Nov 2024 · Dec · Jan 2025", never "Dec 24" (design-rules §6).
+function axisLabel(b, st) {
+  const k = b.k, m = +k.slice(5, 7), y = k.slice(0, 4);
+  let base;
+  if (st.unit === "month" || (st.unit === "quarter" && FY())) base = MS[m - 1];
+  else if (st.unit === "quarter") base = `Q${(m + 2) / 3}`;
+  else return b.lab;
+  if (st.y !== y) { st.y = y; return `${base} ${y}`; }
+  return base;
+}
 function bucketList(a, b, unit) {
   const out = [];
   for (let s = bucketStart(a, unit); s <= b && out.length < 2000; s = bucketNext(s, unit)) { const e = addDays(bucketNext(s, unit), -1); out.push({ k: s, a: s < a ? a : s, b: e > b ? b : e, full: e <= b, lab: bucketLabel(s, unit), long: bucketLabel(s, unit, true) }); }
@@ -18647,7 +18781,7 @@ function tapThrough(link) {
 }
 const dot = c => `<i style="background:${c}"></i>`;
 function legend(top, keys = [], rows = "", note = "") {
-  $("ch-legend").innerHTML = `<div class="lg-top">${top}</div>` + (keys.length ? `<div class="ch-key">${keys.map(k => `<span><i class="${k.dash ? "dash" : k.dot ? "dot" : k.band ? "band" : ""}" style="${k.dash ? "border-color" : "background"}:${k.c}"></i>${esc(k.t)}</span>`).join("")}</div>` : "") + rows + (note ? `<div class="lg-note">${note}</div>` : "");
+  $("ch-legend").innerHTML = `<div class="lg-top">${top}</div>` + (keys.length ? `<div class="ch-key">${keys.map(k => k.sym ? `<span><i class="sym" style="color:${k.c}">${k.sym}</i>${esc(k.t)}</span>` : `<span><i class="${k.dash ? "dash" : k.dot ? "dot" : k.band ? "band" : ""}" style="${k.dash ? "border-color" : "background"}:${k.c}"></i>${esc(k.t)}</span>`).join("")}</div>` : "") + rows + (note ? `<div class="lg-note">${note}</div>` : "");
 }
 // The link for the period a point covers, with the chart's dates when several are picked
 const spanLink = (n, a, b, sp, extra) => Object.assign({ n }, sp && sp.picks && sp.picks.length > 1 ? { picks: sp.picks } : { a, b }, extra || {});
@@ -18752,7 +18886,7 @@ function drawTime() {
   const projN = p === "balance" && lineOn("proj") && fullB.length >= 2 ? 6 : 0;
   const N = n + projN, x = i => N === 1 ? (L + R) / 2 : L + (R - L) * i / (N - 1);
   let svg = "", keys = [], top2 = "", lines = [], note = "";
-  const xlab = () => { const step = Math.max(1, Math.ceil(n / 5)); let s = ""; B.forEach((b, i) => { if ((n - 1 - i) % step === 0) s += T(x(i), h - 6, b.lab, { a: i === 0 && N > 1 ? "start" : i === N - 1 ? "end" : "middle" }); }); if (projN) s += T(x(N - 1), h - 6, "+6", { a: "end", fill: "var(--hero)" }); return s; };
+  const xlab = () => { const step = Math.max(1, Math.ceil(n / 5)), ax = { unit, y: null }; let s = ""; B.forEach((b, i) => { if ((n - 1 - i) % step === 0) s += T(x(i), h - 6, axisLabel(b, ax), { a: i === 0 && N > 1 ? "start" : i === N - 1 ? "end" : "middle" }); }); if (projN) s += T(x(N - 1), h - 6, "+6", { a: "end", fill: "var(--hero)" }); return s; };
   const ma = v => v.map((_, i) => i < 2 ? null : (v[i] + v[i - 1] + v[i - 2]) / 3);
   const reg = v => { const pts = v.map((y, i) => [i, y]).filter(q => q[1] != null), m = pts.length; if (m < 2) return null; const sx = sum(pts, q => q[0]), sy = sum(pts, q => q[1]), sxy = sum(pts, q => q[0] * q[1]), sxx = sum(pts, q => q[0] * q[0]); const k = (m * sxy - sx * sy) / (m * sxx - sx * sx || 1); return i => (sy - k * sx) / m + k * i; };
   const poly = (vals, y, from = 0) => vals.map((v, i) => v == null ? null : `${x(i + from)},${y(v)}`).filter(Boolean).join(" ");
@@ -18803,9 +18937,9 @@ function drawTime() {
         if (big) { const i = B.findIndex(b => big.date >= b.a && big.date <= b.b); if (i >= 0) mk.push({ i, c: "var(--out)", t: `Biggest withdrawal, ${money(big.amt)} from ${(ACC[big.acc] || { name: "an account" }).name} on ${dayLabel(big.date)}`, s: "↓" }); }
         lines = mk;
         mk.forEach(m => { svg += `<circle cx="${x(m.i)}" cy="${y(B[m.i].close)}" r="8" fill="var(--bg0)" stroke="${m.c}" stroke-width="1.6"/>` + T(x(m.i), y(B[m.i].close) + 4, m.s, { a: "middle", fill: m.c, fw: 700 }); });
-        if (mk.some(m => m.s === "★")) keys.push({ c: "var(--accent)", dot: true, t: "Milestones" });
-        if (mk.some(m => m.s === "↓")) keys.push({ c: "var(--out)", dot: true, t: "Biggest withdrawal" });
-        if (mk.some(m => m.s === "+")) keys.push({ c: "var(--text-2)", dot: true, t: "New account" });
+        if (mk.some(m => m.s === "★")) keys.push({ c: "var(--accent)", sym: "★", t: "Milestones" });
+        if (mk.some(m => m.s === "↓")) keys.push({ c: "var(--out)", sym: "↓", t: "Biggest withdrawal" });
+        if (mk.some(m => m.s === "+")) keys.push({ c: "var(--text-2)", sym: "+", t: "New account" });
       }
       top2 = `${balName()} · ${sp.label} · ${unitName(unit)} · ${{ area: "Area", line: "Line", steps: "Steps", candles: "Candles" }[S.style]}`;
       if (!everything()) note = "Something is left out, so this isn't your real balance: it adds up only what's included. Pick a preset to show everything again.";
@@ -19294,8 +19428,8 @@ function drawSpread() {
     [10, 100, 500, 1000, 2000, 5000, 10000, 25000, 50000, 100000].filter(v => v < max).slice(-5).forEach(v => { svg += (S.lines.grid ? `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border)"/>` : "") + T(R + 4, y(v) + 3.5, short(v)); });
     const many = rows.length > 1500, pts = rows.map(t => ({ t, x: x(t.date), y: y(t.amt), r: (many ? 1.4 : 2) + Math.sqrt(t.amt / max) * (many ? 3 : 6), c: KCOL[t.kind] }));
     pts.forEach(p => { svg += many ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${p.c}" fill-opacity="0.6"/>` : `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="${p.c}" fill-opacity="0.55" stroke="${p.c}" stroke-width="1"/>`; });
-    const ticks = bucketList(sp.a, sp.b, "month"), step = Math.ceil(ticks.length / 5);
-    ticks.forEach((b, i) => { if (i % step === 0 && b.k >= sp.a) { const tx = x(b.k); svg += T(tx, h - 6, b.lab, { a: tx < L + 24 ? "start" : tx > R - 24 ? "end" : "middle" }); } });
+    const ticks = bucketList(sp.a, sp.b, "month"), step = Math.ceil(ticks.length / 5), ax = { unit: "month", y: null };
+    ticks.forEach((b, i) => { if (i % step === 0 && b.k >= sp.a) { const tx = x(b.k); svg += T(tx, h - 6, axisLabel(b, ax), { a: tx < L + 24 ? "start" : tx > R - 24 ? "end" : "middle" }); } });
     svg += `<circle id="ch-sel" cx="-20" cy="-20" r="9" fill="none" stroke="var(--text-1)" stroke-width="1.6"/>`;
     put(svg, h, `Every transaction, ${rows.length} dots`);
     const sel = $("ch-sel");
@@ -19707,7 +19841,7 @@ return {
   hit: (x, y, t) => hit && hit(x, y, t || "tap"), get roLink() { return roLink; }, H, removeThing, includeAll, tapThrough,
   // for the export: the chart's own figures
   data: () => { loadData(); XF = TX.filter(t => accOn(t.acc) && typeOn(t.kind) && recOn(t)); return { TX, XF, ACCS, ACC, GOALS, TODAY, FIRST }; },
-  helpers: () => ({ rangeSpan, periodSpan, cmpSpans, bucketList, series, totals, sv, balAt, splitItems, goalInfo, unitName, everything, inclAccs, accOn, typeOn, lineOn, dayLabel, monLabel, monMid, MS, ML, ym, addMonths, addDays, dim, sameDayLastYear, sum, KIND }),
+  helpers: () => ({ rangeSpan, periodSpan, cmpSpans, bucketList, axisLabel, series, totals, sv, balAt, splitItems, goalInfo, unitName, everything, inclAccs, accOn, typeOn, lineOn, dayLabel, monLabel, monMid, MS, ML, ym, addMonths, addDays, dim, sameDayLastYear, sum, KIND }),
 };
 })();
 
@@ -21273,12 +21407,12 @@ function openPdfWindow({ title, subLine, rows, filter = "all", oneAccount = fals
 
   const summaryCards = `
     ${showDep ? `<div class="summary-card dep">
-      <div class="label">Total Saved</div>
+      <div class="label">Total saved</div>
       <div class="value">${aud(totalSaved)}</div>
       <div class="count">${savedCount} transaction${savedCount !== 1 ? "s" : ""}</div>
     </div>` : ""}
     ${showWit ? `<div class="summary-card wit">
-      <div class="label">Total Withdrawn</div>
+      <div class="label">Total withdrawn</div>
       <div class="value">${aud(totalWit)}</div>
       <div class="count">${witCount} transaction${witCount !== 1 ? "s" : ""}</div>
     </div>` : ""}
@@ -21318,7 +21452,7 @@ function openPdfWindow({ title, subLine, rows, filter = "all", oneAccount = fals
       amtCell = aud(isWit ? -gOf(r) : gOf(r));
     }
     const accCell = showAccountCol
-      ? `<td class="acct"><span class="acct-dot" style="background:${r.accColor || "#888"}"></span>${escapeHTML(r.accName || "Unassigned")}</td>`
+      ? `<td class="acct"><span class="acct-pill"><span class="acct-dot" style="background:${r.accColor || "#888"}"></span>${escapeHTML(r.accName || "Unassigned")}</span></td>`
       : "";
     return `<tr>
       <td>${fmtDate(r.date)}</td>
@@ -21329,7 +21463,7 @@ function openPdfWindow({ title, subLine, rows, filter = "all", oneAccount = fals
   }).join("");
 
   const html = `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="calm">
 <head>
 <meta charset="UTF-8">
 <title>Vault — ${escapeHTML(title)}</title>
@@ -21377,6 +21511,21 @@ function openPdfWindow({ title, subLine, rows, filter = "all", oneAccount = fals
   .pill.int { background: #e6eff5; color: #4a92c0; }
   .acct { color: #333; font-size: 12.5px; white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
   .acct-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; flex-shrink: 0; }
+  /* v8.2.6 (#10): the calm rows on paper, in the print palette (design-rules §1) */
+  .calm th { text-transform: none; letter-spacing: 0; font-size: 11.5px; font-weight: 500; color: #777; }
+  .calm thead tr { border-bottom: 1px solid #d0d0d0; }
+  .calm tbody tr { border-bottom: 1px solid #f0f0f0; }
+  .calm td { padding: 8px 12px; }
+  .calm .acct { max-width: 240px; }
+  .calm .acct-pill { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; background: #f2f2f2; color: #222; border-radius: 20px; padding: 2px 10px 2px 9px; font-size: 12px; }
+  .calm .acct-dot { width: 7px; height: 7px; margin-right: 6px; }
+  .calm .pill.dep, .calm .pill.wit { background: none; color: #777; box-shadow: inset 0 0 0 1px #d0d0d0; padding: 1px 8px; }
+  .calm .pill.int { background: none; color: #4a92c0; box-shadow: inset 0 0 0 1px #b9d6e8; padding: 1px 8px; }
+  .calm .summary-card { border-color: #e6e6e6; }
+  .calm .summary-card .label { text-transform: none; letter-spacing: 0; font-size: 11.5px; font-weight: 500; color: #777; }
+  .calm .rate-banner { background: #f7f7f7; border: 1px solid #e6e6e6; border-left: 3px solid #d0d0d0; }
+  .calm .rate-banner-label { text-transform: none; letter-spacing: 0; font-size: 11px; color: #555; }
+  .calm .rate-banner-rates { color: #555; }
   footer { margin-top: 32px; padding-top: 12px; border-top: 1px solid #ddd; font-size: 10px; color: #aaa; display: flex; justify-content: space-between; }
   @media print { body { padding: 20px 24px; } @page { margin: 1.5cm; } }
 </style>
@@ -22708,7 +22857,7 @@ async function openImportNewAccountForm() {
   // Simple prompt-based approach — could be enhanced to inline form
   const name = await vaultPrompt({ title: "New account", placeholder: "Account name", ok: "Add account" });
   if (!name || !name.trim()) return;
-  const colors = ["#c9a84c","#3d9e6e","#5ba6d3","#a06dc8","#e07a75","#e0a875"];
+  const colors = ["#3fb0a8","#3d9e6e","#5ba6d3","#a06dc8","#e07a75","#e0a875"];
   const color  = colors[accounts.length % colors.length];
   const newAcc = { id: "acc_" + Date.now(), name: name.trim(), color, currency: currencyCode };
   accounts.push(newAcc);
@@ -23783,7 +23932,7 @@ function toggleMobRecur() {
 // Update the "manage recurring" pill button in both add forms to show the active rule count
 function updateRecurManagePill() {
   const count = recurRules.length;
-  const label = count > 0 ? `${count} recurring transaction${count > 1 ? "s" : ""} — tap to manage` : "";
+  const label = count > 0 ? `Manage ${count} recurring transaction${count > 1 ? "s" : ""}` : "";
   const show  = count > 0;
   ["desk-manage-recur-btn", "mob-manage-recur-btn"].forEach(id => {
     const el = document.getElementById(id);
@@ -26368,7 +26517,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.2.5</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.2.6</div>
         </div>
 
         <div class="pp-cards">
@@ -26480,7 +26629,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.2.5</div>
+  <div id="version-footer">v8.2.6</div>
 
 </body>
 </html>
