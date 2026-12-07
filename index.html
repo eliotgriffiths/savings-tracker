@@ -7207,6 +7207,9 @@ function onCurrencyChange(code) {
     convertOpt.style.opacity = "0.4"; convertOpt.style.pointerEvents = "none";
   }
 
+  // What Convert changes: only what's in the old main currency (v8.2.8)
+  ccWarnSet(ccConvertWarnText(currencyCode));
+
   // Reset selection to reformat
   selectCurrencyOption("reformat");
 
@@ -7314,16 +7317,11 @@ function askAndChangeAccountCurrency(accountId, newCode) {
   // If any recurring rules are linked to this account, extend the convert warning
   // so the user knows those rules will also be converted at today's rate.
   const affectedRules = recurRules.filter(r => (r.account || getDefaultAccountId()) === accountId).length;
-  const convertWarn = document.getElementById("cc-convert-warn");
-  if (convertWarn) {
-    convertWarn.dataset.defaultText = convertWarn.dataset.defaultText || convertWarn.innerHTML;
-    const rulesSentence = affectedRules > 0
-      ? ` This will also convert <strong>${affectedRules}</strong> recurring rule${affectedRules !== 1 ? "s" : ""} linked to this account.`
-      : "";
-    convertWarn.innerHTML =
-      "This permanently changes all transaction amounts for this account and cannot be undone. Make sure you have a backup before proceeding." +
-      rulesSentence;
-  }
+  const rulesSentence = affectedRules > 0
+    ? ` This will also convert <strong>${affectedRules}</strong> recurring rule${affectedRules !== 1 ? "s" : ""} linked to this account.`
+    : "";
+  ccWarnSet("This permanently changes all transaction amounts for this account and cannot be undone. Make sure you have a backup before proceeding." +
+    rulesSentence);
 
   selectCurrencyOption("reformat");
 
@@ -7336,10 +7334,63 @@ function askAndChangeAccountCurrency(accountId, newCode) {
 function _restoreCurrencyChangePopupDefaults() {
   const intro = document.getElementById("cc-intro");
   if (intro && _ccIntroDefault !== null) intro.innerHTML = _ccIntroDefault;
-  const convertWarn = document.getElementById("cc-convert-warn");
-  if (convertWarn && convertWarn.dataset.defaultText) {
-    convertWarn.innerHTML = convertWarn.dataset.defaultText;
-  }
+  ccWarnSet(null);
+}
+
+// ── Changing currency: shared by the main currency and one account's (v8.2.8) ──
+// The convert warning. vpShow moves the text into an inner .vp-show-box the first time it
+// folds, so write there: writing over the outer box took the fold and its look away.
+let _ccWarnDefault = null;
+function ccWarnSet(html) {
+  const el = document.getElementById("cc-convert-warn");
+  if (!el) return;
+  const box = el.querySelector(".vp-show-box") || el;
+  if (_ccWarnDefault === null) _ccWarnDefault = box.innerHTML;
+  box.innerHTML = html === null ? _ccWarnDefault : html;
+}
+// The main currency's Convert: what it changes, counted the way ccConvertRows picks them.
+function ccConvertWarnText(oldCur) {
+  const inOld = id => getAccountCurrency(id) === oldCur;
+  const n = ccConvertRows(inOld, null);
+  const plural = (k, w) => `${k} ${w}${k === 1 ? "" : "s"}`;
+  const parts = [plural(n.rows, oldCur + " transaction")];
+  if (n.rules) parts.push(plural(n.rules, "recurring rule"));
+  if (goals.length) parts.push(plural(goals.length, "goal"));
+  const last = parts.pop();
+  const what = parts.length ? parts.join(", ") + " and " + last : last;
+  const others = [...new Set(accounts.map(a => a.currency || oldCur).filter(c => c !== oldCur))];
+  return `This changes the amounts of ${what}.` +
+    (others.length ? ` Accounts in ${others.join(", ")} keep their own amounts.` : "") +
+    " Can't be undone.";
+}
+// An amount after conversion: to the cent, and never down to nothing (Edit refuses 0).
+function ccRound(amt) {
+  const v = parseFloat((+amt).toFixed(2));
+  return amt > 0 && v < 0.01 ? 0.01 : v;
+}
+// Convert the rows and recurring rules on the accounts that inAcc(accountId) picks. A row
+// without an account is the default account's. Only the amount changes, in place, and the
+// row's own time is stamped, so the new amount wins on every device (rules §8): before
+// v8.2.8 the main currency's Convert rebuilt every row as [date, amount, id, ts], which lost
+// its type, recurring link and account (review 7 Dec 2026, H1). conv null only counts.
+function ccConvertRows(inAcc, conv, now) {
+  const def = getDefaultAccountId();
+  let rows = 0, rules = 0;
+  Object.keys(data).forEach(y => {
+    ["saved", "removed"].forEach(bucket => {
+      (data[y][bucket] || []).forEach(tx => {
+        if (!inAcc(tx[6] || def)) return;
+        rows++;
+        if (conv) { tx[1] = ccRound(conv(tx[1])); tx[3] = now; }
+      });
+    });
+  });
+  recurRules.forEach(r => {
+    if (!inAcc(r.account || def)) return;
+    rules++;
+    if (conv) { r.amount = ccRound(conv(r.amount)); r.ts = now; }
+  });
+  return { rows, rules };
 }
 
 // User confirmed — apply the change
@@ -7351,22 +7402,38 @@ function confirmCurrencyChange() {
   }
   const newCode = _pendingCurrencyChange;
   if (!newCode) return;
+  const oldCur = currencyCode;
+  // What's in the old main currency moves with it; an account with a currency of its own keeps
+  // it and its amounts (v8.2.8, like the backup's "Convert my amounts"). Decided before any
+  // account is relabelled below.
+  const inOld = id => getAccountCurrency(id) === oldCur;
 
   if (_selectedCurrencyOption === "convert") {
     const rate = getRate(newCode);
     if (rate === null) { toast("Couldn't get today's exchange rate. Try again when you're online", "error"); return; }
 
-    // Multiply every transaction amount by the rate
-    Object.keys(data).forEach(fy => {
-      ["saved", "removed"].forEach(bucket => {
-        data[fy][bucket] = data[fy][bucket].map(tx => {
-          const converted = parseFloat((tx[1] * rate).toFixed(2));
-          return [tx[0], converted, tx[2], tx[3]]; // preserve id and ts
-        });
-      });
-    });
+    const now = Date.now();
+    const n = ccConvertRows(inOld, amt => amt * rate, now);
+    if (n.rules) saveRecurring();
+    // Goal targets are in the main currency, whichever account they follow
+    goals.forEach(g => { if (g.target > 0) { g.target = ccRound(g.target * rate); g.ts = now; } });
+    if (goals.length) saveGoals();
     saveLocal();
     toast("Amounts converted to " + newCode + " at today's rate");
+  }
+
+  // Both ways: an account labelled with the old main currency takes the new one. Reformat
+  // keeps its amounts as they are, so they're now in the new currency; Convert has just put
+  // them there. Left in the old one, its rows were converted again in every total (H2), or,
+  // after Convert, twice. An account with no currency of its own follows the main one already.
+  const moved = accounts.filter(a => a.currency === oldCur);
+  moved.forEach(a => { a.currency = newCode; touchAccount(a); });
+  if (moved.length) {
+    saveAccounts();
+    renderAccountManagerList();
+    accountsChanged();
+    populateAccountSelects();
+    updateAccountsMenuSub();
   }
 
   // Apply new currency — fetch fresh rates with new base then sync
@@ -7403,8 +7470,6 @@ function _confirmAccountCurrencyChange() {
     return;
   }
 
-  const defaultAccId = getDefaultAccountId();
-
   if (_selectedCurrencyOption === "convert") {
     const rateF = getRate(oldCur);
     const rateT = getRate(newCode);
@@ -7412,30 +7477,11 @@ function _confirmAccountCurrencyChange() {
       toast("Couldn't get today's exchange rate. Try again when you're online", "error");
       return;
     }
-    // Multiply every transaction belonging to this account by rateT / rateF. Each one is
-    // stamped, so the new amount syncs: before v6.18.6 the other device kept the old amounts
-    // under the new currency (sync sweep #7).
-    const now = Date.now();
-    Object.keys(data).forEach(fy => {
-      ["saved","removed"].forEach(bucket => {
-        data[fy][bucket].forEach((tx, i) => {
-          if ((tx[6] || defaultAccId) === accountId) {
-            data[fy][bucket][i][1] = parseFloat(applyTxCurrencyOption(tx[1], oldCur, newCode, "convert").toFixed(2));
-            data[fy][bucket][i][3] = now;
-          }
-        });
-      });
-    });
-    // Also convert recurring rule amounts pinned to this account
-    let ruleConvertCount = 0;
-    recurRules.forEach(r => {
-      if ((r.account || defaultAccId) === accountId) {
-        r.amount = parseFloat(applyTxCurrencyOption(r.amount, oldCur, newCode, "convert").toFixed(2));
-        r.ts = now;
-        ruleConvertCount++;
-      }
-    });
-    if (ruleConvertCount > 0) saveRecurring();
+    // Convert every transaction and recurring rule on this account by rateT / rateF. Each one
+    // is stamped, so the new amount syncs: before v6.18.6 the other device kept the old
+    // amounts under the new currency (sync sweep #7).
+    const n = ccConvertRows(id => id === accountId, amt => applyTxCurrencyOption(amt, oldCur, newCode, "convert"), Date.now());
+    if (n.rules > 0) saveRecurring();
   }
   // Reformat mode: no numeric changes to tx or rules — just the currency label.
 
@@ -26577,7 +26623,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.2.7</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.2.8</div>
         </div>
 
         <div class="pp-cards">
@@ -26689,7 +26735,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.2.7</div>
+  <div id="version-footer">v8.2.8</div>
 
 </body>
 </html>
