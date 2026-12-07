@@ -6328,15 +6328,93 @@ body[data-tab="home"] #header .sub { display: none; }
 <script>
 // ─── seed data ────────────────────────────────────────────────────────────────
 // SEED: empty starting state for new users in production.
-// PREVIEW_SEED: real transaction data shown only in the Claude preview sandbox.
+// PREVIEW_SEED: made-up transactions shown only in the Claude preview sandbox (v8.2.7).
 // SANDBOX_SEED_VERSION: bump this whenever PREVIEW_SEED data changes, so the
 // sandbox re-seeds from PREVIEW_SEED instead of stale localStorage data.
-const SANDBOX_SEED_VERSION = "8";
+const SANDBOX_SEED_VERSION = "9";
 const SANDBOX_SEED_KEY     = "vault_sandbox_seed_v";
 const SEED = {};
 
-// Preview-only data — loaded instead of SEED when running inside a sandboxed iframe
-const PREVIEW_SEED = {};
+// Preview-only data, made up (v8.2.7). Shown only in the Claude preview sandbox, never in
+// production. Until v8.2.6 this held real transactions; they were replaced with this generator.
+// It builds about 26 months up to today, so every Home section, chart and filter has something
+// to show: six accounts in four currencies (one with a long name), monthly interest (one account
+// stops paying), one-off deposits and withdrawals, a six-figure deposit, a big recent withdrawal,
+// a month that breaks the streak, same-day rows, cents ending in 0 and a one-cent interest row.
+// The recurring rules (loadRecurring) post their own rows when the preview opens, and the goals
+// are seeded in loadGoals. The random numbers are seeded, so the same day gives the same data.
+const PREVIEW_ACCOUNTS = [
+  { id: "acc_general",   name: "Everyday Savings", color: "#3fb0a8", currency: "AUD" },
+  { id: "acc_emergency", name: "Emergency Fund",   color: "#5ba6d3", currency: "AUD" },
+  { id: "acc_bonus",     name: "High Interest Saver — Bonus Rate (joint)", color: "#7ab87a", currency: "AUD" },
+  { id: "acc_holiday",   name: "Holiday Fund",     color: "#e07a40", currency: "USD" },
+  { id: "acc_car",       name: "Car",              color: "#a06dc8", currency: "GBP" },
+  { id: "acc_euro",      name: "Euro Travel",      color: "#c87890", currency: "EUR" },
+];
+function buildPreviewSeed() {
+  let s = 20261207;
+  const rnd = () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pad = n => String(n).padStart(2, "0");
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const todayIso = iso(today);
+  const out = {};
+  let n = 0;
+  const put = (d, amt, kind, acc) => {
+    const ds = typeof d === "string" ? d : iso(d);
+    if (ds > todayIso || !(amt > 0)) return;            // nothing after today
+    const y = ds.slice(0, 4);
+    out[y] = out[y] || { saved: [], removed: [] };
+    const row = [ds, Math.round(amt * 100) / 100, "pv_" + (++n), 1700000000000 + n, kind === "int" ? "interest" : null, null, acc];
+    (kind === "wit" ? out[y].removed : out[y].saved).push(row);
+  };
+  const day = (monthsAgo, dom) => { const d = new Date(today.getFullYear(), today.getMonth() - monthsAgo, 1); d.setDate(Math.min(dom, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return d; };
+  const monthEnd = monthsAgo => new Date(today.getFullYear(), today.getMonth() - monthsAgo + 1, 0);
+  const between = (lo, hi) => lo + rnd() * (hi - lo);
+  const bal = { acc_general: 0, acc_emergency: 0, acc_bonus: 0 };
+  for (let m = 26; m >= 0; m--) {
+    // Pay-day deposits to Everyday Savings on the 1st and 15th; the amount drifts up over time
+    put(day(m, 1), Math.round(between(180, 260) + (26 - m) * 4), "dep", "acc_general"); bal.acc_general += 220;
+    if (rnd() < 0.8) { put(day(m, 15), between(60, 140), "dep", "acc_general"); bal.acc_general += 100; }
+    // Small spends out of Everyday Savings, sometimes two on one day
+    const k = 1 + Math.floor(rnd() * 3);
+    for (let i = 0; i < k; i++) put(day(m, 3 + Math.floor(rnd() * 24)), between(12, 95), "wit", "acc_general");
+    if (rnd() < 0.3) { const d = day(m, 20); put(d, between(20, 60), "wit", "acc_general"); put(d, between(5, 25), "wit", "acc_general"); }
+    // Emergency Fund: a monthly top-up, skipped now and then
+    if (rnd() < 0.85) { put(day(m, 2), Math.round(between(100, 300) / 10) * 10, "dep", "acc_emergency"); bal.acc_emergency += 200; }
+    // High Interest Saver: deposits, and a bonus rate that needs a deposit each month
+    if (m < 22) { put(day(m, 5), between(150, 400), "dep", "acc_bonus"); bal.acc_bonus += 275; }
+    // Monthly interest on the last day. Emergency Fund stops paying 7 months ago (a footnote on Home)
+    if (m > 0) {
+      put(monthEnd(m), Math.max(0.01, bal.acc_general * 0.0004 + between(0, 0.6)), "int", "acc_general");
+      if (m >= 7) put(monthEnd(m), Math.max(0.01, bal.acc_emergency * 0.0035), "int", "acc_emergency");
+      if (m < 22) put(monthEnd(m), Math.max(0.01, bal.acc_bonus * (m % 5 === 0 ? 0.001 : 0.0045)), "int", "acc_bonus");
+    }
+    // Holiday Fund (USD): savings most months
+    if (rnd() < 0.7) put(day(m, 10), Math.round(between(50, 200)), "dep", "acc_holiday");
+    // Car (GBP): monthly, with a service now and then
+    put(day(m, 8), 75, "dep", "acc_car");
+    if (m % 6 === 2) put(day(m, 22), between(180, 420), "wit", "acc_car");
+    // Euro Travel (EUR): only some months
+    if (m % 4 === 1) put(day(m, 12), between(100, 300), "dep", "acc_euro");
+  }
+  // One-offs that Home and Charts call out
+  put(day(20, 18), 104250, "dep", "acc_emergency");      // six figures: an inheritance
+  put(day(19, 6), 60000, "wit", "acc_emergency");        // most of it moved out a month later
+  put(day(14, 28), 2480.6, "dep", "acc_general");        // tax refund, cents ending in 0
+  put(day(12, 23), 1500, "dep", "acc_bonus");            // a gift
+  put(day(11, 9), 3150, "wit", "acc_holiday");           // the holiday
+  put(day(11, 12), 640.5, "wit", "acc_euro");
+  put(day(4, 6), 2200, "wit", "acc_general");            // a month that breaks the streak
+  put(day(4, 19), 950, "wit", "acc_emergency");
+  put(day(1, 14), 1875.4, "wit", "acc_emergency");       // a big recent withdrawal (vet bill)
+  put(day(0, 1), 1200, "dep", "acc_bonus");              // something this month from the first
+  put(day(2, 27), 0.01, "int", "acc_euro");              // a one-cent interest row
+  put(day(9, 30), 7.5, "int", "acc_car");
+  Object.values(out).forEach(b => { b.saved.sort((a, c) => a[0].localeCompare(c[0])); b.removed.sort((a, c) => a[0].localeCompare(c[0])); });
+  return out;
+}
+const PREVIEW_SEED = buildPreviewSeed();
 
 // ─── sandbox detection ────────────────────────────────────────────────────────
 // True when running inside a sandboxed iframe (e.g. the Claude.ai preview panel).
@@ -7747,6 +7825,11 @@ function loadLocal() {
       try { vsRemove(ACCOUNTS_KEY); } catch {}
       try { localStorage.removeItem("vault_recurring_v1"); } catch {}
       try { localStorage.removeItem("vault_recurring_deleted_v1"); } catch {}
+      // v8.2.7: the goals and the tombstones go too, so the new seed's ids are never dropped
+      ["vault_goals", "vault_goals_deleted", "vault_tombstones", "vault_account_tombstones"].forEach(k => {
+        try { vsRemove(k); } catch {} try { localStorage.removeItem(k); } catch {}
+      });
+      loadTombstones(); loadAccountTombstones();   // read before the wipe, so read again
       try { localStorage.setItem(SANDBOX_SEED_KEY, SANDBOX_SEED_VERSION); } catch {}
     }
     const freshStored = vsGet(DATA_KEY);
@@ -7966,12 +8049,7 @@ function loadAccounts() {
   // In sandbox mode, seed with example accounts on first load
   const everSavedAccounts = vsGet(ACCOUNTS_KEY) !== null;
   if (inSandbox && !everSavedAccounts) {
-    accounts = [
-      { id: "acc_general",   name: "General",        color: "#3fb0a8", currency: "AUD" },
-      { id: "acc_holiday",   name: "Holiday Fund",   color: "#3d9e6e", currency: "USD" },
-      { id: "acc_emergency", name: "Emergency Fund", color: "#5ba6d3", currency: "AUD" },
-      { id: "acc_car",       name: "Car",            color: "#a06dc8", currency: "GBP" },
-    ];
+    accounts = JSON.parse(JSON.stringify(PREVIEW_ACCOUNTS));   // v8.2.7
     try { vsSet(ACCOUNTS_KEY, JSON.stringify(accounts)); } catch {}
     return;
   }
@@ -12585,6 +12663,20 @@ function loadGoals() {
     goalDeletedIds = new Set(raw ? JSON.parse(raw) : []);
   } catch { goalDeletedIds = new Set(); }
   goals = goals.filter(g => g && g.id && !goalDeletedIds.has(g.id));
+  // v8.2.7: the preview sandbox starts with goals of every kind
+  if (inSandbox && vsGet(GOALS_KEY) === null) {
+    const pad = n => String(n).padStart(2, "0");
+    const t0 = new Date();
+    const at = (months, dom) => { const d = new Date(t0.getFullYear(), t0.getMonth() + months, dom); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+    const today = at(0, t0.getDate());
+    goals = [
+      { id: "sandbox-goal-1", name: "House deposit",    target: 150000, accountId: null,            deadline: at(36, 1), since: null,     created: today, ts: 1700000000001 },
+      { id: "sandbox-goal-2", name: "Japan trip",       target: 5000,   accountId: "acc_holiday",   deadline: at(8, 15), since: null,     created: today, ts: 1700000000002 },
+      { id: "sandbox-goal-3", name: "Emergency buffer", target: 10000,  accountId: "acc_emergency", deadline: null,      since: null,     created: today, ts: 1700000000003 },
+      { id: "sandbox-goal-4", name: "New car",          target: 8000,   accountId: "acc_car",       deadline: at(18, 1), since: at(-6, 1), created: today, ts: 1700000000004 },
+    ];
+    try { vsSet(GOALS_KEY, JSON.stringify(goals)); } catch {}
+  }
 }
 function saveGoals() {
   try { vsSet(GOALS_KEY, JSON.stringify(goals)); } catch {}
@@ -25282,57 +25374,25 @@ function loadRecurring() {
   // (i.e. when nothing has ever been saved — not when rules were deliberately deleted)
   const everSaved = vsGet(RECUR_KEY) !== null;
   if (inSandbox && !everSaved) {
+    // v8.2.7: dated from today and pinned to accounts; nextDate is the start, so the
+    // start-up check posts every occurrence up to today (weekly, fortnightly, monthly,
+    // quarterly and yearly; one ended, one ending later).
+    const pad = n => String(n).padStart(2, "0");
+    const t0 = new Date(); t0.setHours(0, 0, 0, 0);
+    const ago = (months, dom) => { const d = new Date(t0.getFullYear(), t0.getMonth() - months, dom); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+    const dow = iso => new Date(iso + "T00:00:00").getDay();
+    const rule = (id, type, amount, freq, startDate, endDate, account) => ({
+      id, type, amount, freq, startDate, endDate, account, nextDate: startDate,
+      dow: (freq === "weekly" || freq === "fortnightly") ? dow(startDate) : null,
+    });
     recurRules = [
-      {
-        id:        "sandbox-recur-1",
-        type:      "deposit",
-        amount:    250.00,
-        freq:      "fortnightly",
-        dow:       3, // Wednesday
-        startDate: "2024-10-02",
-        nextDate:  "2026-04-16",
-        endDate:   null,
-      },
-      {
-        id:        "sandbox-recur-2",
-        type:      "deposit",
-        amount:    50.00,
-        freq:      "weekly",
-        dow:       1, // Monday
-        startDate: "2024-10-07",
-        nextDate:  "2026-04-06",
-        endDate:   null,
-      },
-      {
-        id:        "sandbox-recur-3",
-        type:      "withdrawal",
-        amount:    18.99,
-        freq:      "monthly",
-        dow:       null,
-        startDate: "2024-10-15",
-        nextDate:  "2026-04-15",
-        endDate:   null,
-      },
-      {
-        id:        "sandbox-recur-4",
-        type:      "withdrawal",
-        amount:    649.00,
-        freq:      "quarterly",
-        dow:       null,
-        startDate: "2024-10-01",
-        nextDate:  "2026-04-01",
-        endDate:   null,
-      },
-      {
-        id:        "sandbox-recur-5",
-        type:      "deposit",
-        amount:    100.00,
-        freq:      "weekly",
-        dow:       5, // Friday
-        startDate: "2025-01-03",
-        nextDate:  "2026-04-10",
-        endDate:   "2026-06-30",
-      },
+      rule("sandbox-recur-1", "deposit",    250,   "fortnightly", ago(24, 3),  null,          "acc_general"),
+      rule("sandbox-recur-2", "deposit",    50,    "weekly",      ago(18, 6),  null,          "acc_emergency"),
+      rule("sandbox-recur-3", "withdrawal", 18.99, "monthly",     ago(25, 31), null,          "acc_general"),
+      rule("sandbox-recur-4", "withdrawal", 120,   "quarterly",   ago(24, 1),  null,          "acc_car"),
+      rule("sandbox-recur-5", "deposit",    100,   "weekly",      ago(15, 4),  ago(3, 20),    "acc_bonus"),
+      rule("sandbox-recur-6", "deposit",    500,   "yearly",      ago(23, 9),  null,          "acc_holiday"),
+      rule("sandbox-recur-7", "deposit",    300,   "monthly",     ago(8, 25),  ago(-6, 25),   "acc_bonus"),
     ];
     // Persist immediately so deletions survive page reloads
     try { vsSet(RECUR_KEY, JSON.stringify(recurRules)); } catch {}
@@ -26517,7 +26577,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
           <div class="pp-eyebrow">Vault</div>
           <div class="pp-title">A savings tracker built for you.</div>
           <div class="pp-subtitle">Vault is a personal savings tracker that puts you in control — your data lives on your device, your backup is yours, and nothing is collected or tracked.</div>
-          <div class="pp-meta" id="about-version-meta">Version v8.2.6</div>
+          <div class="pp-meta" id="about-version-meta">Version v8.2.7</div>
         </div>
 
         <div class="pp-cards">
@@ -26629,7 +26689,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   </div>
 </div><!-- /app root -->
 
-  <div id="version-footer">v8.2.6</div>
+  <div id="version-footer">v8.2.7</div>
 
 </body>
 </html>
