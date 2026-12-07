@@ -2321,5 +2321,23 @@
       "The sample data in Claude's preview is now made up, with accounts in four currencies, recurring rules and goals, so every feature has something to show. Nothing changes in your own Vault"
     ],
     "versioned_at_release": true
+  },
+  {
+    "tag": "v8.2.8",
+    "sha": "685a18a0f4372f24ef11fff54363f5d8c02d98b6",
+    "commits": [
+      "685a18a"
+    ],
+    "date": "2026-12-07",
+    "type": "Patch",
+    "judgement_call": false,
+    "previous_version": null,
+    "notes": [
+      "Changing your main currency with Convert amounts no longer strips your transactions of their account, interest type and recurring rule",
+      "Convert amounts now converts only what's in your old currency: accounts in another currency keep their amounts, and recurring rules and goal targets are converted too",
+      "The converted amounts reach your other devices instead of being overwritten by the old ones",
+      "With Reformat only, accounts in your old currency move to the new one, so your totals stay as they were"
+    ],
+    "versioned_at_release": true
   }
 ]
